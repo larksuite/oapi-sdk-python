@@ -191,9 +191,9 @@ async def test_ws_tenant_access_token_retrieved_on_connect_and_reconnect(monkeyp
     for request, token in zip(post.call_args_list, ["first", "second"]):
         assert request.args == ("https://bootstrap.test/callback/ws/v2/endpoint",)
         assert request.kwargs["json"] == {}
-        headers = request.kwargs["headers"]
+        headers = ws_client.requests.Request("POST", *request.args, **request.kwargs).prepare().headers
         assert headers["X-Route"] == "custom"
-        assert [v for k, v in headers.items() if k.lower() == "authorization"] == ["Bearer " + token]
+        assert headers["Authorization"] == "Bearer " + token
     for handshake in connect.await_args_list:
         assert handshake.args == ("ws://example.test/callback?device_id=device&service_id=42",)
         assert not handshake.kwargs

@@ -1,6 +1,6 @@
 # Info
 PROJECT = "oapi-sdk-python"
-VERSION = "1.9.0"
+VERSION = "1.10.0"
 
 # Domain
 FEISHU_DOMAIN = "https://open.feishu.cn"

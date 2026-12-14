@@ -283,7 +283,6 @@ class Client(object):
             if Strings.is_empty(token):
                 raise ClientException(400, "tenant access token is empty")
             url = self._domain.rstrip("/") + GEN_ENDPOINT_BY_TENANT_ACCESS_TOKEN_URI
-            headers = requests.structures.CaseInsensitiveDict(headers)
             headers[AUTHORIZATION] = "Bearer " + token
             body = {}
         elif self._client_assertion_provider is not None:
