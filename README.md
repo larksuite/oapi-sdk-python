@@ -270,7 +270,7 @@ The provider is called once per HTTP webhook (events, callbacks, and challenge),
 
 ## WebSocket authentication with a tenant access token
 
-If your application already obtains a tenant access token (TAT), pass a provider to the WebSocket client. Both `app_id` and `app_secret` can be empty strings.
+If your application already obtains a tenant access token (TAT), pass a provider to the WebSocket client. `app_id` is required. You can pass an empty string for `app_secret`.
 
 ```python
 class MyTokenProvider:
@@ -279,7 +279,7 @@ class MyTokenProvider:
 
 
 client = lark.ws.Client(
-    "", "",
+    app_id, "",
     tenant_access_token_provider=MyTokenProvider(),
     event_handler=event_handler,
 )

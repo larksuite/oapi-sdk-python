@@ -245,7 +245,7 @@ Provider 只在初始化阶段注册，应从线程安全的本地缓存一次�
 
 ## 使用 tenant_access_token 建立 WebSocket 长连接
 
-如果应用已自行获取 tenant_access_token（TAT），可以通过 Provider 建连，`app_id` 和 `app_secret` 均可传空字符串。
+如果应用已自行获取 tenant_access_token（TAT），可以通过 Provider 建连。`app_id` 必填，`app_secret` 可传空字符串。
 
 ```python
 class MyTokenProvider:
@@ -254,7 +254,7 @@ class MyTokenProvider:
 
 
 client = lark.ws.Client(
-    "", "",
+    app_id, "",
     tenant_access_token_provider=MyTokenProvider(),
     event_handler=event_handler,
 )

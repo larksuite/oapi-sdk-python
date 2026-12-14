@@ -177,7 +177,7 @@ async def test_ws_tenant_access_token_retrieved_on_connect_and_reconnect(monkeyp
     monkeypatch.setattr(ws_client.requests, "post", post)
     monkeypatch.setattr(ws_client.websockets, "connect", connect)
     monkeypatch.setattr(ws_client.loop, "create_task", lambda coro: coro.close())
-    client = ws_client.Client("", "", domain="https://bootstrap.test/",
+    client = ws_client.Client("app_id", "", domain="https://bootstrap.test/",
                               headers={"X-Route": "custom", "authorization": "old"},
                               tenant_access_token_provider=provider)
     client._reconnect_nonce = 0
@@ -197,6 +197,18 @@ async def test_ws_tenant_access_token_retrieved_on_connect_and_reconnect(monkeyp
     for handshake in connect.await_args_list:
         assert handshake.args == ("ws://example.test/callback?device_id=device&service_id=42",)
         assert not handshake.kwargs
+
+
+@pytest.mark.parametrize("app_id", ["", "  ", None])
+def test_ws_tenant_access_token_requires_app_id(app_id, monkeypatch):
+    provider = Mock()
+    post = Mock()
+    monkeypatch.setattr(ws_client.requests, "post", post)
+    client = ws_client.Client(app_id, "", tenant_access_token_provider=provider)
+    with pytest.raises(ClientException, match="app_id is required"):
+        client._get_conn_url()
+    provider.retrieve_token.assert_not_called()
+    post.assert_not_called()
 
 
 def test_ws_tenant_access_token_takes_precedence_over_app_secret(monkeypatch):

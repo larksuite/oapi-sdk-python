@@ -150,7 +150,7 @@ class Client(object):
         headers and invalid configuration are rejected during construction.
         Existing domain/headers continue to configure bootstrap only.
         A tenant access token provider supplies the token for each endpoint
-        request, including reconnects. In this mode app_id and app_secret are unused.
+        request, including reconnects. This mode requires app_id and ignores app_secret.
         """
         validate_connection_host(connection_host)
         self._connection_host = connection_host
@@ -277,6 +277,8 @@ class Client(object):
         url = self._domain + GEN_ENDPOINT_URI
         body = {"AppID": self._app_id}
         if self._tenant_access_token_provider is not None:
+            if not self._app_id or not self._app_id.strip():
+                raise ClientException(NO_CREDENTIAL, "app_id is required")
             if self._client_assertion_provider is not None:
                 raise ClientException(400, "tenant_access_token_provider and client_assertion_provider cannot be combined")
             token = self._tenant_access_token_provider.retrieve_token()
