@@ -243,6 +243,28 @@ MIT
 
 Provider 只在初始化阶段注册，应从线程安全的本地缓存一次读取完整配置；如需 I/O，由实现方设置超时。返回两个空字符串时保留旧的空配置行为；返回类型不合法或抛异常时拒绝请求，不回退到静态凭证，也不输出原始异常内容。可在 Provider 内观测读取耗时和失败次数；移除注册即可恢复静态配置。
 
+## 使用 tenant_access_token 建立 WebSocket 长连接
+
+如果应用已自行获取 tenant_access_token（TAT），可以通过 Provider 建连。`app_id` 必填，`app_secret` 可传空字符串。
+
+```python
+class MyTokenProvider:
+    def retrieve_token(self) -> str:
+        return get_current_tenant_access_token()  # 由应用实现，返回不带 Bearer 前缀的 TAT
+
+
+client = lark.ws.Client(
+    app_id, "",
+    tenant_access_token_provider=MyTokenProvider(),
+    event_handler=event_handler,
+)
+client.start()
+```
+
+首次连接和每次重连申请地址时，SDK 都会调用 `retrieve_token()`。Provider 负责缓存和刷新。SDK 仅在申请地址的 HTTP 请求中使用 TAT，不会将其传入 WebSocket 握手。配置该 Provider 后，SDK 忽略 AppSecret，失败时也不会回退。不能同时设置 `client_assertion_provider`。
+
+参见[完整示例](samples/ws/tenant_access_token_sample.py)。
+
 ## WebSocket 连接 Host 与握手 Header
 
 `domain` 用于 HTTP 获取连接地址。新增的连接 Host 只改写 WebSocket URL 的 `host[:port]`，保留协议、路径和查询参数；默认 DNS、TLS/SNI 跟随最终域名，已有自定义传输配置仍然生效。以下域名仅为占位示例。

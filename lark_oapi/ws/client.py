@@ -5,7 +5,7 @@ import inspect
 import json
 import random
 import time
-from typing import Callable, Dict, Mapping, Optional
+from typing import Callable, Dict, Mapping, Optional, Protocol
 from urllib.parse import urlparse, parse_qs
 
 import requests
@@ -14,7 +14,7 @@ from websockets.exceptions import InvalidHandshake
 
 from lark_oapi.core.cache import ExpiringCache
 from lark_oapi.core.client_assertion import build_proxy_url, extract_aud_from_url
-from lark_oapi.core.const import UTF_8, FEISHU_DOMAIN, USER_AGENT, X_TARGET_SERVICE
+from lark_oapi.core.const import AUTHORIZATION, UTF_8, FEISHU_DOMAIN, USER_AGENT, X_TARGET_SERVICE
 from lark_oapi.core.enum import LogLevel
 from lark_oapi.core.json import JSON
 from lark_oapi.core.log import logger
@@ -122,6 +122,12 @@ def _parse_ws_conn_exception(e):
         raise ServerException(code, msg)
 
 
+class TenantAccessTokenProvider(Protocol):
+    def retrieve_token(self) -> str:
+        """Return a current tenant access token without the Bearer prefix."""
+        ...
+
+
 class Client(object):
     def __init__(self,
                  app_id: str,
@@ -135,13 +141,16 @@ class Client(object):
                  headers: Optional[Mapping[str, str]] = None,
                  client_assertion_provider=None,
                  connection_host: Optional[str] = None,
-                 connection_headers: Optional[Mapping[str, str]] = None) -> None:
+                 connection_headers: Optional[Mapping[str, str]] = None,
+                 tenant_access_token_provider: Optional[TenantAccessTokenProvider] = None) -> None:
         """Create a client with optional handshake-only host[:port] and headers.
 
         The host preserves the endpoint path/query; TLS follows the resulting
         hostname. Headers are copied and reused on reconnect. Protocol-owned
         headers and invalid configuration are rejected during construction.
         Existing domain/headers continue to configure bootstrap only.
+        A tenant access token provider supplies the token for each endpoint
+        request, including reconnects. This mode requires app_id and ignores app_secret.
         """
         validate_connection_host(connection_host)
         self._connection_host = connection_host
@@ -153,6 +162,7 @@ class Client(object):
         self._auto_reconnect: bool = auto_reconnect
         self._domain: str = domain
         self._client_assertion_provider = client_assertion_provider
+        self._tenant_access_token_provider = tenant_access_token_provider
         self._headers: Dict[str, str] = dict(headers or {})
         # UA used on the endpoint-discovery POST (and any future HTTP/WS
         # handshakes from this client). ``extra_ua_tags`` is internal — sub-
@@ -250,8 +260,9 @@ class Client(object):
                 raise e
 
     def _get_conn_url(self) -> str:
-        if Strings.is_empty(self._app_id) or (
-                self._client_assertion_provider is None and Strings.is_empty(self._app_secret)
+        if self._tenant_access_token_provider is None and (
+                Strings.is_empty(self._app_id) or
+                (self._client_assertion_provider is None and Strings.is_empty(self._app_secret))
         ):
             raise ClientException(
                 NO_CREDENTIAL,
@@ -265,7 +276,18 @@ class Client(object):
         })
         url = self._domain + GEN_ENDPOINT_URI
         body = {"AppID": self._app_id}
-        if self._client_assertion_provider is not None:
+        if self._tenant_access_token_provider is not None:
+            if not self._app_id or not self._app_id.strip():
+                raise ClientException(NO_CREDENTIAL, "app_id is required")
+            if self._client_assertion_provider is not None:
+                raise ClientException(400, "tenant_access_token_provider and client_assertion_provider cannot be combined")
+            token = self._tenant_access_token_provider.retrieve_token()
+            if Strings.is_empty(token):
+                raise ClientException(400, "tenant access token is empty")
+            url = self._domain.rstrip("/") + GEN_ENDPOINT_BY_TENANT_ACCESS_TOKEN_URI
+            headers[AUTHORIZATION] = "Bearer " + token
+            body = {}
+        elif self._client_assertion_provider is not None:
             aud = extract_aud_from_url(self._domain)
             assertion_token = self._client_assertion_provider.retrieve_token(aud)
             if assertion_token is None or Strings.is_empty(assertion_token.value):
