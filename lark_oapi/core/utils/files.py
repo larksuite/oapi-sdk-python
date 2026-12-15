@@ -9,7 +9,10 @@ from lark_oapi.core import Content_Disposition
 class Files(object):
     @staticmethod
     def parse_file_name(headers: Dict[str, str]) -> Optional[str]:
-        content_disposition = headers.get(Content_Disposition)
+        content_disposition = next(
+            (value for name, value in headers.items() if name.lower() == Content_Disposition.lower()),
+            None,
+        )
         if content_disposition is None:
             return None
 
