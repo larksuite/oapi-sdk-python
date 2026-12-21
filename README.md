@@ -268,6 +268,28 @@ handler = (lark.EventDispatcherHandler.builder("", "")
 
 The provider is called once per HTTP webhook (events, callbacks, and challenge), before decryption and validation. It is not called while building the handler or by trusted WebSocket dispatch. The returned pair overrides static credentials for that request only; the next request sees updates. The example store method returns a `lark.WebhookCredentials` value and reads the complete pair atomically from a thread-safe local cache. Providers must return promptly, with caller-owned timeouts for any I/O. Empty strings retain legacy empty-configuration behavior. Invalid results and exceptions reject the request without static fallback, and original exception details are not logged or returned. Provider registration is initialization-only. Monitor acquisition latency and failures in the provider. Remove the provider registration to return to static credentials.
 
+## WebSocket authentication with a tenant access token
+
+If your application already obtains a tenant access token (TAT), pass a provider to the WebSocket client. `app_id` is required. You can pass an empty string for `app_secret`.
+
+```python
+class MyTokenProvider:
+    def retrieve_token(self) -> str:
+        return get_current_tenant_access_token()  # Return the token without the Bearer prefix.
+
+
+client = lark.ws.Client(
+    app_id, "",
+    tenant_access_token_provider=MyTokenProvider(),
+    event_handler=event_handler,
+)
+client.start()
+```
+
+The SDK calls `retrieve_token()` for each endpoint request, including reconnects. The provider manages caching and refresh. The SDK sends the token only in the HTTP endpoint request and keeps it out of the WebSocket handshake. With this provider configured, the SDK ignores AppSecret, even on failure. You cannot also set `client_assertion_provider`.
+
+See the [complete example](samples/ws/tenant_access_token_sample.py).
+
 ## WebSocket connection host and handshake headers
 
 `domain` controls HTTP endpoint discovery. The optional connection host replaces only the WebSocket URL `host[:port]`, preserving scheme, path and query. Default DNS and TLS/SNI follow the resulting hostname; existing custom transport settings still apply. Domains below are placeholders.
