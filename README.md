@@ -1,5 +1,7 @@
 # Feishu OpenPlatform Server SDK for Python
 
+[商店应用 ClientAssertion 认证](docs/isv-client-assertion.md)
+
 Agent v1 runnable examples (chat, SSE, uploads, resume and interruption): [guide / 中文说明](./samples/agent/README.md).
 
 [中文](https://github.com/larksuite/oapi-sdk-python/blob/HEAD/README.zh.md)
@@ -51,7 +53,7 @@ response = client.im.v1.message.create(request)
 
 ## ClientAssertion Keyless Mode
 
-For self-built apps that use an external signing service, the SDK can fetch
+For self-built apps and eligible ISV apps that use an external signing service, the SDK can fetch
 tenant tokens with `client_assertion` instead of `app_secret`. The SDK does not
 generate, parse, sign, or store JWT private keys; your provider supplies the
 final assertion string.
@@ -75,8 +77,9 @@ client = lark.Client.builder() \
 ```
 
 If you use a custom OpenAPI domain, also configure `oauth_base_url(...)` so the
-SDK can derive the OAuth audience correctly. Keyless mode is for self-built
-apps only and does not support AppAccessToken-only APIs.
+SDK can derive the OAuth audience correctly. Eligible ISV apps also set
+`app_type(lark.AppType.ISV)` and pass `tenant_key` for tenant API calls.
+Keyless mode does not support AppAccessToken-only APIs.
 
 ## One-Click App Registration
 
@@ -246,3 +249,61 @@ MIT
 
 Click [Server SDK](https://open.feishu.cn/document/ukTMukTMukTM/uETO1YjLxkTN24SM5UjN)
 in the upper right corner of the documentation page and submit feedback.
+
+## Webhook authentication
+
+When no EncryptKey is configured and a nonempty VerificationToken is explicitly supplied, the SDK validates the token before invoking event or callback handlers: top-level `token` for v1 and `header.token` for v2. Missing, null, empty, non-string, or mismatched tokens are rejected. Challenge responses also validate explicitly configured verification tokens.
+
+Leaving both credentials empty retains the previous behavior. Encrypted events retain existing decryption and signature checks, and WebSocket clients continue using trusted internal dispatch.
+
+Rollback: reverting this change restores the validation gap for explicitly configured VerificationTokens. Keep independent webhook authentication in place before rolling back.
+
+### Runtime webhook credentials
+
+Register a combined provider while building the handler:
+
+```python
+handler = (lark.EventDispatcherHandler.builder("", "")
+    .webhook_credentials_provider(credential_store.get_webhook_credentials)
+    .build())
+```
+
+The provider is called once per HTTP webhook (events, callbacks, and challenge), before decryption and validation. It is not called while building the handler or by trusted WebSocket dispatch. The returned pair overrides static credentials for that request only; the next request sees updates. The example store method returns a `lark.WebhookCredentials` value and reads the complete pair atomically from a thread-safe local cache. Providers must return promptly, with caller-owned timeouts for any I/O. Empty strings retain legacy empty-configuration behavior. Invalid results and exceptions reject the request without static fallback, and original exception details are not logged or returned. Provider registration is initialization-only. Monitor acquisition latency and failures in the provider. Remove the provider registration to return to static credentials.
+
+## WebSocket authentication with a tenant access token
+
+If your application already obtains a tenant access token (TAT), pass a provider to the WebSocket client. `app_id` is required. You can pass an empty string for `app_secret`.
+
+```python
+class MyTokenProvider:
+    def retrieve_token(self) -> str:
+        return get_current_tenant_access_token()  # Return the token without the Bearer prefix.
+
+
+client = lark.ws.Client(
+    app_id, "",
+    tenant_access_token_provider=MyTokenProvider(),
+    event_handler=event_handler,
+)
+client.start()
+```
+
+The SDK calls `retrieve_token()` for each endpoint request, including reconnects. The provider manages caching and refresh. The SDK sends the token only in the HTTP endpoint request and keeps it out of the WebSocket handshake. With this provider configured, the SDK ignores AppSecret, even on failure. You cannot also set `client_assertion_provider`.
+
+See the [complete example](samples/ws/tenant_access_token_sample.py).
+
+## WebSocket connection host and handshake headers
+
+`domain` controls HTTP endpoint discovery. The optional connection host replaces only the WebSocket URL `host[:port]`, preserving scheme, path and query. Default DNS and TLS/SNI follow the resulting hostname; existing custom transport settings still apply. Domains below are placeholders.
+
+```python
+client = lark.ws.Client(
+    os.environ["APP_ID"], os.environ["APP_SECRET"],
+    domain="https://bootstrap.example.com",
+    connection_host="websocket.example.com:443",
+    connection_headers={"X-Route": "events"},
+    event_handler=event_handler,
+)
+```
+
+Handshake headers are copied at initialization and for each handshake, including reconnects, and are never forwarded to endpoint discovery. Omitting both settings preserves existing behavior. Host, Connection, Upgrade and Sec-WebSocket-* cannot be overridden through headers. Basic host checks reject empty values, schemes/paths and query parameters; other address and header settings are passed to the underlying libraries without additional SDK format checks. These basic host and reserved-header checks run before network I/O (Start returns an error in Go; construction/build throws in other SDKs). Use trusted developer configuration, not headers/hosts supplied by an end-user request.

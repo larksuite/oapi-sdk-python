@@ -1,4 +1,5 @@
 GEN_ENDPOINT_URI = "/callback/ws/endpoint"
+GEN_ENDPOINT_BY_TENANT_ACCESS_TOKEN_URI = "/callback/ws/v2/endpoint"
 DEVICE_ID = "device_id"
 SERVICE_ID = "service_id"
 
