@@ -28,6 +28,7 @@ class SSEStream:
         self._timed_out = False
         self._close_error = None
         self._lock = threading.Lock()
+        self._reading = False
         self._events = self._iterate()
         self._timer = None
         self._cancellation = options.cancellation
@@ -36,13 +37,29 @@ class SSEStream:
         return self
 
     def __next__(self):
-        if self._timed_out:
-            raise TimeoutError("SSE total timeout")
-        if self._close_error is not None:
-            raise self._close_error
-        if self._closed:
-            raise StopIteration
-        return next(self._events)
+        with self._lock:
+            if self._timed_out:
+                raise TimeoutError("SSE total timeout")
+            if self._close_error is not None:
+                raise self._close_error
+            if self._closed:
+                raise StopIteration
+            if self._reading:
+                raise RuntimeError("concurrent SSE reads are not supported")
+            self._reading = True
+        try:
+            return next(self._events)
+        except Exception as error:
+            # Socket shutdown may surface as EOF or a transport error.
+            if self._timed_out:
+                raise TimeoutError("SSE total timeout") from error
+            raise
+        finally:
+            with self._lock:
+                self._reading = False
+                closed = self._closed
+            if closed:
+                self._close_resources()
 
     def _iterate(self):
         try:
@@ -50,10 +67,6 @@ class SSEStream:
                 if self._closed:
                     return
                 yield from self._parser.feed(chunk)
-        except Exception as error:
-            if self._timed_out:
-                raise TimeoutError("SSE total timeout") from error
-            raise
         finally:
             self.close()
 
@@ -70,11 +83,19 @@ class SSEStream:
             if self._closed:
                 return
             self._closed = True
+            reading = self._reading
         if self._timer is not None:
             self._timer.cancel()
         if self._cancellation is not None:
             self._cancellation.bind(None)
-        _interrupt_response(self._response)
+        if reading:
+            # Closing the descriptor while another thread polls it can leave the
+            # reader blocked until the idle timeout. Let that reader release it.
+            _interrupt_response(self._response)
+            return
+        self._close_resources()
+
+    def _close_resources(self):
         try:
             self._response.close()
         finally:

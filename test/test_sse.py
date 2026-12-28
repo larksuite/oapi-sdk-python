@@ -1,5 +1,6 @@
 import asyncio
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import httpx
@@ -163,11 +164,38 @@ def test_close_discards_buffered_events():
         next(stream)
 
 
+def test_sync_timeout_wakes_reader_before_closing_response():
+    from unittest.mock import Mock
+
+    from lark_oapi.core.sse import SSEStream
+
+    response = Mock(headers={}, extensions={})
+    client = Mock()
+    stream = SSEStream(response, client, SSEOptions())
+
+    close_order = []
+    response.close.side_effect = lambda: close_order.append("response")
+    client.close.side_effect = lambda: close_order.append("client")
+
+    def read_until_shutdown(chunk_size):
+        stream._timeout_close()
+        close_order.append("read")
+        return iter(())  # A socket shutdown can look like a clean EOF.
+
+    response.iter_bytes.side_effect = read_until_shutdown
+    with pytest.raises(TimeoutError, match="total timeout"):
+        next(stream)
+    assert close_order == ["read", "response", "client"]
+
+
 def test_sync_total_timeout(endpoint):
-    with open_sse(*endpoint, sse_options=SSEOptions(total_timeout=0.3)) as stream:
+    options = SSEOptions(total_timeout=0.3, idle_read_timeout=3)
+    with open_sse(*endpoint, sse_options=options) as stream:
         assert next(stream).data == "first"
+        started = time.monotonic()
         with pytest.raises(TimeoutError, match="total timeout"):
             next(stream)
+        assert time.monotonic() - started < 1.5
 
 
 @pytest.mark.asyncio
