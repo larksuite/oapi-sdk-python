@@ -1,4 +1,5 @@
 import io
+import os
 from email.utils import decode_rfc2231
 from typing import Any, Dict, Optional
 from urllib.parse import unquote
@@ -42,14 +43,17 @@ class Files(object):
     def parse_form_data(obj: Any) -> Dict[str, Any]:
         fd = {}
         if isinstance(obj, dict):
-            fd = obj
+            fd = dict(obj)
         elif not hasattr(obj, "__dict__"):
             return fd
         else:
-            fd = vars(obj)
+            fd = dict(vars(obj))
 
         for k, v in fd.items():
-            if v is None or isinstance(v, io.IOBase) or isinstance(v, tuple):
+            if isinstance(v, (io.IOBase, tuple)):
+                fd[k] = Files._file_value(v)
+                continue
+            if v is None:
                 continue
             fd[k] = str(v)
 
@@ -63,8 +67,8 @@ class Files(object):
         if isinstance(obj, dict):
             to_del_keys = []
             for k, v in obj.items():
-                if isinstance(v, io.IOBase):
-                    files[k] = v
+                if isinstance(v, (io.IOBase, tuple)):
+                    files[k] = Files._file_value(v)
                     to_del_keys.append(k)
             for k in to_del_keys:
                 del obj[k]
@@ -72,8 +76,17 @@ class Files(object):
             return None
         else:
             for k, v in vars(obj).items():
-                if isinstance(v, io.IOBase):
-                    files[k] = v
+                if isinstance(v, (io.IOBase, tuple)):
+                    files[k] = Files._file_value(v)
                     setattr(obj, k, None)
 
         return files
+
+    @staticmethod
+    def _file_value(value: Any):
+        """Keep explicit file tuples intact and infer the name of a bare stream."""
+        if isinstance(value, tuple):
+            return value
+        name = getattr(value, "name", None)
+        filename = os.path.basename(name) if isinstance(name, str) else "upload"
+        return (filename or "upload", value)
