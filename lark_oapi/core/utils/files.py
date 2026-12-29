@@ -51,7 +51,7 @@ class Files(object):
 
         for k, v in fd.items():
             if isinstance(v, (io.IOBase, tuple)):
-                fd[k] = Files._file_value(obj, k, v)
+                fd[k] = Files._file_value(v)
                 continue
             if v is None:
                 continue
@@ -68,7 +68,7 @@ class Files(object):
             to_del_keys = []
             for k, v in obj.items():
                 if isinstance(v, (io.IOBase, tuple)):
-                    files[k] = Files._file_value(obj, k, v)
+                    files[k] = Files._file_value(v)
                     to_del_keys.append(k)
             for k in to_del_keys:
                 del obj[k]
@@ -77,24 +77,14 @@ class Files(object):
         else:
             for k, v in vars(obj).items():
                 if isinstance(v, (io.IOBase, tuple)):
-                    files[k] = Files._file_value(obj, k, v)
+                    files[k] = Files._file_value(v)
                     setattr(obj, k, None)
 
         return files
 
     @staticmethod
-    def _file_value(obj: Any, field: str, value: Any):
-        """Normalize filenames while retaining the stream and tuple MIME/headers."""
-        filename_field = getattr(obj, "_file_names", {}).get(field)
-        filename = getattr(obj, filename_field, None) if filename_field else None
-        if filename is not None and not isinstance(filename, str):
-            raise ValueError("upload filename must be a string")
-        if filename:
-            if filename in (".", "..") or any(c in filename for c in "/\\\r\n\x00"):
-                raise ValueError("upload filename must not contain paths or control characters")
-            if isinstance(value, tuple):
-                return (filename,) + value[1:]
-            return (filename, value)
+    def _file_value(value: Any):
+        """Keep explicit file tuples intact and infer the name of a bare stream."""
         if isinstance(value, tuple):
             return value
         name = getattr(value, "name", None)

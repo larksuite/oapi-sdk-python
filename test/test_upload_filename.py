@@ -21,21 +21,23 @@ def parts(content_type, content):
 @pytest.mark.parametrize("name", ["report.txt", "中文报告.txt"])
 @pytest.mark.parametrize("use_tuple", [False, True])
 @pytest.mark.parametrize("asynchronous", [False, True])
-def test_upload_filename_override(name, use_tuple, asynchronous):
+def test_file_name_and_filename_field_are_independent(name, use_tuple, asynchronous):
     stream = io.BytesIO(b"contents")
-    file = ("original.txt", stream, "text/plain") if use_tuple else stream
-    body = CreateFileRequestBody.builder().file(file).filename(name).build()
+    stream.name = "/local/original.txt"
+    file = ("tuple.txt", stream, "text/plain") if use_tuple else stream
+    body = CreateFileRequestBody.builder().file(file).filename(name).uuid("request-id").build()
     if asynchronous:
         files = Files.extract_files(body)
         request = httpx.Request("POST", "https://example.test", files=files,
-                                data={"filename": body.filename})
+                                data={"filename": body.filename, "uuid": body.uuid})
         content_type, content = request.headers["content-type"], request.read()
     else:
         encoder = MultipartEncoder(Files.parse_form_data(body))
         content_type, content = encoder.content_type, encoder.to_string()
         assert body.file is file
     fields = parts(content_type, content)
-    assert fields["file"].get_filename() == name
+    assert fields["file"].get_filename() == ("tuple.txt" if use_tuple else "original.txt")
+    assert fields["uuid"].get_payload(decode=True) == b"request-id"
     assert fields["file"].get_payload(decode=True) == b"contents"
     assert fields["filename"].get_payload(decode=True).decode() == name
     if use_tuple:
@@ -50,12 +52,11 @@ def test_sync_file_object_has_filename(tmp_path):
         assert parts(encoder.content_type, encoder.to_string())["file"].get_filename() == path.name
 
 
-@pytest.mark.parametrize("name", ["../report.txt", "sub/report.txt", "sub\\report.txt", "bad\r\nname", "bad\x00name"])
 @pytest.mark.parametrize("asynchronous", [False, True])
-def test_reject_unsafe_explicit_filename(name, asynchronous):
-    body = CreateFileRequestBody.builder().file(io.BytesIO(b"data")).filename(name).build()
-    with pytest.raises(ValueError, match="upload filename"):
-        (Files.extract_files if asynchronous else Files.parse_form_data)(body)
+def test_unnamed_stream_keeps_default_name(asynchronous):
+    body = CreateFileRequestBody.builder().file(io.BytesIO(b"data")).filename("report.txt").build()
+    values = (Files.extract_files if asynchronous else Files.parse_form_data)(body)
+    assert values["file"][0] == "upload"
 
 
 @pytest.mark.parametrize("asynchronous", [False, True])

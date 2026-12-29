@@ -183,7 +183,7 @@ def upload_source():
         style = os.getenv("AGENT_UPLOAD_STYLE", "io")
         if style not in ("io", "tuple"):
             raise RuntimeError("AGENT_UPLOAD_STYLE must be io or tuple")
-        # The explicit body filename overrides this tuple name; MIME is retained.
+        # The tuple names the file part independently of the filename field.
         value = ("original.tmp", stream, "text/plain") if style == "tuple" else stream
         filename = os.getenv("AGENT_FILENAME", "report.txt")
         body = (

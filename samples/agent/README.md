@@ -6,7 +6,7 @@
 
 Python 3.8 或更高版本及 uv。以下命令从 SDK 仓库根目录执行，使用当前源码的 editable 安装。
 
-本示例要求 SDK 源码包含 Agent v1、SSE 及文件名覆盖能力。当前说明不承诺某个已经发布的包版本包含这些能力；先使用当前 checkout，发布后再切换到实际包含这些能力的版本。
+本示例要求 SDK 源码包含 Agent v1 和 SSE。当前说明不承诺某个已经发布的包版本包含这些能力；先使用当前 checkout，发布后再切换到实际包含这些能力的版本。
 
 应用须开通 Agent 能力，用户能够正常使用 Agent，并提供有效的用户 access token。应用接口权限及用户授权须覆盖：
 
@@ -57,7 +57,7 @@ export AGENT_FILENAME='开发者报告.txt'
 uv run --python .venv/bin/python python samples/agent/sync_example.py upload
 ```
 
-显式 `AGENT_FILENAME` 决定实际上传名，不修改磁盘文件名。文件名应带匹配内容的扩展名，不能包含目录、换行或 NUL。读取输入文件后由示例关闭资源；Java 内存示例创建的临时文件会删除。未设置覆盖名称的通用 SDK 规则仍可从文件对象推断名称。
+`AGENT_FILENAME` 作为独立的 `filename` 表单字段发送，SDK 保留 `file` 部分原有的文件名。文件名应带匹配内容的扩展名，不能包含目录、换行或 NUL。读取输入文件后由示例关闭资源。
 
 上传成功输出 `AGENT_FILE_URI`。将这个值原样设置，再运行 chat；示例会在 contents 中添加文件引用：
 
@@ -143,4 +143,4 @@ uv run --python .venv/bin/python python samples/agent/sync_example.py upload
 uv run --python .venv/bin/python python samples/agent/async_example.py upload
 ```
 
-实际 tuple 是 `(原文件段名, 文件对象, "text/plain")`，业务 filename 覆盖文件段名。只为文本示例使用这个 MIME；其他文件应使用其正确 MIME 或默认 IOBase 路径。
+实际 tuple 是 `(原文件段名, 文件对象, "text/plain")`，其中的文件段名与表单字段 `filename` 分别传递。只为文本示例使用这个 MIME；其他文件应使用其正确 MIME 或默认 IOBase 路径。
