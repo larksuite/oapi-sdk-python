@@ -15,6 +15,7 @@ from .id_name_object import IdNameObject
 from .id_name_object import IdNameObject
 from .code_name_object import CodeNameObject
 from .target_major_info import TargetMajorInfo
+from .job_brand import JobBrand
 
 
 class Job(object):
@@ -55,6 +56,7 @@ class Job(object):
         "update_timestamp": str,
         "expiry_timestamp": str,
         "target_major_list": List[TargetMajorInfo],
+        "brand": JobBrand,
     }
 
     def __init__(self, d=None):
@@ -94,6 +96,7 @@ class Job(object):
         self.update_timestamp: Optional[str] = None
         self.expiry_timestamp: Optional[str] = None
         self.target_major_list: Optional[List[TargetMajorInfo]] = None
+        self.brand: Optional[JobBrand] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -251,6 +254,10 @@ class JobBuilder(object):
         self, target_major_list: List[TargetMajorInfo]
     ) -> "JobBuilder":
         self._job.target_major_list = target_major_list
+        return self
+
+    def brand(self, brand: JobBrand) -> "JobBuilder":
+        self._job.brand = brand
         return self
 
     def build(self) -> "Job":

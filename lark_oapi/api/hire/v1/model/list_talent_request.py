@@ -16,6 +16,7 @@ class ListTalentRequest(BaseRequest):
         self.page_token: Optional[str] = None
         self.user_id_type: Optional[str] = None
         self.query_option: Optional[str] = None
+        self.talent_pool_id: Optional[str] = None
 
     @staticmethod
     def builder() -> "ListTalentRequestBuilder":
@@ -68,6 +69,11 @@ class ListTalentRequestBuilder(object):
     def query_option(self, query_option: str) -> "ListTalentRequestBuilder":
         self._list_talent_request.query_option = query_option
         self._list_talent_request.add_query("query_option", query_option)
+        return self
+
+    def talent_pool_id(self, talent_pool_id: str) -> "ListTalentRequestBuilder":
+        self._list_talent_request.talent_pool_id = talent_pool_id
+        self._list_talent_request.add_query("talent_pool_id", talent_pool_id)
         return self
 
     def build(self) -> ListTalentRequest:

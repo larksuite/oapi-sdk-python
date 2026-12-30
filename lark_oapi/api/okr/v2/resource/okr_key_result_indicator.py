@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.list_okr_key_result_indicator_request import (
     ListOkrKeyResultIndicatorRequest,
 )
+
 from ..model.list_okr_key_result_indicator_response import (
     ListOkrKeyResultIndicatorResponse,
 )

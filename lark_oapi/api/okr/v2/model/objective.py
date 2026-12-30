@@ -21,6 +21,7 @@ class Objective(object):
         "weight": float,
         "deadline": int,
         "category_id": int,
+        "is_draft": bool,
     }
 
     def __init__(self, d=None):
@@ -36,6 +37,7 @@ class Objective(object):
         self.weight: Optional[float] = None
         self.deadline: Optional[int] = None
         self.category_id: Optional[int] = None
+        self.is_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -93,6 +95,10 @@ class ObjectiveBuilder(object):
 
     def category_id(self, category_id: int) -> "ObjectiveBuilder":
         self._objective.category_id = category_id
+        return self
+
+    def is_draft(self, is_draft: bool) -> "ObjectiveBuilder":
+        self._objective.is_draft = is_draft
         return self
 
     def build(self) -> "Objective":

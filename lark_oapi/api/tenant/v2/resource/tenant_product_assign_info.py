@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.query_tenant_product_assign_info_request import (
     QueryTenantProductAssignInfoRequest,
 )
+
 from ..model.query_tenant_product_assign_info_response import (
     QueryTenantProductAssignInfoResponse,
 )

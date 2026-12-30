@@ -10,28 +10,47 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.cancel_onboard_application_request import CancelOnboardApplicationRequest
+
 from ..model.cancel_onboard_application_response import CancelOnboardApplicationResponse
+
 from ..model.create_application_request import CreateApplicationRequest
+
 from ..model.create_application_response import CreateApplicationResponse
+
 from ..model.get_application_request import GetApplicationRequest
+
 from ..model.get_application_response import GetApplicationResponse
+
 from ..model.get_detail_application_request import GetDetailApplicationRequest
+
 from ..model.get_detail_application_response import GetDetailApplicationResponse
+
 from ..model.list_application_request import ListApplicationRequest
+
 from ..model.list_application_response import ListApplicationResponse
+
 from ..model.offer_application_request import OfferApplicationRequest
+
 from ..model.offer_application_response import OfferApplicationResponse
+
 from ..model.recover_application_request import RecoverApplicationRequest
+
 from ..model.recover_application_response import RecoverApplicationResponse
+
 from ..model.terminate_application_request import TerminateApplicationRequest
+
 from ..model.terminate_application_response import TerminateApplicationResponse
+
 from ..model.transfer_onboard_application_request import (
     TransferOnboardApplicationRequest,
 )
+
 from ..model.transfer_onboard_application_response import (
     TransferOnboardApplicationResponse,
 )
+
 from ..model.transfer_stage_application_request import TransferStageApplicationRequest
+
 from ..model.transfer_stage_application_response import TransferStageApplicationResponse
 
 

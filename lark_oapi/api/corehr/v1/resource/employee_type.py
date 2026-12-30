@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_employee_type_request import CreateEmployeeTypeRequest
+
 from ..model.create_employee_type_response import CreateEmployeeTypeResponse
+
 from ..model.delete_employee_type_request import DeleteEmployeeTypeRequest
+
 from ..model.delete_employee_type_response import DeleteEmployeeTypeResponse
+
 from ..model.get_employee_type_request import GetEmployeeTypeRequest
+
 from ..model.get_employee_type_response import GetEmployeeTypeResponse
+
 from ..model.list_employee_type_request import ListEmployeeTypeRequest
+
 from ..model.list_employee_type_response import ListEmployeeTypeResponse
+
 from ..model.patch_employee_type_request import PatchEmployeeTypeRequest
+
 from ..model.patch_employee_type_response import PatchEmployeeTypeResponse
 
 

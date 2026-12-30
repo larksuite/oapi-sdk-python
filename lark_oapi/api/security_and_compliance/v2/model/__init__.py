@@ -5,6 +5,7 @@ from .chat_meta import *
 from .department_id import *
 from .device_apply_record import *
 from .device_apply_record_event import *
+from .device_cert import *
 from .device_change_event import *
 from .device_record import *
 from .device_record_event import *

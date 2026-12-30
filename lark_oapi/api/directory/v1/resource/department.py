@@ -10,16 +10,27 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_department_request import CreateDepartmentRequest
+
 from ..model.create_department_response import CreateDepartmentResponse
+
 from ..model.delete_department_request import DeleteDepartmentRequest
+
 from ..model.delete_department_response import DeleteDepartmentResponse
+
 from ..model.filter_department_request import FilterDepartmentRequest
+
 from ..model.filter_department_response import FilterDepartmentResponse
+
 from ..model.mget_department_request import MgetDepartmentRequest
+
 from ..model.mget_department_response import MgetDepartmentResponse
+
 from ..model.patch_department_request import PatchDepartmentRequest
+
 from ..model.patch_department_response import PatchDepartmentResponse
+
 from ..model.search_department_request import SearchDepartmentRequest
+
 from ..model.search_department_response import SearchDepartmentResponse
 
 

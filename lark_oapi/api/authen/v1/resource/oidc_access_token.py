@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_oidc_access_token_request import CreateOidcAccessTokenRequest
+
 from ..model.create_oidc_access_token_response import CreateOidcAccessTokenResponse
 
 

@@ -12,24 +12,31 @@ from requests_toolbelt import MultipartEncoder
 from ..model.create_employees_international_assignment_request import (
     CreateEmployeesInternationalAssignmentRequest,
 )
+
 from ..model.create_employees_international_assignment_response import (
     CreateEmployeesInternationalAssignmentResponse,
 )
+
 from ..model.delete_employees_international_assignment_request import (
     DeleteEmployeesInternationalAssignmentRequest,
 )
+
 from ..model.delete_employees_international_assignment_response import (
     DeleteEmployeesInternationalAssignmentResponse,
 )
+
 from ..model.list_employees_international_assignment_request import (
     ListEmployeesInternationalAssignmentRequest,
 )
+
 from ..model.list_employees_international_assignment_response import (
     ListEmployeesInternationalAssignmentResponse,
 )
+
 from ..model.patch_employees_international_assignment_request import (
     PatchEmployeesInternationalAssignmentRequest,
 )
+
 from ..model.patch_employees_international_assignment_response import (
     PatchEmployeesInternationalAssignmentResponse,
 )

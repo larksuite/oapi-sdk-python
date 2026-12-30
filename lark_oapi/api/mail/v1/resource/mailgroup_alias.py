@@ -10,10 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_mailgroup_alias_request import CreateMailgroupAliasRequest
+
 from ..model.create_mailgroup_alias_response import CreateMailgroupAliasResponse
+
 from ..model.delete_mailgroup_alias_request import DeleteMailgroupAliasRequest
+
 from ..model.delete_mailgroup_alias_response import DeleteMailgroupAliasResponse
+
 from ..model.list_mailgroup_alias_request import ListMailgroupAliasRequest
+
 from ..model.list_mailgroup_alias_response import ListMailgroupAliasResponse
 
 

@@ -3,6 +3,10 @@
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .enum import Enum
+from .enum import Enum
+from .enum import Enum
+from .enum import Enum
+from .enum import Enum
 
 
 class SeverancePayInfo(object):
@@ -38,6 +42,10 @@ class SeverancePayInfo(object):
         "severance_pay_amount": str,
         "severance_pay_upper_limit": str,
         "severance_pay_calculate_explanation": str,
+        "standard_compensation_unit": Enum,
+        "other_compensation_unit": Enum,
+        "exceeding_compensation_unit": Enum,
+        "other_floating_unit": Enum,
     }
 
     def __init__(self, d=None):
@@ -72,6 +80,10 @@ class SeverancePayInfo(object):
         self.severance_pay_amount: Optional[str] = None
         self.severance_pay_upper_limit: Optional[str] = None
         self.severance_pay_calculate_explanation: Optional[str] = None
+        self.standard_compensation_unit: Optional[Enum] = None
+        self.other_compensation_unit: Optional[Enum] = None
+        self.exceeding_compensation_unit: Optional[Enum] = None
+        self.other_floating_unit: Optional[Enum] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -293,6 +305,32 @@ class SeverancePayInfoBuilder(object):
         self._severance_pay_info.severance_pay_calculate_explanation = (
             severance_pay_calculate_explanation
         )
+        return self
+
+    def standard_compensation_unit(
+        self, standard_compensation_unit: Enum
+    ) -> "SeverancePayInfoBuilder":
+        self._severance_pay_info.standard_compensation_unit = standard_compensation_unit
+        return self
+
+    def other_compensation_unit(
+        self, other_compensation_unit: Enum
+    ) -> "SeverancePayInfoBuilder":
+        self._severance_pay_info.other_compensation_unit = other_compensation_unit
+        return self
+
+    def exceeding_compensation_unit(
+        self, exceeding_compensation_unit: Enum
+    ) -> "SeverancePayInfoBuilder":
+        self._severance_pay_info.exceeding_compensation_unit = (
+            exceeding_compensation_unit
+        )
+        return self
+
+    def other_floating_unit(
+        self, other_floating_unit: Enum
+    ) -> "SeverancePayInfoBuilder":
+        self._severance_pay_info.other_floating_unit = other_floating_unit
         return self
 
     def build(self) -> "SeverancePayInfo":

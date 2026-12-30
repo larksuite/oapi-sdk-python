@@ -10,12 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_employee_type_enum_request import CreateEmployeeTypeEnumRequest
+
 from ..model.create_employee_type_enum_response import CreateEmployeeTypeEnumResponse
+
 from ..model.delete_employee_type_enum_request import DeleteEmployeeTypeEnumRequest
+
 from ..model.delete_employee_type_enum_response import DeleteEmployeeTypeEnumResponse
+
 from ..model.list_employee_type_enum_request import ListEmployeeTypeEnumRequest
+
 from ..model.list_employee_type_enum_response import ListEmployeeTypeEnumResponse
+
 from ..model.update_employee_type_enum_request import UpdateEmployeeTypeEnumRequest
+
 from ..model.update_employee_type_enum_response import UpdateEmployeeTypeEnumResponse
 
 

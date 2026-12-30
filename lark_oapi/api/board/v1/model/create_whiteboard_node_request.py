@@ -27,8 +27,8 @@ class CreateWhiteboardNodeRequestBuilder(object):
             "/open-apis/board/v1/whiteboards/:whiteboard_id/nodes"
         )
         create_whiteboard_node_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._create_whiteboard_node_request: CreateWhiteboardNodeRequest = (
             create_whiteboard_node_request

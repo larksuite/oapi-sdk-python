@@ -23,8 +23,8 @@ class CreateSectionRequestBuilder(object):
         create_section_request.http_method = HttpMethod.POST
         create_section_request.uri = "/open-apis/task/v2/sections"
         create_section_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._create_section_request: CreateSectionRequest = create_section_request
 

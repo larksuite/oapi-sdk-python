@@ -10,6 +10,7 @@ class CreateMessageRequestBody(object):
         "msg_type": str,
         "content": str,
         "uuid": str,
+        "send_mode": str,
     }
 
     def __init__(self, d=None):
@@ -17,6 +18,7 @@ class CreateMessageRequestBody(object):
         self.msg_type: Optional[str] = None
         self.content: Optional[str] = None
         self.uuid: Optional[str] = None
+        self.send_mode: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -42,6 +44,10 @@ class CreateMessageRequestBodyBuilder(object):
 
     def uuid(self, uuid: str) -> "CreateMessageRequestBodyBuilder":
         self._create_message_request_body.uuid = uuid
+        return self
+
+    def send_mode(self, send_mode: str) -> "CreateMessageRequestBodyBuilder":
+        self._create_message_request_body.send_mode = send_mode
         return self
 
     def build(self) -> "CreateMessageRequestBody":

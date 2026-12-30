@@ -2,6 +2,7 @@
 
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
+from .restricted_mode_white_list_setting import RestrictedModeWhiteListSetting
 
 
 class RestrictedModeSetting(object):
@@ -10,6 +11,7 @@ class RestrictedModeSetting(object):
         "screenshot_has_permission_setting": str,
         "download_has_permission_setting": str,
         "message_has_permission_setting": str,
+        "white_list_setting": RestrictedModeWhiteListSetting,
     }
 
     def __init__(self, d=None):
@@ -17,6 +19,7 @@ class RestrictedModeSetting(object):
         self.screenshot_has_permission_setting: Optional[str] = None
         self.download_has_permission_setting: Optional[str] = None
         self.message_has_permission_setting: Optional[str] = None
+        self.white_list_setting: Optional[RestrictedModeWhiteListSetting] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -54,6 +57,12 @@ class RestrictedModeSettingBuilder(object):
         self._restricted_mode_setting.message_has_permission_setting = (
             message_has_permission_setting
         )
+        return self
+
+    def white_list_setting(
+        self, white_list_setting: RestrictedModeWhiteListSetting
+    ) -> "RestrictedModeSettingBuilder":
+        self._restricted_mode_setting.white_list_setting = white_list_setting
         return self
 
     def build(self) -> "RestrictedModeSetting":

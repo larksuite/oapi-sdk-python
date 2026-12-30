@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.patch_application_contacts_range_request import (
     PatchApplicationContactsRangeRequest,
 )
+
 from ..model.patch_application_contacts_range_response import (
     PatchApplicationContactsRangeResponse,
 )

@@ -17,6 +17,7 @@ class MailSearchFilter(object):
         "has_attachment": bool,
         "is_unread": bool,
         "create_time": TimeRange,
+        "include_app_link": bool,
     }
 
     def __init__(self, d=None):
@@ -30,6 +31,7 @@ class MailSearchFilter(object):
         self.has_attachment: Optional[bool] = None
         self.is_unread: Optional[bool] = None
         self.create_time: Optional[TimeRange] = None
+        self.include_app_link: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -79,6 +81,10 @@ class MailSearchFilterBuilder(object):
 
     def create_time(self, create_time: TimeRange) -> "MailSearchFilterBuilder":
         self._mail_search_filter.create_time = create_time
+        return self
+
+    def include_app_link(self, include_app_link: bool) -> "MailSearchFilterBuilder":
+        self._mail_search_filter.include_app_link = include_app_link
         return self
 
     def build(self) -> "MailSearchFilter":

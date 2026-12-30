@@ -10,22 +10,39 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.add_to_folder_talent_request import AddToFolderTalentRequest
+
 from ..model.add_to_folder_talent_response import AddToFolderTalentResponse
+
 from ..model.batch_get_id_talent_request import BatchGetIdTalentRequest
+
 from ..model.batch_get_id_talent_response import BatchGetIdTalentResponse
+
 from ..model.combined_create_talent_request import CombinedCreateTalentRequest
+
 from ..model.combined_create_talent_response import CombinedCreateTalentResponse
+
 from ..model.combined_update_talent_request import CombinedUpdateTalentRequest
+
 from ..model.combined_update_talent_response import CombinedUpdateTalentResponse
+
 from ..model.get_talent_request import GetTalentRequest
+
 from ..model.get_talent_response import GetTalentResponse
+
 from ..model.list_talent_request import ListTalentRequest
+
 from ..model.list_talent_response import ListTalentResponse
+
 from ..model.onboard_status_talent_request import OnboardStatusTalentRequest
+
 from ..model.onboard_status_talent_response import OnboardStatusTalentResponse
+
 from ..model.remove_to_folder_talent_request import RemoveToFolderTalentRequest
+
 from ..model.remove_to_folder_talent_response import RemoveToFolderTalentResponse
+
 from ..model.tag_talent_request import TagTalentRequest
+
 from ..model.tag_talent_response import TagTalentResponse
 
 

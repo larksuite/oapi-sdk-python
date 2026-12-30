@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.detect_text_request import DetectTextRequest
+
 from ..model.detect_text_response import DetectTextResponse
+
 from ..model.translate_text_request import TranslateTextRequest
+
 from ..model.translate_text_response import TranslateTextResponse
 
 

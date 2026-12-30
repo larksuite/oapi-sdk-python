@@ -23,6 +23,7 @@ class DocFilter(object):
         "my_edit_time": TimeRange,
         "my_comment_time": TimeRange,
         "original_creator_ids": List[str],
+        "secure_label_ids": List[str],
     }
 
     def __init__(self, d=None):
@@ -39,6 +40,7 @@ class DocFilter(object):
         self.my_edit_time: Optional[TimeRange] = None
         self.my_comment_time: Optional[TimeRange] = None
         self.original_creator_ids: Optional[List[str]] = None
+        self.secure_label_ids: Optional[List[str]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -102,6 +104,10 @@ class DocFilterBuilder(object):
         self, original_creator_ids: List[str]
     ) -> "DocFilterBuilder":
         self._doc_filter.original_creator_ids = original_creator_ids
+        return self
+
+    def secure_label_ids(self, secure_label_ids: List[str]) -> "DocFilterBuilder":
+        self._doc_filter.secure_label_ids = secure_label_ids
         return self
 
     def build(self) -> "DocFilter":

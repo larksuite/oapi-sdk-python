@@ -10,22 +10,35 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_public_mailbox_request import CreatePublicMailboxRequest
+
 from ..model.create_public_mailbox_response import CreatePublicMailboxResponse
+
 from ..model.delete_public_mailbox_request import DeletePublicMailboxRequest
+
 from ..model.delete_public_mailbox_response import DeletePublicMailboxResponse
+
 from ..model.get_public_mailbox_request import GetPublicMailboxRequest
+
 from ..model.get_public_mailbox_response import GetPublicMailboxResponse
+
 from ..model.list_public_mailbox_request import ListPublicMailboxRequest
+
 from ..model.list_public_mailbox_response import ListPublicMailboxResponse
+
 from ..model.patch_public_mailbox_request import PatchPublicMailboxRequest
+
 from ..model.patch_public_mailbox_response import PatchPublicMailboxResponse
+
 from ..model.remove_to_recycle_bin_public_mailbox_request import (
     RemoveToRecycleBinPublicMailboxRequest,
 )
+
 from ..model.remove_to_recycle_bin_public_mailbox_response import (
     RemoveToRecycleBinPublicMailboxResponse,
 )
+
 from ..model.update_public_mailbox_request import UpdatePublicMailboxRequest
+
 from ..model.update_public_mailbox_response import UpdatePublicMailboxResponse
 
 

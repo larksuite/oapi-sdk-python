@@ -10,16 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_external_application_request import CreateExternalApplicationRequest
+
 from ..model.create_external_application_response import (
     CreateExternalApplicationResponse,
 )
+
 from ..model.delete_external_application_request import DeleteExternalApplicationRequest
+
 from ..model.delete_external_application_response import (
     DeleteExternalApplicationResponse,
 )
+
 from ..model.list_external_application_request import ListExternalApplicationRequest
+
 from ..model.list_external_application_response import ListExternalApplicationResponse
+
 from ..model.update_external_application_request import UpdateExternalApplicationRequest
+
 from ..model.update_external_application_response import (
     UpdateExternalApplicationResponse,
 )

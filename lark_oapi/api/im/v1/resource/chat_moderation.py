@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_chat_moderation_request import GetChatModerationRequest
+
 from ..model.get_chat_moderation_response import GetChatModerationResponse
+
 from ..model.update_chat_moderation_request import UpdateChatModerationRequest
+
 from ..model.update_chat_moderation_response import UpdateChatModerationResponse
 
 

@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_chat_tab_request import CreateChatTabRequest
+
 from ..model.create_chat_tab_response import CreateChatTabResponse
+
 from ..model.delete_tabs_chat_tab_request import DeleteTabsChatTabRequest
+
 from ..model.delete_tabs_chat_tab_response import DeleteTabsChatTabResponse
+
 from ..model.list_tabs_chat_tab_request import ListTabsChatTabRequest
+
 from ..model.list_tabs_chat_tab_response import ListTabsChatTabResponse
+
 from ..model.sort_tabs_chat_tab_request import SortTabsChatTabRequest
+
 from ..model.sort_tabs_chat_tab_response import SortTabsChatTabResponse
+
 from ..model.update_tabs_chat_tab_request import UpdateTabsChatTabRequest
+
 from ..model.update_tabs_chat_tab_response import UpdateTabsChatTabResponse
 
 

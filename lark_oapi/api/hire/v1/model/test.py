@@ -29,6 +29,7 @@ class Test(object):
         "reviewer": str,
         "review_created_at": str,
         "created_at": str,
+        "reviewer_assignment_id": str,
     }
 
     def __init__(self, d=None):
@@ -52,6 +53,7 @@ class Test(object):
         self.reviewer: Optional[str] = None
         self.review_created_at: Optional[str] = None
         self.created_at: Optional[str] = None
+        self.reviewer_assignment_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -143,6 +145,10 @@ class TestBuilder(object):
 
     def created_at(self, created_at: str) -> "TestBuilder":
         self._test.created_at = created_at
+        return self
+
+    def reviewer_assignment_id(self, reviewer_assignment_id: str) -> "TestBuilder":
+        self._test.reviewer_assignment_id = reviewer_assignment_id
         return self
 
     def build(self) -> "Test":

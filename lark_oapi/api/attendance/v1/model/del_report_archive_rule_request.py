@@ -24,10 +24,7 @@ class DelReportArchiveRuleRequestBuilder(object):
         del_report_archive_rule_request.uri = (
             "/open-apis/attendance/v1/archive_rule/del_report"
         )
-        del_report_archive_rule_request.token_types = {
-            AccessTokenType.TENANT,
-            AccessTokenType.USER,
-        }
+        del_report_archive_rule_request.token_types = {AccessTokenType.TENANT}
         self._del_report_archive_rule_request: DelReportArchiveRuleRequest = (
             del_report_archive_rule_request
         )

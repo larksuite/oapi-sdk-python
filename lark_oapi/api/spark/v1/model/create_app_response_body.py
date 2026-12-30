@@ -3,15 +3,18 @@
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .app import App
+from .create_app_access_scope_result import CreateAppAccessScopeResult
 
 
 class CreateAppResponseBody(object):
     _types = {
         "app": App,
+        "access_scope_result": CreateAppAccessScopeResult,
     }
 
     def __init__(self, d=None):
         self.app: Optional[App] = None
+        self.access_scope_result: Optional[CreateAppAccessScopeResult] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -25,6 +28,12 @@ class CreateAppResponseBodyBuilder(object):
 
     def app(self, app: App) -> "CreateAppResponseBodyBuilder":
         self._create_app_response_body.app = app
+        return self
+
+    def access_scope_result(
+        self, access_scope_result: CreateAppAccessScopeResult
+    ) -> "CreateAppResponseBodyBuilder":
+        self._create_app_response_body.access_scope_result = access_scope_result
         return self
 
     def build(self) -> "CreateAppResponseBody":

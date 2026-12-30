@@ -55,7 +55,9 @@ class WebhookCredentials:
     verification_token: str = ""
 
     def __post_init__(self) -> None:
-        if not isinstance(self.encrypt_key, str) or not isinstance(self.verification_token, str):
+        if not isinstance(self.encrypt_key, str) or not isinstance(
+            self.verification_token, str
+        ):
             raise ValueError("webhook credentials must contain strings")
 
 
@@ -212,7 +214,9 @@ class EventDispatcherHandler(HttpHandler):
             # Copy both values once so a later provider update cannot affect this request.
             encrypt_key = credentials.encrypt_key
             verification_token = credentials.verification_token
-            if not isinstance(encrypt_key, str) or not isinstance(verification_token, str):
+            if not isinstance(encrypt_key, str) or not isinstance(
+                verification_token, str
+            ):
                 raise ValueError("invalid webhook credentials provider result")
             return encrypt_key, verification_token
         except Exception:
@@ -1493,6 +1497,18 @@ class EventDispatcherHandlerBuilder(object):
         )
         return self
 
+    def register_p2_corehr_pre_hire_updated_v2(
+        self, f: Callable[[P2CorehrPreHireUpdatedV2], None]
+    ) -> "EventDispatcherHandlerBuilder":
+        if "p2.corehr.pre_hire.updated_v2" in self._processorMap:
+            raise EventException(
+                "processor already registered, type: p2.corehr.pre_hire.updated_v2"
+            )
+        self._processorMap["p2.corehr.pre_hire.updated_v2"] = (
+            P2CorehrPreHireUpdatedV2Processor(f)
+        )
+        return self
+
     def register_p2_corehr_probation_updated_v2(
         self, f: Callable[[P2CorehrProbationUpdatedV2], None]
     ) -> "EventDispatcherHandlerBuilder":
@@ -1574,6 +1590,30 @@ class EventDispatcherHandlerBuilder(object):
             )
         self._processorMap["p2.corehr.process_comment_info.updated_v2"] = (
             P2CorehrProcessCommentInfoUpdatedV2Processor(f)
+        )
+        return self
+
+    def register_p2_corehr_severance_pay_calculate_status_update_v2(
+        self, f: Callable[[P2CorehrSeverancePayCalculateStatusUpdateV2], None]
+    ) -> "EventDispatcherHandlerBuilder":
+        if "p2.corehr.severance_pay.calculate_status_update_v2" in self._processorMap:
+            raise EventException(
+                "processor already registered, type: p2.corehr.severance_pay.calculate_status_update_v2"
+            )
+        self._processorMap["p2.corehr.severance_pay.calculate_status_update_v2"] = (
+            P2CorehrSeverancePayCalculateStatusUpdateV2Processor(f)
+        )
+        return self
+
+    def register_p2_corehr_severance_pay_status_update_v2(
+        self, f: Callable[[P2CorehrSeverancePayStatusUpdateV2], None]
+    ) -> "EventDispatcherHandlerBuilder":
+        if "p2.corehr.severance_pay.status_update_v2" in self._processorMap:
+            raise EventException(
+                "processor already registered, type: p2.corehr.severance_pay.status_update_v2"
+            )
+        self._processorMap["p2.corehr.severance_pay.status_update_v2"] = (
+            P2CorehrSeverancePayStatusUpdateV2Processor(f)
         )
         return self
 
@@ -2678,7 +2718,9 @@ class EventDispatcherHandlerBuilder(object):
         event_dispatcher_handler = EventDispatcherHandler()
         event_dispatcher_handler._encrypt_key = self._encrypt_key
         event_dispatcher_handler._verification_token = self._verification_token
-        event_dispatcher_handler._webhook_credentials_provider = self._webhook_credentials_provider
+        event_dispatcher_handler._webhook_credentials_provider = (
+            self._webhook_credentials_provider
+        )
         event_dispatcher_handler._processorMap = self._processorMap
         event_dispatcher_handler._callback_processor_map = self._callback_processor_map
         return event_dispatcher_handler

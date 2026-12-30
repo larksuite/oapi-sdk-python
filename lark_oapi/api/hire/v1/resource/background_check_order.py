@@ -12,10 +12,13 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_query_background_check_order_request import (
     BatchQueryBackgroundCheckOrderRequest,
 )
+
 from ..model.batch_query_background_check_order_response import (
     BatchQueryBackgroundCheckOrderResponse,
 )
+
 from ..model.list_background_check_order_request import ListBackgroundCheckOrderRequest
+
 from ..model.list_background_check_order_response import (
     ListBackgroundCheckOrderResponse,
 )

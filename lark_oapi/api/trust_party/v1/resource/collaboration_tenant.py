@@ -10,12 +10,17 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_collaboration_tenant_request import GetCollaborationTenantRequest
+
 from ..model.get_collaboration_tenant_response import GetCollaborationTenantResponse
+
 from ..model.list_collaboration_tenant_request import ListCollaborationTenantRequest
+
 from ..model.list_collaboration_tenant_response import ListCollaborationTenantResponse
+
 from ..model.visible_organization_collaboration_tenant_request import (
     VisibleOrganizationCollaborationTenantRequest,
 )
+
 from ..model.visible_organization_collaboration_tenant_response import (
     VisibleOrganizationCollaborationTenantResponse,
 )

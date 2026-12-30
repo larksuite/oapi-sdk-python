@@ -14,6 +14,7 @@ class PatchOkrIndicatorRequestBody(object):
         "current_value": float,
         "unit": IndicatorUnit,
         "indicator_status": int,
+        "apply_to_draft": bool,
     }
 
     def __init__(self, d=None):
@@ -24,6 +25,7 @@ class PatchOkrIndicatorRequestBody(object):
         self.current_value: Optional[float] = None
         self.unit: Optional[IndicatorUnit] = None
         self.indicator_status: Optional[int] = None
+        self.apply_to_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -75,6 +77,12 @@ class PatchOkrIndicatorRequestBodyBuilder(object):
         self, indicator_status: int
     ) -> "PatchOkrIndicatorRequestBodyBuilder":
         self._patch_okr_indicator_request_body.indicator_status = indicator_status
+        return self
+
+    def apply_to_draft(
+        self, apply_to_draft: bool
+    ) -> "PatchOkrIndicatorRequestBodyBuilder":
+        self._patch_okr_indicator_request_body.apply_to_draft = apply_to_draft
         return self
 
     def build(self) -> "PatchOkrIndicatorRequestBody":

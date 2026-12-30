@@ -10,12 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_collaboration_rule_request import CreateCollaborationRuleRequest
+
 from ..model.create_collaboration_rule_response import CreateCollaborationRuleResponse
+
 from ..model.delete_collaboration_rule_request import DeleteCollaborationRuleRequest
+
 from ..model.delete_collaboration_rule_response import DeleteCollaborationRuleResponse
+
 from ..model.list_collaboration_rule_request import ListCollaborationRuleRequest
+
 from ..model.list_collaboration_rule_response import ListCollaborationRuleResponse
+
 from ..model.update_collaboration_rule_request import UpdateCollaborationRuleRequest
+
 from ..model.update_collaboration_rule_response import UpdateCollaborationRuleResponse
 
 

@@ -9,11 +9,13 @@ class PatchTaskRequestBody(object):
     _types = {
         "task": InputTask,
         "update_fields": List[str],
+        "execution_id": str,
     }
 
     def __init__(self, d=None):
         self.task: Optional[InputTask] = None
         self.update_fields: Optional[List[str]] = None
+        self.execution_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -31,6 +33,10 @@ class PatchTaskRequestBodyBuilder(object):
 
     def update_fields(self, update_fields: List[str]) -> "PatchTaskRequestBodyBuilder":
         self._patch_task_request_body.update_fields = update_fields
+        return self
+
+    def execution_id(self, execution_id: str) -> "PatchTaskRequestBodyBuilder":
+        self._patch_task_request_body.execution_id = execution_id
         return self
 
     def build(self) -> "PatchTaskRequestBody":

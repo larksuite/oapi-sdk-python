@@ -12,12 +12,17 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_change_talent_pool_talent_pool_request import (
     BatchChangeTalentPoolTalentPoolRequest,
 )
+
 from ..model.batch_change_talent_pool_talent_pool_response import (
     BatchChangeTalentPoolTalentPoolResponse,
 )
+
 from ..model.move_talent_talent_pool_request import MoveTalentTalentPoolRequest
+
 from ..model.move_talent_talent_pool_response import MoveTalentTalentPoolResponse
+
 from ..model.search_talent_pool_request import SearchTalentPoolRequest
+
 from ..model.search_talent_pool_response import SearchTalentPoolResponse
 
 

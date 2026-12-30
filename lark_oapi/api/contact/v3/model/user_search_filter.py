@@ -11,6 +11,8 @@ class UserSearchFilter(object):
         "exclude_outer_contact": bool,
         "has_enterprise_email": bool,
         "user_ids": List[str],
+        "is_need_agent": bool,
+        "only_agent": bool,
     }
 
     def __init__(self, d=None):
@@ -19,6 +21,8 @@ class UserSearchFilter(object):
         self.exclude_outer_contact: Optional[bool] = None
         self.has_enterprise_email: Optional[bool] = None
         self.user_ids: Optional[List[str]] = None
+        self.is_need_agent: Optional[bool] = None
+        self.only_agent: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -52,6 +56,14 @@ class UserSearchFilterBuilder(object):
 
     def user_ids(self, user_ids: List[str]) -> "UserSearchFilterBuilder":
         self._user_search_filter.user_ids = user_ids
+        return self
+
+    def is_need_agent(self, is_need_agent: bool) -> "UserSearchFilterBuilder":
+        self._user_search_filter.is_need_agent = is_need_agent
+        return self
+
+    def only_agent(self, only_agent: bool) -> "UserSearchFilterBuilder":
+        self._user_search_filter.only_agent = only_agent
         return self
 
     def build(self) -> "UserSearchFilter":

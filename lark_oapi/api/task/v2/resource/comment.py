@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_comment_request import CreateCommentRequest
+
 from ..model.create_comment_response import CreateCommentResponse
+
 from ..model.delete_comment_request import DeleteCommentRequest
+
 from ..model.delete_comment_response import DeleteCommentResponse
+
 from ..model.get_comment_request import GetCommentRequest
+
 from ..model.get_comment_response import GetCommentResponse
+
 from ..model.list_comment_request import ListCommentRequest
+
 from ..model.list_comment_response import ListCommentResponse
+
 from ..model.patch_comment_request import PatchCommentRequest
+
 from ..model.patch_comment_response import PatchCommentResponse
 
 

@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.search_diversity_inclusion_request import SearchDiversityInclusionRequest
+
 from ..model.search_diversity_inclusion_response import SearchDiversityInclusionResponse
 
 

@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_attachment_request import GetAttachmentRequest
+
 from ..model.get_attachment_response import GetAttachmentResponse
 
 

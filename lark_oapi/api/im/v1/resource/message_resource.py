@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_message_resource_request import GetMessageResourceRequest
+
 from ..model.get_message_resource_response import GetMessageResourceResponse
 
 

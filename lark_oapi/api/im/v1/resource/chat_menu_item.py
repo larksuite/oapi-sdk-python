@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.patch_chat_menu_item_request import PatchChatMenuItemRequest
+
 from ..model.patch_chat_menu_item_response import PatchChatMenuItemResponse
 
 

@@ -29,6 +29,9 @@ class QueryRecurringPaymentRequestBody(object):
         "onboard_date_lte": str,
         "offboard_date_gte": str,
         "offboard_date_lte": str,
+        "actual_suspension_date_gte": str,
+        "actual_suspension_date_lte": str,
+        "issuance_country_region_ids": List[str],
     }
 
     def __init__(self, d=None):
@@ -55,6 +58,9 @@ class QueryRecurringPaymentRequestBody(object):
         self.onboard_date_lte: Optional[str] = None
         self.offboard_date_gte: Optional[str] = None
         self.offboard_date_lte: Optional[str] = None
+        self.actual_suspension_date_gte: Optional[str] = None
+        self.actual_suspension_date_lte: Optional[str] = None
+        self.issuance_country_region_ids: Optional[List[str]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -202,6 +208,30 @@ class QueryRecurringPaymentRequestBodyBuilder(object):
         self, offboard_date_lte: str
     ) -> "QueryRecurringPaymentRequestBodyBuilder":
         self._query_recurring_payment_request_body.offboard_date_lte = offboard_date_lte
+        return self
+
+    def actual_suspension_date_gte(
+        self, actual_suspension_date_gte: str
+    ) -> "QueryRecurringPaymentRequestBodyBuilder":
+        self._query_recurring_payment_request_body.actual_suspension_date_gte = (
+            actual_suspension_date_gte
+        )
+        return self
+
+    def actual_suspension_date_lte(
+        self, actual_suspension_date_lte: str
+    ) -> "QueryRecurringPaymentRequestBodyBuilder":
+        self._query_recurring_payment_request_body.actual_suspension_date_lte = (
+            actual_suspension_date_lte
+        )
+        return self
+
+    def issuance_country_region_ids(
+        self, issuance_country_region_ids: List[str]
+    ) -> "QueryRecurringPaymentRequestBodyBuilder":
+        self._query_recurring_payment_request_body.issuance_country_region_ids = (
+            issuance_country_region_ids
+        )
         return self
 
     def build(self) -> "QueryRecurringPaymentRequestBody":

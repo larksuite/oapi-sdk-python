@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.delete_okr_alignment_request import DeleteOkrAlignmentRequest
+
 from ..model.delete_okr_alignment_response import DeleteOkrAlignmentResponse
+
 from ..model.get_okr_alignment_request import GetOkrAlignmentRequest
+
 from ..model.get_okr_alignment_response import GetOkrAlignmentResponse
 
 

@@ -21,7 +21,7 @@ class GetCommentRequestBuilder(object):
         get_comment_request = GetCommentRequest()
         get_comment_request.http_method = HttpMethod.GET
         get_comment_request.uri = "/open-apis/task/v2/comments/:comment_id"
-        get_comment_request.token_types = {AccessTokenType.TENANT, AccessTokenType.USER}
+        get_comment_request.token_types = {AccessTokenType.USER, AccessTokenType.TENANT}
         self._get_comment_request: GetCommentRequest = get_comment_request
 
     def user_id_type(self, user_id_type: str) -> "GetCommentRequestBuilder":

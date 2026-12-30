@@ -9,21 +9,146 @@ from lark_oapi.core.http import Transport
 from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
+from ..model.download_url_auto_reply_image_user_mailbox_setting_request import (
+    DownloadUrlAutoReplyImageUserMailboxSettingRequest,
+)
+
+from ..model.download_url_auto_reply_image_user_mailbox_setting_response import (
+    DownloadUrlAutoReplyImageUserMailboxSettingResponse,
+)
+
+from ..model.get_auto_reply_user_mailbox_setting_request import (
+    GetAutoReplyUserMailboxSettingRequest,
+)
+
+from ..model.get_auto_reply_user_mailbox_setting_response import (
+    GetAutoReplyUserMailboxSettingResponse,
+)
+
 from ..model.get_signatures_user_mailbox_setting_request import (
     GetSignaturesUserMailboxSettingRequest,
 )
+
 from ..model.get_signatures_user_mailbox_setting_response import (
     GetSignaturesUserMailboxSettingResponse,
 )
+
 from ..model.send_as_user_mailbox_setting_request import SendAsUserMailboxSettingRequest
+
 from ..model.send_as_user_mailbox_setting_response import (
     SendAsUserMailboxSettingResponse,
+)
+
+from ..model.update_auto_reply_user_mailbox_setting_request import (
+    UpdateAutoReplyUserMailboxSettingRequest,
+)
+
+from ..model.update_auto_reply_user_mailbox_setting_response import (
+    UpdateAutoReplyUserMailboxSettingResponse,
 )
 
 
 class UserMailboxSetting(object):
     def __init__(self, config: Config) -> None:
         self.config: Config = config
+
+    def download_url_auto_reply_image(
+        self,
+        request: DownloadUrlAutoReplyImageUserMailboxSettingRequest,
+        option: Optional[RequestOption] = None,
+    ) -> DownloadUrlAutoReplyImageUserMailboxSettingResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 添加 content-type
+        if request.body is not None:
+            option.headers[CONTENT_TYPE] = f"{APPLICATION_JSON}; charset=utf-8"
+
+        # 发起请求
+        resp: RawResponse = Transport.execute(self.config, request, option)
+
+        # 反序列化
+        response: DownloadUrlAutoReplyImageUserMailboxSettingResponse = JSON.unmarshal(
+            str(resp.content, UTF_8),
+            DownloadUrlAutoReplyImageUserMailboxSettingResponse,
+        )
+        response.raw = resp
+
+        return response
+
+    async def adownload_url_auto_reply_image(
+        self,
+        request: DownloadUrlAutoReplyImageUserMailboxSettingRequest,
+        option: Optional[RequestOption] = None,
+    ) -> DownloadUrlAutoReplyImageUserMailboxSettingResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 发起请求
+        resp: RawResponse = await Transport.aexecute(self.config, request, option)
+
+        # 反序列化
+        response: DownloadUrlAutoReplyImageUserMailboxSettingResponse = JSON.unmarshal(
+            str(resp.content, UTF_8),
+            DownloadUrlAutoReplyImageUserMailboxSettingResponse,
+        )
+        response.raw = resp
+
+        return response
+
+    def get_auto_reply(
+        self,
+        request: GetAutoReplyUserMailboxSettingRequest,
+        option: Optional[RequestOption] = None,
+    ) -> GetAutoReplyUserMailboxSettingResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 添加 content-type
+        if request.body is not None:
+            option.headers[CONTENT_TYPE] = f"{APPLICATION_JSON}; charset=utf-8"
+
+        # 发起请求
+        resp: RawResponse = Transport.execute(self.config, request, option)
+
+        # 反序列化
+        response: GetAutoReplyUserMailboxSettingResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), GetAutoReplyUserMailboxSettingResponse
+        )
+        response.raw = resp
+
+        return response
+
+    async def aget_auto_reply(
+        self,
+        request: GetAutoReplyUserMailboxSettingRequest,
+        option: Optional[RequestOption] = None,
+    ) -> GetAutoReplyUserMailboxSettingResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 发起请求
+        resp: RawResponse = await Transport.aexecute(self.config, request, option)
+
+        # 反序列化
+        response: GetAutoReplyUserMailboxSettingResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), GetAutoReplyUserMailboxSettingResponse
+        )
+        response.raw = resp
+
+        return response
 
     def get_signatures(
         self,
@@ -116,6 +241,54 @@ class UserMailboxSetting(object):
         # 反序列化
         response: SendAsUserMailboxSettingResponse = JSON.unmarshal(
             str(resp.content, UTF_8), SendAsUserMailboxSettingResponse
+        )
+        response.raw = resp
+
+        return response
+
+    def update_auto_reply(
+        self,
+        request: UpdateAutoReplyUserMailboxSettingRequest,
+        option: Optional[RequestOption] = None,
+    ) -> UpdateAutoReplyUserMailboxSettingResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 添加 content-type
+        if request.body is not None:
+            option.headers[CONTENT_TYPE] = f"{APPLICATION_JSON}; charset=utf-8"
+
+        # 发起请求
+        resp: RawResponse = Transport.execute(self.config, request, option)
+
+        # 反序列化
+        response: UpdateAutoReplyUserMailboxSettingResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), UpdateAutoReplyUserMailboxSettingResponse
+        )
+        response.raw = resp
+
+        return response
+
+    async def aupdate_auto_reply(
+        self,
+        request: UpdateAutoReplyUserMailboxSettingRequest,
+        option: Optional[RequestOption] = None,
+    ) -> UpdateAutoReplyUserMailboxSettingResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 发起请求
+        resp: RawResponse = await Transport.aexecute(self.config, request, option)
+
+        # 反序列化
+        response: UpdateAutoReplyUserMailboxSettingResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), UpdateAutoReplyUserMailboxSettingResponse
         )
         response.raw = resp
 

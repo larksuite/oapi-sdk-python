@@ -3,6 +3,7 @@
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .contract_period_info import ContractPeriodInfo
+from .offer_cost_center_allocation_input import OfferCostCenterAllocationInput
 
 
 class OfferBasicInfo(object):
@@ -31,6 +32,14 @@ class OfferBasicInfo(object):
         "job_offered": str,
         "job_grade_id": str,
         "pathway_id": str,
+        "company_main_body_id": str,
+        "employee_subtype_id": str,
+        "contract_type_id": str,
+        "contract_term_type_id": str,
+        "social_security_city_id": str,
+        "provident_fund_city_id": str,
+        "cost_centers": List[OfferCostCenterAllocationInput],
+        "nationality_code": str,
     }
 
     def __init__(self, d=None):
@@ -58,6 +67,14 @@ class OfferBasicInfo(object):
         self.job_offered: Optional[str] = None
         self.job_grade_id: Optional[str] = None
         self.pathway_id: Optional[str] = None
+        self.company_main_body_id: Optional[str] = None
+        self.employee_subtype_id: Optional[str] = None
+        self.contract_type_id: Optional[str] = None
+        self.contract_term_type_id: Optional[str] = None
+        self.social_security_city_id: Optional[str] = None
+        self.provident_fund_city_id: Optional[str] = None
+        self.cost_centers: Optional[List[OfferCostCenterAllocationInput]] = None
+        self.nationality_code: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -173,6 +190,48 @@ class OfferBasicInfoBuilder(object):
 
     def pathway_id(self, pathway_id: str) -> "OfferBasicInfoBuilder":
         self._offer_basic_info.pathway_id = pathway_id
+        return self
+
+    def company_main_body_id(
+        self, company_main_body_id: str
+    ) -> "OfferBasicInfoBuilder":
+        self._offer_basic_info.company_main_body_id = company_main_body_id
+        return self
+
+    def employee_subtype_id(self, employee_subtype_id: str) -> "OfferBasicInfoBuilder":
+        self._offer_basic_info.employee_subtype_id = employee_subtype_id
+        return self
+
+    def contract_type_id(self, contract_type_id: str) -> "OfferBasicInfoBuilder":
+        self._offer_basic_info.contract_type_id = contract_type_id
+        return self
+
+    def contract_term_type_id(
+        self, contract_term_type_id: str
+    ) -> "OfferBasicInfoBuilder":
+        self._offer_basic_info.contract_term_type_id = contract_term_type_id
+        return self
+
+    def social_security_city_id(
+        self, social_security_city_id: str
+    ) -> "OfferBasicInfoBuilder":
+        self._offer_basic_info.social_security_city_id = social_security_city_id
+        return self
+
+    def provident_fund_city_id(
+        self, provident_fund_city_id: str
+    ) -> "OfferBasicInfoBuilder":
+        self._offer_basic_info.provident_fund_city_id = provident_fund_city_id
+        return self
+
+    def cost_centers(
+        self, cost_centers: List[OfferCostCenterAllocationInput]
+    ) -> "OfferBasicInfoBuilder":
+        self._offer_basic_info.cost_centers = cost_centers
+        return self
+
+    def nationality_code(self, nationality_code: str) -> "OfferBasicInfoBuilder":
+        self._offer_basic_info.nationality_code = nationality_code
         return self
 
     def build(self) -> "OfferBasicInfo":

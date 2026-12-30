@@ -28,8 +28,8 @@ class BatchDeleteWhiteboardNodeRequestBuilder(object):
             "/open-apis/board/v1/whiteboards/:whiteboard_id/nodes/batch_delete"
         )
         batch_delete_whiteboard_node_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._batch_delete_whiteboard_node_request: BatchDeleteWhiteboardNodeRequest = (
             batch_delete_whiteboard_node_request

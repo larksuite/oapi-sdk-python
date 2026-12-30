@@ -8,6 +8,7 @@ from lark_oapi.core.enum import HttpMethod, AccessTokenType
 class DeleteOkrKeyResultRequest(BaseRequest):
     def __init__(self) -> None:
         super().__init__()
+        self.apply_to_draft: Optional[bool] = None
         self.key_result_id: Optional[str] = None
 
     @staticmethod
@@ -29,6 +30,13 @@ class DeleteOkrKeyResultRequestBuilder(object):
         self._delete_okr_key_result_request: DeleteOkrKeyResultRequest = (
             delete_okr_key_result_request
         )
+
+    def apply_to_draft(
+        self, apply_to_draft: bool
+    ) -> "DeleteOkrKeyResultRequestBuilder":
+        self._delete_okr_key_result_request.apply_to_draft = apply_to_draft
+        self._delete_okr_key_result_request.add_query("apply_to_draft", apply_to_draft)
+        return self
 
     def key_result_id(self, key_result_id: str) -> "DeleteOkrKeyResultRequestBuilder":
         self._delete_okr_key_result_request.key_result_id = key_result_id

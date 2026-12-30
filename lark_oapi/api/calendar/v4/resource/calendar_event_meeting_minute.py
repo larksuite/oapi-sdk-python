@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.create_calendar_event_meeting_minute_request import (
     CreateCalendarEventMeetingMinuteRequest,
 )
+
 from ..model.create_calendar_event_meeting_minute_response import (
     CreateCalendarEventMeetingMinuteResponse,
 )

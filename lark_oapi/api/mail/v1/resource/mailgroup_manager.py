@@ -12,16 +12,21 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_create_mailgroup_manager_request import (
     BatchCreateMailgroupManagerRequest,
 )
+
 from ..model.batch_create_mailgroup_manager_response import (
     BatchCreateMailgroupManagerResponse,
 )
+
 from ..model.batch_delete_mailgroup_manager_request import (
     BatchDeleteMailgroupManagerRequest,
 )
+
 from ..model.batch_delete_mailgroup_manager_response import (
     BatchDeleteMailgroupManagerResponse,
 )
+
 from ..model.list_mailgroup_manager_request import ListMailgroupManagerRequest
+
 from ..model.list_mailgroup_manager_response import ListMailgroupManagerResponse
 
 

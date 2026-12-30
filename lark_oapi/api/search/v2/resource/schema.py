@@ -10,12 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_schema_request import CreateSchemaRequest
+
 from ..model.create_schema_response import CreateSchemaResponse
+
 from ..model.delete_schema_request import DeleteSchemaRequest
+
 from ..model.delete_schema_response import DeleteSchemaResponse
+
 from ..model.get_schema_request import GetSchemaRequest
+
 from ..model.get_schema_response import GetSchemaResponse
+
 from ..model.patch_schema_request import PatchSchemaRequest
+
 from ..model.patch_schema_response import PatchSchemaResponse
 
 

@@ -34,7 +34,8 @@ class Field(object):
         self.type: Optional[str] = None
         self.name: Optional[str] = None
         self.description: Optional[str] = None
-        self.style: Optional[Dict[str, Any]] = None
+        # Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
+        self.style: Optional["Dict[str, Any]"] = None
         self.multiple: Optional[bool] = None
         self.options: Optional[List[FieldOption]] = None
         self.dynamic_options_source: Optional[DynamicFieldOptionSource] = None
@@ -44,11 +45,13 @@ class Field(object):
         self.expression: Optional[str] = None
         self.from_: Optional[str] = None
         self.select: Optional[str] = None
-        self.where: Optional[Dict[str, Any]] = None
+        # Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
+        self.where: Optional["Dict[str, Any]"] = None
         self.aggregate: Optional[str] = None
         self.accepted_file_types: Optional[List[str]] = None
         self.input_type: Optional[str] = None
-        self.default_value: Optional[Any] = None
+        # Union candidates: string, int, int64, float, boolean, list, list, list. Caller supplies business discriminator fields.
+        self.default_value: Optional["Any"] = None
         self.calc_result_type: Optional[CalcResultType] = None
         init(self, d, self._types)
 
@@ -73,7 +76,7 @@ class FieldBuilder(object):
         self._field.description = description
         return self
 
-    def style(self, style: Dict[str, Any]) -> "FieldBuilder":
+    def style(self, style: "Dict[str, Any]") -> "FieldBuilder":
         self._field.style = style
         return self
 
@@ -117,7 +120,7 @@ class FieldBuilder(object):
         self._field.select = select
         return self
 
-    def where(self, where: Dict[str, Any]) -> "FieldBuilder":
+    def where(self, where: "Dict[str, Any]") -> "FieldBuilder":
         self._field.where = where
         return self
 
@@ -133,7 +136,7 @@ class FieldBuilder(object):
         self._field.input_type = input_type
         return self
 
-    def default_value(self, default_value: Any) -> "FieldBuilder":
+    def default_value(self, default_value: "Any") -> "FieldBuilder":
         self._field.default_value = default_value
         return self
 

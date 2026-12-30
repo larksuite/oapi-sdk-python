@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.get_collaboration_tenant_collaboration_department_request import (
     GetCollaborationTenantCollaborationDepartmentRequest,
 )
+
 from ..model.get_collaboration_tenant_collaboration_department_response import (
     GetCollaborationTenantCollaborationDepartmentResponse,
 )

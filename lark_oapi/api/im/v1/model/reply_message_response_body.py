@@ -5,6 +5,7 @@ from lark_oapi.core.construct import init
 from .sender import Sender
 from .message_body import MessageBody
 from .mention import Mention
+from .sync_to_chat_info import SyncToChatInfo
 
 
 class ReplyMessageResponseBody(object):
@@ -26,6 +27,9 @@ class ReplyMessageResponseBody(object):
         "message_app_link": str,
         "message_position": int,
         "thread_message_position": int,
+        "sync_to_chat_info": SyncToChatInfo,
+        "chat_type": str,
+        "chat_default_name": str,
     }
 
     def __init__(self, d=None):
@@ -46,6 +50,9 @@ class ReplyMessageResponseBody(object):
         self.message_app_link: Optional[str] = None
         self.message_position: Optional[int] = None
         self.thread_message_position: Optional[int] = None
+        self.sync_to_chat_info: Optional[SyncToChatInfo] = None
+        self.chat_type: Optional[str] = None
+        self.chat_default_name: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -133,6 +140,22 @@ class ReplyMessageResponseBodyBuilder(object):
         self._reply_message_response_body.thread_message_position = (
             thread_message_position
         )
+        return self
+
+    def sync_to_chat_info(
+        self, sync_to_chat_info: SyncToChatInfo
+    ) -> "ReplyMessageResponseBodyBuilder":
+        self._reply_message_response_body.sync_to_chat_info = sync_to_chat_info
+        return self
+
+    def chat_type(self, chat_type: str) -> "ReplyMessageResponseBodyBuilder":
+        self._reply_message_response_body.chat_type = chat_type
+        return self
+
+    def chat_default_name(
+        self, chat_default_name: str
+    ) -> "ReplyMessageResponseBodyBuilder":
+        self._reply_message_response_body.chat_default_name = chat_default_name
         return self
 
     def build(self) -> "ReplyMessageResponseBody":

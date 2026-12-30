@@ -20,7 +20,7 @@ class GetImageRequestBuilder(object):
         get_image_request = GetImageRequest()
         get_image_request.http_method = HttpMethod.GET
         get_image_request.uri = "/open-apis/im/v1/images/:image_key"
-        get_image_request.token_types = {AccessTokenType.TENANT}
+        get_image_request.token_types = {AccessTokenType.USER, AccessTokenType.TENANT}
         self._get_image_request: GetImageRequest = get_image_request
 
     def image_key(self, image_key: str) -> "GetImageRequestBuilder":

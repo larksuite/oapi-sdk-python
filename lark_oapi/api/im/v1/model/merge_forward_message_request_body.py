@@ -8,11 +8,13 @@ class MergeForwardMessageRequestBody(object):
     _types = {
         "receive_id": str,
         "message_id_list": List[str],
+        "send_mode": str,
     }
 
     def __init__(self, d=None):
         self.receive_id: Optional[str] = None
         self.message_id_list: Optional[List[str]] = None
+        self.send_mode: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -32,6 +34,10 @@ class MergeForwardMessageRequestBodyBuilder(object):
         self, message_id_list: List[str]
     ) -> "MergeForwardMessageRequestBodyBuilder":
         self._merge_forward_message_request_body.message_id_list = message_id_list
+        return self
+
+    def send_mode(self, send_mode: str) -> "MergeForwardMessageRequestBodyBuilder":
+        self._merge_forward_message_request_body.send_mode = send_mode
         return self
 
     def build(self) -> "MergeForwardMessageRequestBody":

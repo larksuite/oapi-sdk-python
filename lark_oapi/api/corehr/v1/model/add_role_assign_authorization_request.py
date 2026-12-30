@@ -14,6 +14,8 @@ class AddRoleAssignAuthorizationRequest(BaseRequest):
         self.employment_id: Optional[str] = None
         self.user_id_type: Optional[str] = None
         self.role_id: Optional[str] = None
+        self.effective_time: Optional[str] = None
+        self.expiration_time: Optional[str] = None
         self.request_body: Optional[AddRoleAssignAuthorizationRequestBody] = None
 
     @staticmethod
@@ -52,6 +54,24 @@ class AddRoleAssignAuthorizationRequestBuilder(object):
     def role_id(self, role_id: str) -> "AddRoleAssignAuthorizationRequestBuilder":
         self._add_role_assign_authorization_request.role_id = role_id
         self._add_role_assign_authorization_request.add_query("role_id", role_id)
+        return self
+
+    def effective_time(
+        self, effective_time: str
+    ) -> "AddRoleAssignAuthorizationRequestBuilder":
+        self._add_role_assign_authorization_request.effective_time = effective_time
+        self._add_role_assign_authorization_request.add_query(
+            "effective_time", effective_time
+        )
+        return self
+
+    def expiration_time(
+        self, expiration_time: str
+    ) -> "AddRoleAssignAuthorizationRequestBuilder":
+        self._add_role_assign_authorization_request.expiration_time = expiration_time
+        self._add_role_assign_authorization_request.add_query(
+            "expiration_time", expiration_time
+        )
         return self
 
     def request_body(

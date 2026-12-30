@@ -24,8 +24,8 @@ class PatchTasklistRequestBuilder(object):
         patch_tasklist_request.http_method = HttpMethod.PATCH
         patch_tasklist_request.uri = "/open-apis/task/v2/tasklists/:tasklist_guid"
         patch_tasklist_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._patch_tasklist_request: PatchTasklistRequest = patch_tasklist_request
 

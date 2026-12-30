@@ -12,36 +12,47 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_create_mailgroup_permission_member_request import (
     BatchCreateMailgroupPermissionMemberRequest,
 )
+
 from ..model.batch_create_mailgroup_permission_member_response import (
     BatchCreateMailgroupPermissionMemberResponse,
 )
+
 from ..model.batch_delete_mailgroup_permission_member_request import (
     BatchDeleteMailgroupPermissionMemberRequest,
 )
+
 from ..model.batch_delete_mailgroup_permission_member_response import (
     BatchDeleteMailgroupPermissionMemberResponse,
 )
+
 from ..model.create_mailgroup_permission_member_request import (
     CreateMailgroupPermissionMemberRequest,
 )
+
 from ..model.create_mailgroup_permission_member_response import (
     CreateMailgroupPermissionMemberResponse,
 )
+
 from ..model.delete_mailgroup_permission_member_request import (
     DeleteMailgroupPermissionMemberRequest,
 )
+
 from ..model.delete_mailgroup_permission_member_response import (
     DeleteMailgroupPermissionMemberResponse,
 )
+
 from ..model.get_mailgroup_permission_member_request import (
     GetMailgroupPermissionMemberRequest,
 )
+
 from ..model.get_mailgroup_permission_member_response import (
     GetMailgroupPermissionMemberResponse,
 )
+
 from ..model.list_mailgroup_permission_member_request import (
     ListMailgroupPermissionMemberRequest,
 )
+
 from ..model.list_mailgroup_permission_member_response import (
     ListMailgroupPermissionMemberResponse,
 )

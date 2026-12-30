@@ -2,18 +2,19 @@
 
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
+from .user_id import UserId
 
 
 class MeetingAgentEventUser(object):
     _types = {
-        "id": str,
+        "id": UserId,
         "user_type": int,
         "user_role": int,
         "user_name": str,
     }
 
     def __init__(self, d=None):
-        self.id: Optional[str] = None
+        self.id: Optional[UserId] = None
         self.user_type: Optional[int] = None
         self.user_role: Optional[int] = None
         self.user_name: Optional[str] = None
@@ -28,7 +29,7 @@ class MeetingAgentEventUserBuilder(object):
     def __init__(self) -> None:
         self._meeting_agent_event_user = MeetingAgentEventUser()
 
-    def id(self, id: str) -> "MeetingAgentEventUserBuilder":
+    def id(self, id: UserId) -> "MeetingAgentEventUserBuilder":
         self._meeting_agent_event_user.id = id
         return self
 

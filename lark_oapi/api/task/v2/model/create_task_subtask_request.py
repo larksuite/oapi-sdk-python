@@ -24,8 +24,8 @@ class CreateTaskSubtaskRequestBuilder(object):
         create_task_subtask_request.http_method = HttpMethod.POST
         create_task_subtask_request.uri = "/open-apis/task/v2/tasks/:task_guid/subtasks"
         create_task_subtask_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._create_task_subtask_request: CreateTaskSubtaskRequest = (
             create_task_subtask_request

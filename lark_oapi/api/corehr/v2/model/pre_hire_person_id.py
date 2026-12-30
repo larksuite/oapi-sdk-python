@@ -18,6 +18,12 @@ from .pre_hire_field import PreHireField
 from .pre_hire_field import PreHireField
 from .person_info_chn_for_ai import PersonInfoChnForAi
 from .custom_field_data import CustomFieldData
+from .pre_hire_address_for_ai import PreHireAddressForAi
+from .pre_hire_education_for_ai import PreHireEducationForAi
+from .work_experience_info import WorkExperienceInfo
+from .pre_hire_bank_account_for_ai import PreHireBankAccountForAi
+from .pre_hire_national_id_for_ai import PreHireNationalIdForAi
+from .pre_hire_personal_profile_for_ai import PreHirePersonalProfileForAi
 
 
 class PreHirePersonId(object):
@@ -46,6 +52,12 @@ class PreHirePersonId(object):
         "working_years": str,
         "person_info_chn": PersonInfoChnForAi,
         "custom_fields": List[CustomFieldData],
+        "addresses": List[PreHireAddressForAi],
+        "educations": List[PreHireEducationForAi],
+        "work_experiences": List[WorkExperienceInfo],
+        "bank_accounts": List[PreHireBankAccountForAi],
+        "national_ids": List[PreHireNationalIdForAi],
+        "personal_profiles": List[PreHirePersonalProfileForAi],
     }
 
     def __init__(self, d=None):
@@ -73,6 +85,12 @@ class PreHirePersonId(object):
         self.working_years: Optional[str] = None
         self.person_info_chn: Optional[PersonInfoChnForAi] = None
         self.custom_fields: Optional[List[CustomFieldData]] = None
+        self.addresses: Optional[List[PreHireAddressForAi]] = None
+        self.educations: Optional[List[PreHireEducationForAi]] = None
+        self.work_experiences: Optional[List[WorkExperienceInfo]] = None
+        self.bank_accounts: Optional[List[PreHireBankAccountForAi]] = None
+        self.national_ids: Optional[List[PreHireNationalIdForAi]] = None
+        self.personal_profiles: Optional[List[PreHirePersonalProfileForAi]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -196,6 +214,42 @@ class PreHirePersonIdBuilder(object):
         self, custom_fields: List[CustomFieldData]
     ) -> "PreHirePersonIdBuilder":
         self._pre_hire_person_id.custom_fields = custom_fields
+        return self
+
+    def addresses(
+        self, addresses: List[PreHireAddressForAi]
+    ) -> "PreHirePersonIdBuilder":
+        self._pre_hire_person_id.addresses = addresses
+        return self
+
+    def educations(
+        self, educations: List[PreHireEducationForAi]
+    ) -> "PreHirePersonIdBuilder":
+        self._pre_hire_person_id.educations = educations
+        return self
+
+    def work_experiences(
+        self, work_experiences: List[WorkExperienceInfo]
+    ) -> "PreHirePersonIdBuilder":
+        self._pre_hire_person_id.work_experiences = work_experiences
+        return self
+
+    def bank_accounts(
+        self, bank_accounts: List[PreHireBankAccountForAi]
+    ) -> "PreHirePersonIdBuilder":
+        self._pre_hire_person_id.bank_accounts = bank_accounts
+        return self
+
+    def national_ids(
+        self, national_ids: List[PreHireNationalIdForAi]
+    ) -> "PreHirePersonIdBuilder":
+        self._pre_hire_person_id.national_ids = national_ids
+        return self
+
+    def personal_profiles(
+        self, personal_profiles: List[PreHirePersonalProfileForAi]
+    ) -> "PreHirePersonIdBuilder":
+        self._pre_hire_person_id.personal_profiles = personal_profiles
         return self
 
     def build(self) -> "PreHirePersonId":

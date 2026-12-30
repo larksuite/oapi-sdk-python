@@ -12,10 +12,13 @@ from requests_toolbelt import MultipartEncoder
 from ..model.oql_query_application_object_request import (
     OqlQueryApplicationObjectRequest,
 )
+
 from ..model.oql_query_application_object_response import (
     OqlQueryApplicationObjectResponse,
 )
+
 from ..model.search_application_object_request import SearchApplicationObjectRequest
+
 from ..model.search_application_object_response import SearchApplicationObjectResponse
 
 

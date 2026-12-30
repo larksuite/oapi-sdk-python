@@ -20,6 +20,7 @@ class AiUsageLog(object):
         "used_quota": float,
         "notes": AiUsageNote,
         "descriptions": List[AiUsageNote],
+        "id": str,
     }
 
     def __init__(self, d=None):
@@ -34,6 +35,7 @@ class AiUsageLog(object):
         self.used_quota: Optional[float] = None
         self.notes: Optional[AiUsageNote] = None
         self.descriptions: Optional[List[AiUsageNote]] = None
+        self.id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -87,6 +89,10 @@ class AiUsageLogBuilder(object):
 
     def descriptions(self, descriptions: List[AiUsageNote]) -> "AiUsageLogBuilder":
         self._ai_usage_log.descriptions = descriptions
+        return self
+
+    def id(self, id: str) -> "AiUsageLogBuilder":
+        self._ai_usage_log.id = id
         return self
 
     def build(self) -> "AiUsageLog":

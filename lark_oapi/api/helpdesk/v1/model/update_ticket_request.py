@@ -9,6 +9,7 @@ from .update_ticket_request_body import UpdateTicketRequestBody
 class UpdateTicketRequest(BaseRequest):
     def __init__(self) -> None:
         super().__init__()
+        self.helpdesk_id: Optional[str] = None
         self.ticket_id: Optional[str] = None
         self.request_body: Optional[UpdateTicketRequestBody] = None
 
@@ -24,6 +25,11 @@ class UpdateTicketRequestBuilder(object):
         update_ticket_request.uri = "/open-apis/helpdesk/v1/tickets/:ticket_id"
         update_ticket_request.token_types = {AccessTokenType.USER}
         self._update_ticket_request: UpdateTicketRequest = update_ticket_request
+
+    def helpdesk_id(self, helpdesk_id: str) -> "UpdateTicketRequestBuilder":
+        self._update_ticket_request.helpdesk_id = helpdesk_id
+        self._update_ticket_request.add_query("helpdesk_id", helpdesk_id)
+        return self
 
     def ticket_id(self, ticket_id: str) -> "UpdateTicketRequestBuilder":
         self._update_ticket_request.ticket_id = ticket_id

@@ -20,7 +20,7 @@ class GetFileRequestBuilder(object):
         get_file_request = GetFileRequest()
         get_file_request.http_method = HttpMethod.GET
         get_file_request.uri = "/open-apis/im/v1/files/:file_key"
-        get_file_request.token_types = {AccessTokenType.TENANT}
+        get_file_request.token_types = {AccessTokenType.USER, AccessTokenType.TENANT}
         self._get_file_request: GetFileRequest = get_file_request
 
     def file_key(self, file_key: str) -> "GetFileRequestBuilder":

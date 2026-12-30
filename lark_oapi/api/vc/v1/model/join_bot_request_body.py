@@ -11,6 +11,8 @@ class JoinBotRequestBody(object):
         "join_identify": JoinIdentify,
         "password": str,
         "call_id": str,
+        "action": int,
+        "enable_lobby": bool,
     }
 
     def __init__(self, d=None):
@@ -18,6 +20,8 @@ class JoinBotRequestBody(object):
         self.join_identify: Optional[JoinIdentify] = None
         self.password: Optional[str] = None
         self.call_id: Optional[str] = None
+        self.action: Optional[int] = None
+        self.enable_lobby: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -43,6 +47,14 @@ class JoinBotRequestBodyBuilder(object):
 
     def call_id(self, call_id: str) -> "JoinBotRequestBodyBuilder":
         self._join_bot_request_body.call_id = call_id
+        return self
+
+    def action(self, action: int) -> "JoinBotRequestBodyBuilder":
+        self._join_bot_request_body.action = action
+        return self
+
+    def enable_lobby(self, enable_lobby: bool) -> "JoinBotRequestBodyBuilder":
+        self._join_bot_request_body.enable_lobby = enable_lobby
         return self
 
     def build(self) -> "JoinBotRequestBody":

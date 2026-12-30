@@ -24,8 +24,8 @@ class ListTaskSubtaskRequestBuilder(object):
         list_task_subtask_request.http_method = HttpMethod.GET
         list_task_subtask_request.uri = "/open-apis/task/v2/tasks/:task_guid/subtasks"
         list_task_subtask_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._list_task_subtask_request: ListTaskSubtaskRequest = (
             list_task_subtask_request

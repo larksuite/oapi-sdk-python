@@ -10,6 +10,7 @@ class InstanceRelationInfo(object):
         "meeting_instance_ids": List[str],
         "meeting_notes": List[str],
         "ai_meeting_notes": List[str],
+        "meeting_urls": List[str],
     }
 
     def __init__(self, d=None):
@@ -17,6 +18,7 @@ class InstanceRelationInfo(object):
         self.meeting_instance_ids: Optional[List[str]] = None
         self.meeting_notes: Optional[List[str]] = None
         self.ai_meeting_notes: Optional[List[str]] = None
+        self.meeting_urls: Optional[List[str]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -46,6 +48,10 @@ class InstanceRelationInfoBuilder(object):
         self, ai_meeting_notes: List[str]
     ) -> "InstanceRelationInfoBuilder":
         self._instance_relation_info.ai_meeting_notes = ai_meeting_notes
+        return self
+
+    def meeting_urls(self, meeting_urls: List[str]) -> "InstanceRelationInfoBuilder":
+        self._instance_relation_info.meeting_urls = meeting_urls
         return self
 
     def build(self) -> "InstanceRelationInfo":

@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.convert_common_data_id_request import ConvertCommonDataIdRequest
+
 from ..model.convert_common_data_id_response import ConvertCommonDataIdResponse
 
 

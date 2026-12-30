@@ -113,6 +113,8 @@ class Employee(object):
         "is_direct_leader": bool,
         "is_dotted_leader": bool,
         "company_talent_pool_ids": List[str],
+        "whether_returnee": bool,
+        "whether_to_pay_social_security_elsewhere": bool,
     }
 
     def __init__(self, d=None):
@@ -199,6 +201,8 @@ class Employee(object):
         self.is_direct_leader: Optional[bool] = None
         self.is_dotted_leader: Optional[bool] = None
         self.company_talent_pool_ids: Optional[List[str]] = None
+        self.whether_returnee: Optional[bool] = None
+        self.whether_to_pay_social_security_elsewhere: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -562,6 +566,18 @@ class EmployeeBuilder(object):
         self, company_talent_pool_ids: List[str]
     ) -> "EmployeeBuilder":
         self._employee.company_talent_pool_ids = company_talent_pool_ids
+        return self
+
+    def whether_returnee(self, whether_returnee: bool) -> "EmployeeBuilder":
+        self._employee.whether_returnee = whether_returnee
+        return self
+
+    def whether_to_pay_social_security_elsewhere(
+        self, whether_to_pay_social_security_elsewhere: bool
+    ) -> "EmployeeBuilder":
+        self._employee.whether_to_pay_social_security_elsewhere = (
+            whether_to_pay_social_security_elsewhere
+        )
         return self
 
     def build(self) -> "Employee":

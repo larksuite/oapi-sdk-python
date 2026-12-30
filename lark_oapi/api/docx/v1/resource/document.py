@@ -10,12 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.convert_document_request import ConvertDocumentRequest
+
 from ..model.convert_document_response import ConvertDocumentResponse
+
 from ..model.create_document_request import CreateDocumentRequest
+
 from ..model.create_document_response import CreateDocumentResponse
+
 from ..model.get_document_request import GetDocumentRequest
+
 from ..model.get_document_response import GetDocumentResponse
+
 from ..model.raw_content_document_request import RawContentDocumentRequest
+
 from ..model.raw_content_document_response import RawContentDocumentResponse
 
 

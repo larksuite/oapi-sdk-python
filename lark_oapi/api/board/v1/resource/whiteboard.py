@@ -12,12 +12,17 @@ from requests_toolbelt import MultipartEncoder
 from ..model.download_as_image_whiteboard_request import (
     DownloadAsImageWhiteboardRequest,
 )
+
 from ..model.download_as_image_whiteboard_response import (
     DownloadAsImageWhiteboardResponse,
 )
+
 from ..model.theme_whiteboard_request import ThemeWhiteboardRequest
+
 from ..model.theme_whiteboard_response import ThemeWhiteboardResponse
+
 from ..model.update_theme_whiteboard_request import UpdateThemeWhiteboardRequest
+
 from ..model.update_theme_whiteboard_response import UpdateThemeWhiteboardResponse
 
 

@@ -23,8 +23,8 @@ class DeleteAttachmentRequestBuilder(object):
             "/open-apis/task/v2/attachments/:attachment_guid"
         )
         delete_attachment_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._delete_attachment_request: DeleteAttachmentRequest = (
             delete_attachment_request

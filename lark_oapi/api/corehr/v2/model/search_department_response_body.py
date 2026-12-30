@@ -11,7 +11,7 @@ class SearchDepartmentResponseBody(object):
         "page_token": str,
         "has_more": bool,
         "reject_export": bool,
-        "total_count": str,
+        "total_count": int,
     }
 
     def __init__(self, d=None):
@@ -19,7 +19,7 @@ class SearchDepartmentResponseBody(object):
         self.page_token: Optional[str] = None
         self.has_more: Optional[bool] = None
         self.reject_export: Optional[bool] = None
-        self.total_count: Optional[str] = None
+        self.total_count: Optional[int] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -49,7 +49,7 @@ class SearchDepartmentResponseBodyBuilder(object):
         self._search_department_response_body.reject_export = reject_export
         return self
 
-    def total_count(self, total_count: str) -> "SearchDepartmentResponseBodyBuilder":
+    def total_count(self, total_count: int) -> "SearchDepartmentResponseBodyBuilder":
         self._search_department_response_body.total_count = total_count
         return self
 

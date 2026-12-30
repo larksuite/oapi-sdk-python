@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.update_space_setting_request import UpdateSpaceSettingRequest
+
 from ..model.update_space_setting_response import UpdateSpaceSettingResponse
 
 

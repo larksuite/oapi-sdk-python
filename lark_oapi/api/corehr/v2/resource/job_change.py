@@ -10,10 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_job_change_request import CreateJobChangeRequest
+
 from ..model.create_job_change_response import CreateJobChangeResponse
+
 from ..model.revoke_job_change_request import RevokeJobChangeRequest
+
 from ..model.revoke_job_change_response import RevokeJobChangeResponse
+
 from ..model.search_job_change_request import SearchJobChangeRequest
+
 from ..model.search_job_change_response import SearchJobChangeResponse
 
 

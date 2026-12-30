@@ -22,8 +22,8 @@ class GetAttachmentRequestBuilder(object):
         get_attachment_request.http_method = HttpMethod.GET
         get_attachment_request.uri = "/open-apis/task/v2/attachments/:attachment_guid"
         get_attachment_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._get_attachment_request: GetAttachmentRequest = get_attachment_request
 

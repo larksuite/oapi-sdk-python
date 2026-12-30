@@ -32,6 +32,7 @@ class GetChatResponseBody(object):
         "tenant_key": str,
         "user_count": str,
         "bot_count": str,
+        "agent_count": str,
         "labels": List[str],
         "toolkit_ids": List[int],
         "restricted_mode_setting": RestrictedModeSetting,
@@ -67,6 +68,7 @@ class GetChatResponseBody(object):
         self.tenant_key: Optional[str] = None
         self.user_count: Optional[str] = None
         self.bot_count: Optional[str] = None
+        self.agent_count: Optional[str] = None
         self.labels: Optional[List[str]] = None
         self.toolkit_ids: Optional[List[int]] = None
         self.restricted_mode_setting: Optional[RestrictedModeSetting] = None
@@ -198,6 +200,10 @@ class GetChatResponseBodyBuilder(object):
 
     def bot_count(self, bot_count: str) -> "GetChatResponseBodyBuilder":
         self._get_chat_response_body.bot_count = bot_count
+        return self
+
+    def agent_count(self, agent_count: str) -> "GetChatResponseBodyBuilder":
+        self._get_chat_response_body.agent_count = agent_count
         return self
 
     def labels(self, labels: List[str]) -> "GetChatResponseBodyBuilder":

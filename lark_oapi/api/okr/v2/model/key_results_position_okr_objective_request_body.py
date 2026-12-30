@@ -7,10 +7,12 @@ from lark_oapi.core.construct import init
 class KeyResultsPositionOkrObjectiveRequestBody(object):
     _types = {
         "key_result_ids": List[int],
+        "apply_to_draft": bool,
     }
 
     def __init__(self, d=None):
         self.key_result_ids: Optional[List[int]] = None
+        self.apply_to_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -29,6 +31,14 @@ class KeyResultsPositionOkrObjectiveRequestBodyBuilder(object):
     ) -> "KeyResultsPositionOkrObjectiveRequestBodyBuilder":
         self._key_results_position_okr_objective_request_body.key_result_ids = (
             key_result_ids
+        )
+        return self
+
+    def apply_to_draft(
+        self, apply_to_draft: bool
+    ) -> "KeyResultsPositionOkrObjectiveRequestBodyBuilder":
+        self._key_results_position_okr_objective_request_body.apply_to_draft = (
+            apply_to_draft
         )
         return self
 

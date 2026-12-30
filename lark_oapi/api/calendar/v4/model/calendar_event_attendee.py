@@ -25,6 +25,7 @@ class CalendarEventAttendee(object):
         "operate_id": str,
         "resource_customization": List[CalendarAttendeeResourceCustomization],
         "approval_reason": str,
+        "webinar_role": str,
     }
 
     def __init__(self, d=None):
@@ -45,6 +46,7 @@ class CalendarEventAttendee(object):
             List[CalendarAttendeeResourceCustomization]
         ] = None
         self.approval_reason: Optional[str] = None
+        self.webinar_role: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -120,6 +122,10 @@ class CalendarEventAttendeeBuilder(object):
 
     def approval_reason(self, approval_reason: str) -> "CalendarEventAttendeeBuilder":
         self._calendar_event_attendee.approval_reason = approval_reason
+        return self
+
+    def webinar_role(self, webinar_role: str) -> "CalendarEventAttendeeBuilder":
+        self._calendar_event_attendee.webinar_role = webinar_role
         return self
 
     def build(self) -> "CalendarEventAttendee":

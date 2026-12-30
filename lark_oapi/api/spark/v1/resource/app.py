@@ -10,22 +10,61 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_app_request import CreateAppRequest
+
 from ..model.create_app_response import CreateAppResponse
+
+from ..model.export_app_request import ExportAppRequest
+
+from ..model.export_app_response import ExportAppResponse
+
 from ..model.get_app_visibility_app_request import GetAppVisibilityAppRequest
+
 from ..model.get_app_visibility_app_response import GetAppVisibilityAppResponse
+
 from ..model.icon_app_request import IconAppRequest
+
 from ..model.icon_app_response import IconAppResponse
+
 from ..model.list_app_request import ListAppRequest
+
 from ..model.list_app_response import ListAppResponse
+
+from ..model.open_api_analytics_overview_app_request import (
+    OpenApiAnalyticsOverviewAppRequest,
+)
+
+from ..model.open_api_analytics_overview_app_response import (
+    OpenApiAnalyticsOverviewAppResponse,
+)
+
+from ..model.open_api_credit_usage_app_request import OpenApiCreditUsageAppRequest
+
+from ..model.open_api_credit_usage_app_response import OpenApiCreditUsageAppResponse
+
 from ..model.patch_app_request import PatchAppRequest
+
 from ..model.patch_app_response import PatchAppResponse
+
+from ..model.query_analytics_data_app_request import QueryAnalyticsDataAppRequest
+
+from ..model.query_analytics_data_app_response import QueryAnalyticsDataAppResponse
+
+from ..model.search_logs_app_request import SearchLogsAppRequest
+
+from ..model.search_logs_app_response import SearchLogsAppResponse
+
 from ..model.sql_commands_app_request import SqlCommandsAppRequest
+
 from ..model.sql_commands_app_response import SqlCommandsAppResponse
+
 from ..model.update_app_visibility_app_request import UpdateAppVisibilityAppRequest
+
 from ..model.update_app_visibility_app_response import UpdateAppVisibilityAppResponse
+
 from ..model.upload_html_code_and_release_app_request import (
     UploadHtmlCodeAndReleaseAppRequest,
 )
+
 from ..model.upload_html_code_and_release_app_response import (
     UploadHtmlCodeAndReleaseAppResponse,
 )
@@ -77,6 +116,60 @@ class App(object):
         )
         response.raw = resp
 
+        return response
+
+    def export(
+        self, request: ExportAppRequest, option: Optional[RequestOption] = None
+    ) -> ExportAppResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 添加 content-type
+        if request.body is not None:
+            option.headers[CONTENT_TYPE] = f"{APPLICATION_JSON}; charset=utf-8"
+
+        # 发起请求
+        resp: RawResponse = Transport.execute(self.config, request, option)
+
+        # 处理二进制流
+        content_type = resp.headers.get(CONTENT_TYPE)
+        response: ExportAppResponse = ExportAppResponse()
+        if 200 <= resp.status_code < 300:
+            response.code = 0
+            response.file = io.BytesIO(resp.content)
+            response.file_name = Files.parse_file_name(resp.headers)
+        elif content_type is not None and content_type.startswith(APPLICATION_JSON):
+            response = JSON.unmarshal(str(resp.content, UTF_8), ExportAppResponse)
+
+        response.raw = resp
+        return response
+
+    async def aexport(
+        self, request: ExportAppRequest, option: Optional[RequestOption] = None
+    ) -> ExportAppResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 发起请求
+        resp: RawResponse = await Transport.aexecute(self.config, request, option)
+
+        # 处理二进制流
+        content_type = resp.headers.get(CONTENT_TYPE)
+        response: ExportAppResponse = ExportAppResponse()
+        if 200 <= resp.status_code < 300:
+            response.code = 0
+            response.file = io.BytesIO(resp.content)
+            response.file_name = Files.parse_file_name(resp.headers)
+        elif content_type is not None and content_type.startswith(APPLICATION_JSON):
+            response = JSON.unmarshal(str(resp.content, UTF_8), ExportAppResponse)
+
+        response.raw = resp
         return response
 
     def get_app_visibility(
@@ -220,6 +313,102 @@ class App(object):
 
         return response
 
+    def open_api_analytics_overview(
+        self,
+        request: OpenApiAnalyticsOverviewAppRequest,
+        option: Optional[RequestOption] = None,
+    ) -> OpenApiAnalyticsOverviewAppResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 添加 content-type
+        if request.body is not None:
+            option.headers[CONTENT_TYPE] = f"{APPLICATION_JSON}; charset=utf-8"
+
+        # 发起请求
+        resp: RawResponse = Transport.execute(self.config, request, option)
+
+        # 反序列化
+        response: OpenApiAnalyticsOverviewAppResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), OpenApiAnalyticsOverviewAppResponse
+        )
+        response.raw = resp
+
+        return response
+
+    async def aopen_api_analytics_overview(
+        self,
+        request: OpenApiAnalyticsOverviewAppRequest,
+        option: Optional[RequestOption] = None,
+    ) -> OpenApiAnalyticsOverviewAppResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 发起请求
+        resp: RawResponse = await Transport.aexecute(self.config, request, option)
+
+        # 反序列化
+        response: OpenApiAnalyticsOverviewAppResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), OpenApiAnalyticsOverviewAppResponse
+        )
+        response.raw = resp
+
+        return response
+
+    def open_api_credit_usage(
+        self,
+        request: OpenApiCreditUsageAppRequest,
+        option: Optional[RequestOption] = None,
+    ) -> OpenApiCreditUsageAppResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 添加 content-type
+        if request.body is not None:
+            option.headers[CONTENT_TYPE] = f"{APPLICATION_JSON}; charset=utf-8"
+
+        # 发起请求
+        resp: RawResponse = Transport.execute(self.config, request, option)
+
+        # 反序列化
+        response: OpenApiCreditUsageAppResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), OpenApiCreditUsageAppResponse
+        )
+        response.raw = resp
+
+        return response
+
+    async def aopen_api_credit_usage(
+        self,
+        request: OpenApiCreditUsageAppRequest,
+        option: Optional[RequestOption] = None,
+    ) -> OpenApiCreditUsageAppResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 发起请求
+        resp: RawResponse = await Transport.aexecute(self.config, request, option)
+
+        # 反序列化
+        response: OpenApiCreditUsageAppResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), OpenApiCreditUsageAppResponse
+        )
+        response.raw = resp
+
+        return response
+
     def patch(
         self, request: PatchAppRequest, option: Optional[RequestOption] = None
     ) -> PatchAppResponse:
@@ -259,6 +448,98 @@ class App(object):
         # 反序列化
         response: PatchAppResponse = JSON.unmarshal(
             str(resp.content, UTF_8), PatchAppResponse
+        )
+        response.raw = resp
+
+        return response
+
+    def query_analytics_data(
+        self,
+        request: QueryAnalyticsDataAppRequest,
+        option: Optional[RequestOption] = None,
+    ) -> QueryAnalyticsDataAppResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 添加 content-type
+        if request.body is not None:
+            option.headers[CONTENT_TYPE] = f"{APPLICATION_JSON}; charset=utf-8"
+
+        # 发起请求
+        resp: RawResponse = Transport.execute(self.config, request, option)
+
+        # 反序列化
+        response: QueryAnalyticsDataAppResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), QueryAnalyticsDataAppResponse
+        )
+        response.raw = resp
+
+        return response
+
+    async def aquery_analytics_data(
+        self,
+        request: QueryAnalyticsDataAppRequest,
+        option: Optional[RequestOption] = None,
+    ) -> QueryAnalyticsDataAppResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 发起请求
+        resp: RawResponse = await Transport.aexecute(self.config, request, option)
+
+        # 反序列化
+        response: QueryAnalyticsDataAppResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), QueryAnalyticsDataAppResponse
+        )
+        response.raw = resp
+
+        return response
+
+    def search_logs(
+        self, request: SearchLogsAppRequest, option: Optional[RequestOption] = None
+    ) -> SearchLogsAppResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 添加 content-type
+        if request.body is not None:
+            option.headers[CONTENT_TYPE] = f"{APPLICATION_JSON}; charset=utf-8"
+
+        # 发起请求
+        resp: RawResponse = Transport.execute(self.config, request, option)
+
+        # 反序列化
+        response: SearchLogsAppResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), SearchLogsAppResponse
+        )
+        response.raw = resp
+
+        return response
+
+    async def asearch_logs(
+        self, request: SearchLogsAppRequest, option: Optional[RequestOption] = None
+    ) -> SearchLogsAppResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 发起请求
+        resp: RawResponse = await Transport.aexecute(self.config, request, option)
+
+        # 反序列化
+        response: SearchLogsAppResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), SearchLogsAppResponse
         )
         response.raw = resp
 

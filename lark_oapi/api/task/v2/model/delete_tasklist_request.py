@@ -21,8 +21,8 @@ class DeleteTasklistRequestBuilder(object):
         delete_tasklist_request.http_method = HttpMethod.DELETE
         delete_tasklist_request.uri = "/open-apis/task/v2/tasklists/:tasklist_guid"
         delete_tasklist_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._delete_tasklist_request: DeleteTasklistRequest = delete_tasklist_request
 

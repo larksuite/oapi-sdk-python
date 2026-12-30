@@ -9,12 +9,14 @@ class TenantBuiltinSkillOperationInfo(object):
         "is_featured": bool,
         "is_special_recommended": bool,
         "show_skill_md": bool,
+        "is_builtin": bool,
     }
 
     def __init__(self, d=None):
         self.is_featured: Optional[bool] = None
         self.is_special_recommended: Optional[bool] = None
         self.show_skill_md: Optional[bool] = None
+        self.is_builtin: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -44,6 +46,10 @@ class TenantBuiltinSkillOperationInfoBuilder(object):
         self, show_skill_md: bool
     ) -> "TenantBuiltinSkillOperationInfoBuilder":
         self._tenant_builtin_skill_operation_info.show_skill_md = show_skill_md
+        return self
+
+    def is_builtin(self, is_builtin: bool) -> "TenantBuiltinSkillOperationInfoBuilder":
+        self._tenant_builtin_skill_operation_info.is_builtin = is_builtin
         return self
 
     def build(self) -> "TenantBuiltinSkillOperationInfo":

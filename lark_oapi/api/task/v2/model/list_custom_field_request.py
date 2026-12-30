@@ -26,8 +26,8 @@ class ListCustomFieldRequestBuilder(object):
         list_custom_field_request.http_method = HttpMethod.GET
         list_custom_field_request.uri = "/open-apis/task/v2/custom_fields"
         list_custom_field_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._list_custom_field_request: ListCustomFieldRequest = (
             list_custom_field_request

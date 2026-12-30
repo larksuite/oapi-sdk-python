@@ -10,22 +10,31 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.delete_okr_objective_request import DeleteOkrObjectiveRequest
+
 from ..model.delete_okr_objective_response import DeleteOkrObjectiveResponse
+
 from ..model.get_okr_objective_request import GetOkrObjectiveRequest
+
 from ..model.get_okr_objective_response import GetOkrObjectiveResponse
+
 from ..model.key_results_position_okr_objective_request import (
     KeyResultsPositionOkrObjectiveRequest,
 )
+
 from ..model.key_results_position_okr_objective_response import (
     KeyResultsPositionOkrObjectiveResponse,
 )
+
 from ..model.key_results_weight_okr_objective_request import (
     KeyResultsWeightOkrObjectiveRequest,
 )
+
 from ..model.key_results_weight_okr_objective_response import (
     KeyResultsWeightOkrObjectiveResponse,
 )
+
 from ..model.patch_okr_objective_request import PatchOkrObjectiveRequest
+
 from ..model.patch_okr_objective_response import PatchOkrObjectiveResponse
 
 

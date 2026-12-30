@@ -15,7 +15,8 @@ class ButtonClickChange(object):
     def __init__(self, d=None):
         self.record_id: Optional[str] = None
         self.editor_id: Optional[str] = None
-        self.snapshot: Optional[Dict[str, Any]] = None
+        # Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
+        self.snapshot: Optional["Dict[str, Any]"] = None
         self.click_time: Optional[str] = None
         init(self, d, self._types)
 
@@ -36,7 +37,7 @@ class ButtonClickChangeBuilder(object):
         self._button_click_change.editor_id = editor_id
         return self
 
-    def snapshot(self, snapshot: Dict[str, Any]) -> "ButtonClickChangeBuilder":
+    def snapshot(self, snapshot: "Dict[str, Any]") -> "ButtonClickChangeBuilder":
         self._button_click_change.snapshot = snapshot
         return self
 

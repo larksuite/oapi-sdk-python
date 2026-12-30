@@ -21,7 +21,7 @@ class GetTaskRequestBuilder(object):
         get_task_request = GetTaskRequest()
         get_task_request.http_method = HttpMethod.GET
         get_task_request.uri = "/open-apis/task/v2/tasks/:task_guid"
-        get_task_request.token_types = {AccessTokenType.TENANT, AccessTokenType.USER}
+        get_task_request.token_types = {AccessTokenType.USER, AccessTokenType.TENANT}
         self._get_task_request: GetTaskRequest = get_task_request
 
     def user_id_type(self, user_id_type: str) -> "GetTaskRequestBuilder":

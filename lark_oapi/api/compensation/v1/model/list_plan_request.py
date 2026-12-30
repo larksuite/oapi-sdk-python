@@ -21,7 +21,7 @@ class ListPlanRequestBuilder(object):
         list_plan_request = ListPlanRequest()
         list_plan_request.http_method = HttpMethod.GET
         list_plan_request.uri = "/open-apis/compensation/v1/plans"
-        list_plan_request.token_types = {AccessTokenType.TENANT}
+        list_plan_request.token_types = {AccessTokenType.TENANT, AccessTokenType.USER}
         self._list_plan_request: ListPlanRequest = list_plan_request
 
     def page_size(self, page_size: int) -> "ListPlanRequestBuilder":

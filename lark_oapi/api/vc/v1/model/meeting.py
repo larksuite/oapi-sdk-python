@@ -25,6 +25,10 @@ class Meeting(object):
         "participants": List[MeetingParticipant],
         "ability": MeetingAbility,
         "note_id": int,
+        "app_link": str,
+        "calendar_event_id": str,
+        "chat_id": str,
+        "is_external_to_operator": bool,
     }
 
     def __init__(self, d=None):
@@ -44,6 +48,10 @@ class Meeting(object):
         self.participants: Optional[List[MeetingParticipant]] = None
         self.ability: Optional[MeetingAbility] = None
         self.note_id: Optional[int] = None
+        self.app_link: Optional[str] = None
+        self.calendar_event_id: Optional[str] = None
+        self.chat_id: Optional[str] = None
+        self.is_external_to_operator: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -119,6 +127,24 @@ class MeetingBuilder(object):
 
     def note_id(self, note_id: int) -> "MeetingBuilder":
         self._meeting.note_id = note_id
+        return self
+
+    def app_link(self, app_link: str) -> "MeetingBuilder":
+        self._meeting.app_link = app_link
+        return self
+
+    def calendar_event_id(self, calendar_event_id: str) -> "MeetingBuilder":
+        self._meeting.calendar_event_id = calendar_event_id
+        return self
+
+    def chat_id(self, chat_id: str) -> "MeetingBuilder":
+        self._meeting.chat_id = chat_id
+        return self
+
+    def is_external_to_operator(
+        self, is_external_to_operator: bool
+    ) -> "MeetingBuilder":
+        self._meeting.is_external_to_operator = is_external_to_operator
         return self
 
     def build(self) -> "Meeting":

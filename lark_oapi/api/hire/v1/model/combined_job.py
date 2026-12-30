@@ -41,6 +41,7 @@ class CombinedJob(object):
         "onboard_registration_schema_id": str,
         "target_major_id_list": List[str],
         "portal_website_apply_form_schema_id": str,
+        "brand_id": str,
     }
 
     def __init__(self, d=None):
@@ -77,6 +78,7 @@ class CombinedJob(object):
         self.onboard_registration_schema_id: Optional[str] = None
         self.target_major_id_list: Optional[List[str]] = None
         self.portal_website_apply_form_schema_id: Optional[str] = None
+        self.brand_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -234,6 +236,10 @@ class CombinedJobBuilder(object):
         self._combined_job.portal_website_apply_form_schema_id = (
             portal_website_apply_form_schema_id
         )
+        return self
+
+    def brand_id(self, brand_id: str) -> "CombinedJobBuilder":
+        self._combined_job.brand_id = brand_id
         return self
 
     def build(self) -> "CombinedJob":

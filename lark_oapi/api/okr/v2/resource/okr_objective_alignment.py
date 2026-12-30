@@ -12,12 +12,15 @@ from requests_toolbelt import MultipartEncoder
 from ..model.create_okr_objective_alignment_request import (
     CreateOkrObjectiveAlignmentRequest,
 )
+
 from ..model.create_okr_objective_alignment_response import (
     CreateOkrObjectiveAlignmentResponse,
 )
+
 from ..model.list_okr_objective_alignment_request import (
     ListOkrObjectiveAlignmentRequest,
 )
+
 from ..model.list_okr_objective_alignment_response import (
     ListOkrObjectiveAlignmentResponse,
 )

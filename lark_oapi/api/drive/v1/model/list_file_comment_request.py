@@ -16,6 +16,7 @@ class ListFileCommentRequest(BaseRequest):
         self.user_id_type: Optional[str] = None
         self.need_reaction: Optional[bool] = None
         self.need_relation: Optional[bool] = None
+        self.order: Optional[str] = None
         self.file_token: Optional[str] = None
 
     @staticmethod
@@ -74,6 +75,11 @@ class ListFileCommentRequestBuilder(object):
     def need_relation(self, need_relation: bool) -> "ListFileCommentRequestBuilder":
         self._list_file_comment_request.need_relation = need_relation
         self._list_file_comment_request.add_query("need_relation", need_relation)
+        return self
+
+    def order(self, order: str) -> "ListFileCommentRequestBuilder":
+        self._list_file_comment_request.order = order
+        self._list_file_comment_request.add_query("order", order)
         return self
 
     def file_token(self, file_token: str) -> "ListFileCommentRequestBuilder":

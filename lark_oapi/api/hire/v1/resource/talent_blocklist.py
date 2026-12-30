@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.change_talent_block_talent_blocklist_request import (
     ChangeTalentBlockTalentBlocklistRequest,
 )
+
 from ..model.change_talent_block_talent_blocklist_response import (
     ChangeTalentBlockTalentBlocklistResponse,
 )

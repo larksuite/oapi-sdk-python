@@ -8,6 +8,7 @@ from lark_oapi.core.enum import HttpMethod, AccessTokenType
 class ListAgentSkillRequest(BaseRequest):
     def __init__(self) -> None:
         super().__init__()
+        self.helpdesk_id: Optional[str] = None
 
     @staticmethod
     def builder() -> "ListAgentSkillRequestBuilder":
@@ -21,6 +22,11 @@ class ListAgentSkillRequestBuilder(object):
         list_agent_skill_request.uri = "/open-apis/helpdesk/v1/agent_skills"
         list_agent_skill_request.token_types = {AccessTokenType.TENANT}
         self._list_agent_skill_request: ListAgentSkillRequest = list_agent_skill_request
+
+    def helpdesk_id(self, helpdesk_id: str) -> "ListAgentSkillRequestBuilder":
+        self._list_agent_skill_request.helpdesk_id = helpdesk_id
+        self._list_agent_skill_request.add_query("helpdesk_id", helpdesk_id)
+        return self
 
     def build(self) -> ListAgentSkillRequest:
         return self._list_agent_skill_request

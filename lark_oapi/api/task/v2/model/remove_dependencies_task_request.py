@@ -25,8 +25,8 @@ class RemoveDependenciesTaskRequestBuilder(object):
             "/open-apis/task/v2/tasks/:task_guid/remove_dependencies"
         )
         remove_dependencies_task_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._remove_dependencies_task_request: RemoveDependenciesTaskRequest = (
             remove_dependencies_task_request

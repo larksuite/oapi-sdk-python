@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_user_mailbox_folder_request import CreateUserMailboxFolderRequest
+
 from ..model.create_user_mailbox_folder_response import CreateUserMailboxFolderResponse
+
 from ..model.delete_user_mailbox_folder_request import DeleteUserMailboxFolderRequest
+
 from ..model.delete_user_mailbox_folder_response import DeleteUserMailboxFolderResponse
+
 from ..model.get_user_mailbox_folder_request import GetUserMailboxFolderRequest
+
 from ..model.get_user_mailbox_folder_response import GetUserMailboxFolderResponse
+
 from ..model.list_user_mailbox_folder_request import ListUserMailboxFolderRequest
+
 from ..model.list_user_mailbox_folder_response import ListUserMailboxFolderResponse
+
 from ..model.patch_user_mailbox_folder_request import PatchUserMailboxFolderRequest
+
 from ..model.patch_user_mailbox_folder_response import PatchUserMailboxFolderResponse
 
 

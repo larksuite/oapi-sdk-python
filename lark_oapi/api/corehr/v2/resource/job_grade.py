@@ -10,16 +10,25 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_job_grade_request import CreateJobGradeRequest
+
 from ..model.create_job_grade_response import CreateJobGradeResponse
+
 from ..model.delete_job_grade_request import DeleteJobGradeRequest
+
 from ..model.delete_job_grade_response import DeleteJobGradeResponse
+
 from ..model.patch_job_grade_request import PatchJobGradeRequest
+
 from ..model.patch_job_grade_response import PatchJobGradeResponse
+
 from ..model.query_job_grade_request import QueryJobGradeRequest
+
 from ..model.query_job_grade_response import QueryJobGradeResponse
+
 from ..model.query_recent_change_job_grade_request import (
     QueryRecentChangeJobGradeRequest,
 )
+
 from ..model.query_recent_change_job_grade_response import (
     QueryRecentChangeJobGradeResponse,
 )

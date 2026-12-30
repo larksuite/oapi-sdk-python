@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.list_file_view_record_request import ListFileViewRecordRequest
+
 from ..model.list_file_view_record_response import ListFileViewRecordResponse
 
 

@@ -23,7 +23,10 @@ class SearchMeetingRequestBuilder(object):
         search_meeting_request = SearchMeetingRequest()
         search_meeting_request.http_method = HttpMethod.POST
         search_meeting_request.uri = "/open-apis/vc/v1/meetings/search"
-        search_meeting_request.token_types = {AccessTokenType.USER}
+        search_meeting_request.token_types = {
+            AccessTokenType.USER,
+            AccessTokenType.TENANT,
+        }
         self._search_meeting_request: SearchMeetingRequest = search_meeting_request
 
     def page_token(self, page_token: str) -> "SearchMeetingRequestBuilder":

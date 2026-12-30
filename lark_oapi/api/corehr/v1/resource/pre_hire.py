@@ -10,12 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.delete_pre_hire_request import DeletePreHireRequest
+
 from ..model.delete_pre_hire_response import DeletePreHireResponse
+
 from ..model.get_pre_hire_request import GetPreHireRequest
+
 from ..model.get_pre_hire_response import GetPreHireResponse
+
 from ..model.list_pre_hire_request import ListPreHireRequest
+
 from ..model.list_pre_hire_response import ListPreHireResponse
+
 from ..model.patch_pre_hire_request import PatchPreHireRequest
+
 from ..model.patch_pre_hire_response import PatchPreHireResponse
 
 

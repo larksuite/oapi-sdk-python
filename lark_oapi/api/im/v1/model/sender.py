@@ -14,6 +14,7 @@ class Sender(object):
         "sender_name": str,
         "open_bot_id": str,
         "sender_i18n_names": I18nNames,
+        "is_agent": bool,
     }
 
     def __init__(self, d=None):
@@ -24,6 +25,7 @@ class Sender(object):
         self.sender_name: Optional[str] = None
         self.open_bot_id: Optional[str] = None
         self.sender_i18n_names: Optional[I18nNames] = None
+        self.is_agent: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -61,6 +63,10 @@ class SenderBuilder(object):
 
     def sender_i18n_names(self, sender_i18n_names: I18nNames) -> "SenderBuilder":
         self._sender.sender_i18n_names = sender_i18n_names
+        return self
+
+    def is_agent(self, is_agent: bool) -> "SenderBuilder":
+        self._sender.is_agent = is_agent
         return self
 
     def build(self) -> "Sender":

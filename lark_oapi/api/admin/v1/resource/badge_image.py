@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_badge_image_request import CreateBadgeImageRequest
+
 from ..model.create_badge_image_response import CreateBadgeImageResponse
 
 

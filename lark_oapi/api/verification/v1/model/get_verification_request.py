@@ -19,7 +19,10 @@ class GetVerificationRequestBuilder(object):
         get_verification_request = GetVerificationRequest()
         get_verification_request.http_method = HttpMethod.GET
         get_verification_request.uri = "/open-apis/verification/v1/verification"
-        get_verification_request.token_types = {AccessTokenType.TENANT}
+        get_verification_request.token_types = {
+            AccessTokenType.USER,
+            AccessTokenType.TENANT,
+        }
         self._get_verification_request: GetVerificationRequest = (
             get_verification_request
         )

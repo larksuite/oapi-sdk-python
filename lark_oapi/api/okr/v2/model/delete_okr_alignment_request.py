@@ -8,6 +8,7 @@ from lark_oapi.core.enum import HttpMethod, AccessTokenType
 class DeleteOkrAlignmentRequest(BaseRequest):
     def __init__(self) -> None:
         super().__init__()
+        self.apply_to_draft: Optional[bool] = None
         self.alignment_id: Optional[int] = None
 
     @staticmethod
@@ -27,6 +28,13 @@ class DeleteOkrAlignmentRequestBuilder(object):
         self._delete_okr_alignment_request: DeleteOkrAlignmentRequest = (
             delete_okr_alignment_request
         )
+
+    def apply_to_draft(
+        self, apply_to_draft: bool
+    ) -> "DeleteOkrAlignmentRequestBuilder":
+        self._delete_okr_alignment_request.apply_to_draft = apply_to_draft
+        self._delete_okr_alignment_request.add_query("apply_to_draft", apply_to_draft)
+        return self
 
     def alignment_id(self, alignment_id: int) -> "DeleteOkrAlignmentRequestBuilder":
         self._delete_okr_alignment_request.alignment_id = alignment_id

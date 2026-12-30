@@ -21,6 +21,7 @@ class Indicator(object):
         "current_value": float,
         "current_value_calculate_type": int,
         "unit": IndicatorUnit,
+        "is_draft": bool,
     }
 
     def __init__(self, d=None):
@@ -37,6 +38,7 @@ class Indicator(object):
         self.current_value: Optional[float] = None
         self.current_value_calculate_type: Optional[int] = None
         self.unit: Optional[IndicatorUnit] = None
+        self.is_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -100,6 +102,10 @@ class IndicatorBuilder(object):
 
     def unit(self, unit: IndicatorUnit) -> "IndicatorBuilder":
         self._indicator.unit = unit
+        return self
+
+    def is_draft(self, is_draft: bool) -> "IndicatorBuilder":
+        self._indicator.is_draft = is_draft
         return self
 
     def build(self) -> "Indicator":

@@ -11,6 +11,8 @@ class CreateAppRequestBody(object):
         "description": str,
         "icon_url": str,
         "source_agent": str,
+        "idempotent_key": str,
+        "access_scope": str,
     }
 
     def __init__(self, d=None):
@@ -19,6 +21,8 @@ class CreateAppRequestBody(object):
         self.description: Optional[str] = None
         self.icon_url: Optional[str] = None
         self.source_agent: Optional[str] = None
+        self.idempotent_key: Optional[str] = None
+        self.access_scope: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -48,6 +52,14 @@ class CreateAppRequestBodyBuilder(object):
 
     def source_agent(self, source_agent: str) -> "CreateAppRequestBodyBuilder":
         self._create_app_request_body.source_agent = source_agent
+        return self
+
+    def idempotent_key(self, idempotent_key: str) -> "CreateAppRequestBodyBuilder":
+        self._create_app_request_body.idempotent_key = idempotent_key
+        return self
+
+    def access_scope(self, access_scope: str) -> "CreateAppRequestBodyBuilder":
+        self._create_app_request_body.access_scope = access_scope
         return self
 
     def build(self) -> "CreateAppRequestBody":

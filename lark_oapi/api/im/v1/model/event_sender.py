@@ -10,12 +10,14 @@ class EventSender(object):
         "sender_id": UserId,
         "sender_type": str,
         "tenant_key": str,
+        "is_agent": bool,
     }
 
     def __init__(self, d=None):
         self.sender_id: Optional[UserId] = None
         self.sender_type: Optional[str] = None
         self.tenant_key: Optional[str] = None
+        self.is_agent: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -37,6 +39,10 @@ class EventSenderBuilder(object):
 
     def tenant_key(self, tenant_key: str) -> "EventSenderBuilder":
         self._event_sender.tenant_key = tenant_key
+        return self
+
+    def is_agent(self, is_agent: bool) -> "EventSenderBuilder":
+        self._event_sender.is_agent = is_agent
         return self
 
     def build(self) -> "EventSender":

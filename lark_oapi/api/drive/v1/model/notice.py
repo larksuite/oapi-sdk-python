@@ -14,6 +14,8 @@ class Notice(object):
         "to_user_id": UserId,
         "from_user_type": str,
         "notice_type": str,
+        "is_from_agent": bool,
+        "from_user_tenant_key": str,
     }
 
     def __init__(self, d=None):
@@ -23,6 +25,8 @@ class Notice(object):
         self.to_user_id: Optional[UserId] = None
         self.from_user_type: Optional[str] = None
         self.notice_type: Optional[str] = None
+        self.is_from_agent: Optional[bool] = None
+        self.from_user_tenant_key: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -56,6 +60,14 @@ class NoticeBuilder(object):
 
     def notice_type(self, notice_type: str) -> "NoticeBuilder":
         self._notice.notice_type = notice_type
+        return self
+
+    def is_from_agent(self, is_from_agent: bool) -> "NoticeBuilder":
+        self._notice.is_from_agent = is_from_agent
+        return self
+
+    def from_user_tenant_key(self, from_user_tenant_key: str) -> "NoticeBuilder":
+        self._notice.from_user_tenant_key = from_user_tenant_key
         return self
 
     def build(self) -> "Notice":

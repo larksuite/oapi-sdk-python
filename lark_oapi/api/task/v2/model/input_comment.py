@@ -10,6 +10,7 @@ class InputComment(object):
         "reply_to_comment_id": str,
         "resource_type": str,
         "resource_id": str,
+        "execution_id": str,
     }
 
     def __init__(self, d=None):
@@ -17,6 +18,7 @@ class InputComment(object):
         self.reply_to_comment_id: Optional[str] = None
         self.resource_type: Optional[str] = None
         self.resource_id: Optional[str] = None
+        self.execution_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -42,6 +44,10 @@ class InputCommentBuilder(object):
 
     def resource_id(self, resource_id: str) -> "InputCommentBuilder":
         self._input_comment.resource_id = resource_id
+        return self
+
+    def execution_id(self, execution_id: str) -> "InputCommentBuilder":
+        self._input_comment.execution_id = execution_id
         return self
 
     def build(self) -> "InputComment":

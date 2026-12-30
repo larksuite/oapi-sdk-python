@@ -37,6 +37,7 @@ class JobRequirement(object):
         "employment_job_id": str,
         "position_id": str,
         "update_option": JobRequirementUpdateOption,
+        "employee_subtype_id": str,
     }
 
     def __init__(self, d=None):
@@ -69,6 +70,7 @@ class JobRequirement(object):
         self.employment_job_id: Optional[str] = None
         self.position_id: Optional[str] = None
         self.update_option: Optional[JobRequirementUpdateOption] = None
+        self.employee_subtype_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -204,6 +206,10 @@ class JobRequirementBuilder(object):
         self, update_option: JobRequirementUpdateOption
     ) -> "JobRequirementBuilder":
         self._job_requirement.update_option = update_option
+        return self
+
+    def employee_subtype_id(self, employee_subtype_id: str) -> "JobRequirementBuilder":
+        self._job_requirement.employee_subtype_id = employee_subtype_id
         return self
 
     def build(self) -> "JobRequirement":

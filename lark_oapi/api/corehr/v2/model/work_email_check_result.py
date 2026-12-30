@@ -8,11 +8,13 @@ class WorkEmailCheckResult(object):
     _types = {
         "work_email": str,
         "success": bool,
+        "code": int,
     }
 
     def __init__(self, d=None):
         self.work_email: Optional[str] = None
         self.success: Optional[bool] = None
+        self.code: Optional[int] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -30,6 +32,10 @@ class WorkEmailCheckResultBuilder(object):
 
     def success(self, success: bool) -> "WorkEmailCheckResultBuilder":
         self._work_email_check_result.success = success
+        return self
+
+    def code(self, code: int) -> "WorkEmailCheckResultBuilder":
+        self._work_email_check_result.code = code
         return self
 
     def build(self) -> "WorkEmailCheckResult":

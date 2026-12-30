@@ -12,12 +12,15 @@ from requests_toolbelt import MultipartEncoder
 from ..model.create_by_attachment_website_delivery_request import (
     CreateByAttachmentWebsiteDeliveryRequest,
 )
+
 from ..model.create_by_attachment_website_delivery_response import (
     CreateByAttachmentWebsiteDeliveryResponse,
 )
+
 from ..model.create_by_resume_website_delivery_request import (
     CreateByResumeWebsiteDeliveryRequest,
 )
+
 from ..model.create_by_resume_website_delivery_response import (
     CreateByResumeWebsiteDeliveryResponse,
 )

@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.update_application_owner_request import UpdateApplicationOwnerRequest
+
 from ..model.update_application_owner_response import UpdateApplicationOwnerResponse
 
 

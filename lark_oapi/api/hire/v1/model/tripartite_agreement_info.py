@@ -11,6 +11,7 @@ class TripartiteAgreementInfo(object):
         "state": int,
         "create_time": str,
         "modify_time": str,
+        "detail_url": str,
     }
 
     def __init__(self, d=None):
@@ -19,6 +20,7 @@ class TripartiteAgreementInfo(object):
         self.state: Optional[int] = None
         self.create_time: Optional[str] = None
         self.modify_time: Optional[str] = None
+        self.detail_url: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -48,6 +50,10 @@ class TripartiteAgreementInfoBuilder(object):
 
     def modify_time(self, modify_time: str) -> "TripartiteAgreementInfoBuilder":
         self._tripartite_agreement_info.modify_time = modify_time
+        return self
+
+    def detail_url(self, detail_url: str) -> "TripartiteAgreementInfoBuilder":
+        self._tripartite_agreement_info.detail_url = detail_url
         return self
 
     def build(self) -> "TripartiteAgreementInfo":

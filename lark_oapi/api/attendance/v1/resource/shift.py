@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_shift_request import CreateShiftRequest
+
 from ..model.create_shift_response import CreateShiftResponse
+
 from ..model.delete_shift_request import DeleteShiftRequest
+
 from ..model.delete_shift_response import DeleteShiftResponse
+
 from ..model.get_shift_request import GetShiftRequest
+
 from ..model.get_shift_response import GetShiftResponse
+
 from ..model.list_shift_request import ListShiftRequest
+
 from ..model.list_shift_response import ListShiftResponse
+
 from ..model.query_shift_request import QueryShiftRequest
+
 from ..model.query_shift_response import QueryShiftResponse
 
 

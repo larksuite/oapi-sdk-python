@@ -17,6 +17,9 @@ class ProfileSettingEmploymentBasicInfo(object):
         "work_email": str,
         "phone": ProfileSettingPhone,
         "user_geo": str,
+        "digital_worker_brand": str,
+        "digital_worker_identity_id": str,
+        "digital_worker_geo": str,
         "custom_fields": List[ProfileSettingCustomField],
     }
 
@@ -30,6 +33,9 @@ class ProfileSettingEmploymentBasicInfo(object):
         self.work_email: Optional[str] = None
         self.phone: Optional[ProfileSettingPhone] = None
         self.user_geo: Optional[str] = None
+        self.digital_worker_brand: Optional[str] = None
+        self.digital_worker_identity_id: Optional[str] = None
+        self.digital_worker_geo: Optional[str] = None
         self.custom_fields: Optional[List[ProfileSettingCustomField]] = None
         init(self, d, self._types)
 
@@ -94,6 +100,30 @@ class ProfileSettingEmploymentBasicInfoBuilder(object):
 
     def user_geo(self, user_geo: str) -> "ProfileSettingEmploymentBasicInfoBuilder":
         self._profile_setting_employment_basic_info.user_geo = user_geo
+        return self
+
+    def digital_worker_brand(
+        self, digital_worker_brand: str
+    ) -> "ProfileSettingEmploymentBasicInfoBuilder":
+        self._profile_setting_employment_basic_info.digital_worker_brand = (
+            digital_worker_brand
+        )
+        return self
+
+    def digital_worker_identity_id(
+        self, digital_worker_identity_id: str
+    ) -> "ProfileSettingEmploymentBasicInfoBuilder":
+        self._profile_setting_employment_basic_info.digital_worker_identity_id = (
+            digital_worker_identity_id
+        )
+        return self
+
+    def digital_worker_geo(
+        self, digital_worker_geo: str
+    ) -> "ProfileSettingEmploymentBasicInfoBuilder":
+        self._profile_setting_employment_basic_info.digital_worker_geo = (
+            digital_worker_geo
+        )
         return self
 
     def custom_fields(

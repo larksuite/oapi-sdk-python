@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.get_participant_quality_list_request import (
     GetParticipantQualityListRequest,
 )
+
 from ..model.get_participant_quality_list_response import (
     GetParticipantQualityListResponse,
 )

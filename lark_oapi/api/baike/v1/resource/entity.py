@@ -10,20 +10,35 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_entity_request import CreateEntityRequest
+
 from ..model.create_entity_response import CreateEntityResponse
+
 from ..model.extract_entity_request import ExtractEntityRequest
+
 from ..model.extract_entity_response import ExtractEntityResponse
+
 from ..model.get_entity_request import GetEntityRequest
+
 from ..model.get_entity_response import GetEntityResponse
+
 from ..model.highlight_entity_request import HighlightEntityRequest
+
 from ..model.highlight_entity_response import HighlightEntityResponse
+
 from ..model.list_entity_request import ListEntityRequest
+
 from ..model.list_entity_response import ListEntityResponse
+
 from ..model.match_entity_request import MatchEntityRequest
+
 from ..model.match_entity_response import MatchEntityResponse
+
 from ..model.search_entity_request import SearchEntityRequest
+
 from ..model.search_entity_response import SearchEntityResponse
+
 from ..model.update_entity_request import UpdateEntityRequest
+
 from ..model.update_entity_response import UpdateEntityResponse
 
 

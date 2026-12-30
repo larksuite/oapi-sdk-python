@@ -10,34 +10,57 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.batch_department_request import BatchDepartmentRequest
+
 from ..model.batch_department_response import BatchDepartmentResponse
+
 from ..model.children_department_request import ChildrenDepartmentRequest
+
 from ..model.children_department_response import ChildrenDepartmentResponse
+
 from ..model.create_department_request import CreateDepartmentRequest
+
 from ..model.create_department_response import CreateDepartmentResponse
+
 from ..model.delete_department_request import DeleteDepartmentRequest
+
 from ..model.delete_department_response import DeleteDepartmentResponse
+
 from ..model.get_department_request import GetDepartmentRequest
+
 from ..model.get_department_response import GetDepartmentResponse
+
 from ..model.list_department_request import ListDepartmentRequest
+
 from ..model.list_department_response import ListDepartmentResponse
+
 from ..model.parent_department_request import ParentDepartmentRequest
+
 from ..model.parent_department_response import ParentDepartmentResponse
+
 from ..model.patch_department_request import PatchDepartmentRequest
+
 from ..model.patch_department_response import PatchDepartmentResponse
+
 from ..model.search_department_request import SearchDepartmentRequest
+
 from ..model.search_department_response import SearchDepartmentResponse
+
 from ..model.unbind_department_chat_department_request import (
     UnbindDepartmentChatDepartmentRequest,
 )
+
 from ..model.unbind_department_chat_department_response import (
     UnbindDepartmentChatDepartmentResponse,
 )
+
 from ..model.update_department_request import UpdateDepartmentRequest
+
 from ..model.update_department_response import UpdateDepartmentResponse
+
 from ..model.update_department_id_department_request import (
     UpdateDepartmentIdDepartmentRequest,
 )
+
 from ..model.update_department_id_department_response import (
     UpdateDepartmentIdDepartmentResponse,
 )

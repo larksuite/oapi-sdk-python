@@ -7,6 +7,7 @@ from .mail_address import MailAddress
 from .mail_address import MailAddress
 from .attachment import Attachment
 from .mail_address import MailAddress
+from .mail_header import MailHeader
 
 
 class SendUserMailboxMessageRequestBody(object):
@@ -21,6 +22,7 @@ class SendUserMailboxMessageRequestBody(object):
         "attachments": List[Attachment],
         "dedupe_key": str,
         "head_from": MailAddress,
+        "headers": MailHeader,
     }
 
     def __init__(self, d=None):
@@ -34,6 +36,7 @@ class SendUserMailboxMessageRequestBody(object):
         self.attachments: Optional[List[Attachment]] = None
         self.dedupe_key: Optional[str] = None
         self.head_from: Optional[MailAddress] = None
+        self.headers: Optional[MailHeader] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -91,6 +94,12 @@ class SendUserMailboxMessageRequestBodyBuilder(object):
         self, head_from: MailAddress
     ) -> "SendUserMailboxMessageRequestBodyBuilder":
         self._send_user_mailbox_message_request_body.head_from = head_from
+        return self
+
+    def headers(
+        self, headers: MailHeader
+    ) -> "SendUserMailboxMessageRequestBodyBuilder":
+        self._send_user_mailbox_message_request_body.headers = headers
         return self
 
     def build(self) -> "SendUserMailboxMessageRequestBody":

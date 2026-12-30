@@ -25,7 +25,10 @@ class SearchProbationRequestBuilder(object):
         search_probation_request = SearchProbationRequest()
         search_probation_request.http_method = HttpMethod.POST
         search_probation_request.uri = "/open-apis/corehr/v2/probation/search"
-        search_probation_request.token_types = {AccessTokenType.TENANT}
+        search_probation_request.token_types = {
+            AccessTokenType.TENANT,
+            AccessTokenType.USER,
+        }
         self._search_probation_request: SearchProbationRequest = (
             search_probation_request
         )

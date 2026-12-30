@@ -11,6 +11,7 @@ class ChildrenDepartmentRequest(BaseRequest):
         self.user_id_type: Optional[str] = None
         self.department_id_type: Optional[str] = None
         self.fetch_child: Optional[bool] = None
+        self.with_agent_department: Optional[bool] = None
         self.page_size: Optional[int] = None
         self.page_token: Optional[str] = None
         self.department_id: Optional[int] = None
@@ -52,6 +53,15 @@ class ChildrenDepartmentRequestBuilder(object):
     def fetch_child(self, fetch_child: bool) -> "ChildrenDepartmentRequestBuilder":
         self._children_department_request.fetch_child = fetch_child
         self._children_department_request.add_query("fetch_child", fetch_child)
+        return self
+
+    def with_agent_department(
+        self, with_agent_department: bool
+    ) -> "ChildrenDepartmentRequestBuilder":
+        self._children_department_request.with_agent_department = with_agent_department
+        self._children_department_request.add_query(
+            "with_agent_department", with_agent_department
+        )
         return self
 
     def page_size(self, page_size: int) -> "ChildrenDepartmentRequestBuilder":

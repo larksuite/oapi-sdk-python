@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_permission_public_request import GetPermissionPublicRequest
+
 from ..model.get_permission_public_response import GetPermissionPublicResponse
+
 from ..model.patch_permission_public_request import PatchPermissionPublicRequest
+
 from ..model.patch_permission_public_response import PatchPermissionPublicResponse
 
 

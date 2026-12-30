@@ -24,7 +24,10 @@ class QueryUserStatsDataRequestBuilder(object):
         query_user_stats_data_request.uri = (
             "/open-apis/attendance/v1/user_stats_datas/query"
         )
-        query_user_stats_data_request.token_types = {AccessTokenType.TENANT}
+        query_user_stats_data_request.token_types = {
+            AccessTokenType.TENANT,
+            AccessTokenType.USER,
+        }
         self._query_user_stats_data_request: QueryUserStatsDataRequest = (
             query_user_stats_data_request
         )

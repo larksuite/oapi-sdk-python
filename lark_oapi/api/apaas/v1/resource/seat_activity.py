@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.list_seat_activity_request import ListSeatActivityRequest
+
 from ..model.list_seat_activity_response import ListSeatActivityResponse
 
 

@@ -10,18 +10,29 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.calendar_by_scope_leave_request import CalendarByScopeLeaveRequest
+
 from ..model.calendar_by_scope_leave_response import CalendarByScopeLeaveResponse
+
 from ..model.leave_balances_leave_request import LeaveBalancesLeaveRequest
+
 from ..model.leave_balances_leave_response import LeaveBalancesLeaveResponse
+
 from ..model.leave_request_history_leave_request import LeaveRequestHistoryLeaveRequest
+
 from ..model.leave_request_history_leave_response import (
     LeaveRequestHistoryLeaveResponse,
 )
+
 from ..model.leave_types_leave_request import LeaveTypesLeaveRequest
+
 from ..model.leave_types_leave_response import LeaveTypesLeaveResponse
+
 from ..model.work_calendar_leave_request import WorkCalendarLeaveRequest
+
 from ..model.work_calendar_leave_response import WorkCalendarLeaveResponse
+
 from ..model.work_calendar_date_leave_request import WorkCalendarDateLeaveRequest
+
 from ..model.work_calendar_date_leave_response import WorkCalendarDateLeaveResponse
 
 

@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.resend_app_ticket_request import ResendAppTicketRequest
+
 from ..model.resend_app_ticket_response import ResendAppTicketResponse
 
 

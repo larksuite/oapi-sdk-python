@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.active_pathway_request import ActivePathwayRequest
+
 from ..model.active_pathway_response import ActivePathwayResponse
+
 from ..model.batch_get_pathway_request import BatchGetPathwayRequest
+
 from ..model.batch_get_pathway_response import BatchGetPathwayResponse
+
 from ..model.create_pathway_request import CreatePathwayRequest
+
 from ..model.create_pathway_response import CreatePathwayResponse
+
 from ..model.delete_pathway_request import DeletePathwayRequest
+
 from ..model.delete_pathway_response import DeletePathwayResponse
+
 from ..model.patch_pathway_request import PatchPathwayRequest
+
 from ..model.patch_pathway_response import PatchPathwayResponse
 
 

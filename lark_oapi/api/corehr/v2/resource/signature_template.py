@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.search_signature_template_request import SearchSignatureTemplateRequest
+
 from ..model.search_signature_template_response import SearchSignatureTemplateResponse
 
 

@@ -12,12 +12,15 @@ from requests_toolbelt import MultipartEncoder
 from ..model.create_external_interview_assessment_request import (
     CreateExternalInterviewAssessmentRequest,
 )
+
 from ..model.create_external_interview_assessment_response import (
     CreateExternalInterviewAssessmentResponse,
 )
+
 from ..model.patch_external_interview_assessment_request import (
     PatchExternalInterviewAssessmentRequest,
 )
+
 from ..model.patch_external_interview_assessment_response import (
     PatchExternalInterviewAssessmentResponse,
 )

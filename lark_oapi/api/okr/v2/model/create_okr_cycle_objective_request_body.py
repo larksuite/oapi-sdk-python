@@ -14,6 +14,7 @@ class CreateOkrCycleObjectiveRequestBody(object):
         "weight": float,
         "category_id": int,
         "score": float,
+        "apply_to_draft": bool,
     }
 
     def __init__(self, d=None):
@@ -23,6 +24,7 @@ class CreateOkrCycleObjectiveRequestBody(object):
         self.weight: Optional[float] = None
         self.category_id: Optional[int] = None
         self.score: Optional[float] = None
+        self.apply_to_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -62,6 +64,12 @@ class CreateOkrCycleObjectiveRequestBodyBuilder(object):
 
     def score(self, score: float) -> "CreateOkrCycleObjectiveRequestBodyBuilder":
         self._create_okr_cycle_objective_request_body.score = score
+        return self
+
+    def apply_to_draft(
+        self, apply_to_draft: bool
+    ) -> "CreateOkrCycleObjectiveRequestBodyBuilder":
+        self._create_okr_cycle_objective_request_body.apply_to_draft = apply_to_draft
         return self
 
     def build(self) -> "CreateOkrCycleObjectiveRequestBody":

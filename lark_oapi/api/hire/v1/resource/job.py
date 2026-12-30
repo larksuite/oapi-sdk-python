@@ -10,24 +10,43 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.close_job_request import CloseJobRequest
+
 from ..model.close_job_response import CloseJobResponse
+
 from ..model.combined_create_job_request import CombinedCreateJobRequest
+
 from ..model.combined_create_job_response import CombinedCreateJobResponse
+
 from ..model.combined_update_job_request import CombinedUpdateJobRequest
+
 from ..model.combined_update_job_response import CombinedUpdateJobResponse
+
 from ..model.config_job_request import ConfigJobRequest
+
 from ..model.config_job_response import ConfigJobResponse
+
 from ..model.get_job_request import GetJobRequest
+
 from ..model.get_job_response import GetJobResponse
+
 from ..model.get_detail_job_request import GetDetailJobRequest
+
 from ..model.get_detail_job_response import GetDetailJobResponse
+
 from ..model.list_job_request import ListJobRequest
+
 from ..model.list_job_response import ListJobResponse
+
 from ..model.open_job_request import OpenJobRequest
+
 from ..model.open_job_response import OpenJobResponse
+
 from ..model.recruiter_job_request import RecruiterJobRequest
+
 from ..model.recruiter_job_response import RecruiterJobResponse
+
 from ..model.update_config_job_request import UpdateConfigJobRequest
+
 from ..model.update_config_job_response import UpdateConfigJobResponse
 
 

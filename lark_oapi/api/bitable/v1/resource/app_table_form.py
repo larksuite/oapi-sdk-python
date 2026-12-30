@@ -10,10 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_app_table_form_request import GetAppTableFormRequest
+
 from ..model.get_app_table_form_response import GetAppTableFormResponse
+
 from ..model.patch_app_table_form_request import PatchAppTableFormRequest
+
 from ..model.patch_app_table_form_response import PatchAppTableFormResponse
+
 from ..model.upgrade_app_table_form_request import UpgradeAppTableFormRequest
+
 from ..model.upgrade_app_table_form_response import UpgradeAppTableFormResponse
 
 

@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.list_device_request import ListDeviceRequest
+
 from ..model.list_device_response import ListDeviceResponse
 
 

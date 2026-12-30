@@ -10,16 +10,21 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.batch_get_job_family_request import BatchGetJobFamilyRequest
+
 from ..model.batch_get_job_family_response import BatchGetJobFamilyResponse
+
 from ..model.query_multi_timeline_job_family_request import (
     QueryMultiTimelineJobFamilyRequest,
 )
+
 from ..model.query_multi_timeline_job_family_response import (
     QueryMultiTimelineJobFamilyResponse,
 )
+
 from ..model.query_recent_change_job_family_request import (
     QueryRecentChangeJobFamilyRequest,
 )
+
 from ..model.query_recent_change_job_family_response import (
     QueryRecentChangeJobFamilyResponse,
 )

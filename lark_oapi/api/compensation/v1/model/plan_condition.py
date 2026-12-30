@@ -2,6 +2,8 @@
 
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
+from .i18n import I18n
+from .plan_scope_value import PlanScopeValue
 
 
 class PlanCondition(object):
@@ -9,12 +11,16 @@ class PlanCondition(object):
         "left_type": int,
         "operator": int,
         "right_value": List[str],
+        "left_type_name": I18n,
+        "right_value_details": List[PlanScopeValue],
     }
 
     def __init__(self, d=None):
         self.left_type: Optional[int] = None
         self.operator: Optional[int] = None
         self.right_value: Optional[List[str]] = None
+        self.left_type_name: Optional[I18n] = None
+        self.right_value_details: Optional[List[PlanScopeValue]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -36,6 +42,16 @@ class PlanConditionBuilder(object):
 
     def right_value(self, right_value: List[str]) -> "PlanConditionBuilder":
         self._plan_condition.right_value = right_value
+        return self
+
+    def left_type_name(self, left_type_name: I18n) -> "PlanConditionBuilder":
+        self._plan_condition.left_type_name = left_type_name
+        return self
+
+    def right_value_details(
+        self, right_value_details: List[PlanScopeValue]
+    ) -> "PlanConditionBuilder":
+        self._plan_condition.right_value_details = right_value_details
         return self
 
     def build(self) -> "PlanCondition":

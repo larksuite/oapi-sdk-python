@@ -10,14 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.list_okr_cycle_request import ListOkrCycleRequest
+
 from ..model.list_okr_cycle_response import ListOkrCycleResponse
+
 from ..model.objectives_position_okr_cycle_request import (
     ObjectivesPositionOkrCycleRequest,
 )
+
 from ..model.objectives_position_okr_cycle_response import (
     ObjectivesPositionOkrCycleResponse,
 )
+
 from ..model.objectives_weight_okr_cycle_request import ObjectivesWeightOkrCycleRequest
+
 from ..model.objectives_weight_okr_cycle_response import (
     ObjectivesWeightOkrCycleResponse,
 )

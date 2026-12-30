@@ -10,10 +10,13 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_tenant_access_token_request import CreateTenantAccessTokenRequest
+
 from ..model.create_tenant_access_token_response import CreateTenantAccessTokenResponse
+
 from ..model.internal_tenant_access_token_request import (
     InternalTenantAccessTokenRequest,
 )
+
 from ..model.internal_tenant_access_token_response import (
     InternalTenantAccessTokenResponse,
 )

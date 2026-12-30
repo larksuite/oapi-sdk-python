@@ -10,10 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_period_request import CreatePeriodRequest
+
 from ..model.create_period_response import CreatePeriodResponse
+
 from ..model.list_period_request import ListPeriodRequest
+
 from ..model.list_period_response import ListPeriodResponse
+
 from ..model.patch_period_request import PatchPeriodRequest
+
 from ..model.patch_period_response import PatchPeriodResponse
 
 

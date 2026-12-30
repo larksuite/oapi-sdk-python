@@ -30,6 +30,7 @@ from .definition import *
 from .department_id import *
 from .district import *
 from .district_base_info import *
+from .empty_assignee import *
 from .entity_process_record import *
 from .exteranl_instance_check import *
 from .exteranl_instance_check_response import *
@@ -62,6 +63,7 @@ from .instance_search_group import *
 from .instance_search_item import *
 from .instance_search_link import *
 from .instance_search_node import *
+from .instance_status_event import *
 from .instance_task import *
 from .instance_timeline import *
 from .launchable_approval import *
@@ -122,8 +124,11 @@ from .url_detail import *
 from .user import *
 from .user_id import *
 from .widget_instance import *
+from .widget_value import *
 from .create_approval_request import *
 from .get_approval_request import *
+from .search_launchable_approval_request_body import *
+from .search_launchable_approval_request import *
 from .subscribe_approval_request import *
 from .unsubscribe_approval_request import *
 from .list_district_request import *
@@ -187,6 +192,8 @@ from .create_approval_response_body import *
 from .create_approval_response import *
 from .get_approval_response_body import *
 from .get_approval_response import *
+from .search_launchable_approval_response_body import *
+from .search_launchable_approval_response import *
 from .subscribe_approval_response import *
 from .unsubscribe_approval_response import *
 from .list_district_response_body import *

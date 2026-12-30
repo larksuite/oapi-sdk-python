@@ -9,11 +9,15 @@ class P2TaskTaskUpdateUserAccessV2Data(object):
     _types = {
         "event_types": List[str],
         "task_guid": str,
+        "execution_id": str,
+        "action": str,
     }
 
     def __init__(self, d=None):
         self.event_types: Optional[List[str]] = None
         self.task_guid: Optional[str] = None
+        self.execution_id: Optional[str] = None
+        self.action: Optional[str] = None
         init(self, d, self._types)
 
 

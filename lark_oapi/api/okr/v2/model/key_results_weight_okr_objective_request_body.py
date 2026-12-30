@@ -8,10 +8,12 @@ from .key_result_weight import KeyResultWeight
 class KeyResultsWeightOkrObjectiveRequestBody(object):
     _types = {
         "key_result_weights": List[KeyResultWeight],
+        "apply_to_draft": bool,
     }
 
     def __init__(self, d=None):
         self.key_result_weights: Optional[List[KeyResultWeight]] = None
+        self.apply_to_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -30,6 +32,14 @@ class KeyResultsWeightOkrObjectiveRequestBodyBuilder(object):
     ) -> "KeyResultsWeightOkrObjectiveRequestBodyBuilder":
         self._key_results_weight_okr_objective_request_body.key_result_weights = (
             key_result_weights
+        )
+        return self
+
+    def apply_to_draft(
+        self, apply_to_draft: bool
+    ) -> "KeyResultsWeightOkrObjectiveRequestBodyBuilder":
+        self._key_results_weight_okr_objective_request_body.apply_to_draft = (
+            apply_to_draft
         )
         return self
 

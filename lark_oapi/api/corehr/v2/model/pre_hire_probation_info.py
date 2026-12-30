@@ -2,6 +2,7 @@
 
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
+from .enum import Enum
 
 
 class PreHireProbationInfo(object):
@@ -9,12 +10,14 @@ class PreHireProbationInfo(object):
         "probation_start_date": str,
         "probation_end_date": str,
         "probation_period": int,
+        "probation_unit": Enum,
     }
 
     def __init__(self, d=None):
         self.probation_start_date: Optional[str] = None
         self.probation_end_date: Optional[str] = None
         self.probation_period: Optional[int] = None
+        self.probation_unit: Optional[Enum] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -40,6 +43,10 @@ class PreHireProbationInfoBuilder(object):
 
     def probation_period(self, probation_period: int) -> "PreHireProbationInfoBuilder":
         self._pre_hire_probation_info.probation_period = probation_period
+        return self
+
+    def probation_unit(self, probation_unit: Enum) -> "PreHireProbationInfoBuilder":
+        self._pre_hire_probation_info.probation_unit = probation_unit
         return self
 
     def build(self) -> "PreHireProbationInfo":

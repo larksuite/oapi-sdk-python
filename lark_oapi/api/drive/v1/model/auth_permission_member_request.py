@@ -10,6 +10,7 @@ class AuthPermissionMemberRequest(BaseRequest):
         super().__init__()
         self.type: Optional[str] = None
         self.action: Optional[str] = None
+        self.user_id_type: Optional[str] = None
         self.token: Optional[str] = None
 
     @staticmethod
@@ -40,6 +41,11 @@ class AuthPermissionMemberRequestBuilder(object):
     def action(self, action: str) -> "AuthPermissionMemberRequestBuilder":
         self._auth_permission_member_request.action = action
         self._auth_permission_member_request.add_query("action", action)
+        return self
+
+    def user_id_type(self, user_id_type: str) -> "AuthPermissionMemberRequestBuilder":
+        self._auth_permission_member_request.user_id_type = user_id_type
+        self._auth_permission_member_request.add_query("user_id_type", user_id_type)
         return self
 
     def token(self, token: str) -> "AuthPermissionMemberRequestBuilder":

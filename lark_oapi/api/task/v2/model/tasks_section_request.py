@@ -27,8 +27,8 @@ class TasksSectionRequestBuilder(object):
         tasks_section_request.http_method = HttpMethod.GET
         tasks_section_request.uri = "/open-apis/task/v2/sections/:section_guid/tasks"
         tasks_section_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._tasks_section_request: TasksSectionRequest = tasks_section_request
 

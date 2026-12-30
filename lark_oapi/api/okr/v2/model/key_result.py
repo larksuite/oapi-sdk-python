@@ -18,6 +18,7 @@ class KeyResult(object):
         "score": float,
         "weight": float,
         "deadline": int,
+        "is_draft": bool,
     }
 
     def __init__(self, d=None):
@@ -31,6 +32,7 @@ class KeyResult(object):
         self.score: Optional[float] = None
         self.weight: Optional[float] = None
         self.deadline: Optional[int] = None
+        self.is_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -80,6 +82,10 @@ class KeyResultBuilder(object):
 
     def deadline(self, deadline: int) -> "KeyResultBuilder":
         self._key_result.deadline = deadline
+        return self
+
+    def is_draft(self, is_draft: bool) -> "KeyResultBuilder":
+        self._key_result.is_draft = is_draft
         return self
 
     def build(self) -> "KeyResult":

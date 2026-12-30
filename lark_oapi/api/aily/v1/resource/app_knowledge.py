@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.ask_app_knowledge_request import AskAppKnowledgeRequest
+
 from ..model.ask_app_knowledge_response import AskAppKnowledgeResponse
 
 

@@ -10,12 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.batch_workforce_plan_detail_request import BatchWorkforcePlanDetailRequest
+
 from ..model.batch_workforce_plan_detail_response import (
     BatchWorkforcePlanDetailResponse,
 )
+
 from ..model.batch_v2_workforce_plan_detail_request import (
     BatchV2WorkforcePlanDetailRequest,
 )
+
 from ..model.batch_v2_workforce_plan_detail_response import (
     BatchV2WorkforcePlanDetailResponse,
 )

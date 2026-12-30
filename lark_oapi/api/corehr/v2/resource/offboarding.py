@@ -10,10 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.edit_offboarding_request import EditOffboardingRequest
+
 from ..model.edit_offboarding_response import EditOffboardingResponse
+
 from ..model.revoke_offboarding_request import RevokeOffboardingRequest
+
 from ..model.revoke_offboarding_response import RevokeOffboardingResponse
+
 from ..model.submit_v2_offboarding_request import SubmitV2OffboardingRequest
+
 from ..model.submit_v2_offboarding_response import SubmitV2OffboardingResponse
 
 

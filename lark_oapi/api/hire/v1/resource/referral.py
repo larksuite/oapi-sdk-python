@@ -10,10 +10,13 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_by_application_referral_request import GetByApplicationReferralRequest
+
 from ..model.get_by_application_referral_response import (
     GetByApplicationReferralResponse,
 )
+
 from ..model.search_referral_request import SearchReferralRequest
+
 from ..model.search_referral_response import SearchReferralResponse
 
 

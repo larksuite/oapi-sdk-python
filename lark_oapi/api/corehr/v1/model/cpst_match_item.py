@@ -3,6 +3,7 @@
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .cpst_grade import CpstGrade
+from .cpst_i18n import CpstI18n
 
 
 class CpstMatchItem(object):
@@ -10,12 +11,14 @@ class CpstMatchItem(object):
         "standard_id": str,
         "grade": CpstGrade,
         "effective_time": str,
+        "standard_name": CpstI18n,
     }
 
     def __init__(self, d=None):
         self.standard_id: Optional[str] = None
         self.grade: Optional[CpstGrade] = None
         self.effective_time: Optional[str] = None
+        self.standard_name: Optional[CpstI18n] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -37,6 +40,10 @@ class CpstMatchItemBuilder(object):
 
     def effective_time(self, effective_time: str) -> "CpstMatchItemBuilder":
         self._cpst_match_item.effective_time = effective_time
+        return self
+
+    def standard_name(self, standard_name: CpstI18n) -> "CpstMatchItemBuilder":
+        self._cpst_match_item.standard_name = standard_name
         return self
 
     def build(self) -> "CpstMatchItem":

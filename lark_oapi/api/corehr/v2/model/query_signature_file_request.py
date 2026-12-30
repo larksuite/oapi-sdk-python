@@ -16,6 +16,7 @@ class QuerySignatureFileRequest(BaseRequest):
         self.update_time_end: Optional[str] = None
         self.user_id_type: Optional[str] = None
         self.select_sign_url: Optional[bool] = None
+        self.select_using_fields: Optional[bool] = None
         self.request_body: Optional[QuerySignatureFileRequestBody] = None
 
     @staticmethod
@@ -78,6 +79,15 @@ class QuerySignatureFileRequestBuilder(object):
     ) -> "QuerySignatureFileRequestBuilder":
         self._query_signature_file_request.select_sign_url = select_sign_url
         self._query_signature_file_request.add_query("select_sign_url", select_sign_url)
+        return self
+
+    def select_using_fields(
+        self, select_using_fields: bool
+    ) -> "QuerySignatureFileRequestBuilder":
+        self._query_signature_file_request.select_using_fields = select_using_fields
+        self._query_signature_file_request.add_query(
+            "select_using_fields", select_using_fields
+        )
         return self
 
     def request_body(

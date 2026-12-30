@@ -40,6 +40,7 @@ class ProbationInfo(object):
         "extended_probation_period_duration": int,
         "extended_probation_period_unit": Enum,
         "probation_outcome": Enum,
+        "feedback_due_date": str,
     }
 
     def __init__(self, d=None):
@@ -68,6 +69,7 @@ class ProbationInfo(object):
         self.extended_probation_period_duration: Optional[int] = None
         self.extended_probation_period_unit: Optional[Enum] = None
         self.probation_outcome: Optional[Enum] = None
+        self.feedback_due_date: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -207,6 +209,10 @@ class ProbationInfoBuilder(object):
 
     def probation_outcome(self, probation_outcome: Enum) -> "ProbationInfoBuilder":
         self._probation_info.probation_outcome = probation_outcome
+        return self
+
+    def feedback_due_date(self, feedback_due_date: str) -> "ProbationInfoBuilder":
+        self._probation_info.feedback_due_date = feedback_due_date
         return self
 
     def build(self) -> "ProbationInfo":

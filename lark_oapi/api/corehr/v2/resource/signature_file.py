@@ -10,18 +10,27 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.download_signature_file_request import DownloadSignatureFileRequest
+
 from ..model.download_signature_file_response import DownloadSignatureFileResponse
+
 from ..model.list_signature_file_request import ListSignatureFileRequest
+
 from ..model.list_signature_file_response import ListSignatureFileResponse
+
 from ..model.list_by_biz_id_signature_file_request import (
     ListByBizIdSignatureFileRequest,
 )
+
 from ..model.list_by_biz_id_signature_file_response import (
     ListByBizIdSignatureFileResponse,
 )
+
 from ..model.query_signature_file_request import QuerySignatureFileRequest
+
 from ..model.query_signature_file_response import QuerySignatureFileResponse
+
 from ..model.terminate_signature_file_request import TerminateSignatureFileRequest
+
 from ..model.terminate_signature_file_response import TerminateSignatureFileResponse
 
 

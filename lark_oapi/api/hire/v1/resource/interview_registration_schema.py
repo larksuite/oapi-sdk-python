@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.list_interview_registration_schema_request import (
     ListInterviewRegistrationSchemaRequest,
 )
+
 from ..model.list_interview_registration_schema_response import (
     ListInterviewRegistrationSchemaResponse,
 )

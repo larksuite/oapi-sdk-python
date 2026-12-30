@@ -48,6 +48,7 @@ from .model.p2_corehr_position_updated_v2 import P2CorehrPositionUpdatedV2
 from .model.p2_corehr_pre_hire_onboarding_task_changed_v2 import (
     P2CorehrPreHireOnboardingTaskChangedV2,
 )
+from .model.p2_corehr_pre_hire_updated_v2 import P2CorehrPreHireUpdatedV2
 from .model.p2_corehr_probation_updated_v2 import P2CorehrProbationUpdatedV2
 from .model.p2_corehr_process_updated_v2 import P2CorehrProcessUpdatedV2
 from .model.p2_corehr_process_approver_updated_v2 import (
@@ -58,6 +59,12 @@ from .model.p2_corehr_process_node_updated_v2 import P2CorehrProcessNodeUpdatedV
 from .model.p2_corehr_process_status_update_v2 import P2CorehrProcessStatusUpdateV2
 from .model.p2_corehr_process_comment_info_updated_v2 import (
     P2CorehrProcessCommentInfoUpdatedV2,
+)
+from .model.p2_corehr_severance_pay_calculate_status_update_v2 import (
+    P2CorehrSeverancePayCalculateStatusUpdateV2,
+)
+from .model.p2_corehr_severance_pay_status_update_v2 import (
+    P2CorehrSeverancePayStatusUpdateV2,
 )
 from .model.p2_corehr_signature_file_status_updated_v2 import (
     P2CorehrSignatureFileStatusUpdatedV2,
@@ -495,6 +502,17 @@ class P2CorehrPreHireOnboardingTaskChangedV2Processor(
         self.f(data)
 
 
+class P2CorehrPreHireUpdatedV2Processor(IEventProcessor[P2CorehrPreHireUpdatedV2]):
+    def __init__(self, f: Callable[[P2CorehrPreHireUpdatedV2], None]):
+        self.f = f
+
+    def type(self) -> Type[P2CorehrPreHireUpdatedV2]:
+        return P2CorehrPreHireUpdatedV2
+
+    def do(self, data: P2CorehrPreHireUpdatedV2) -> None:
+        self.f(data)
+
+
 class P2CorehrProbationUpdatedV2Processor(IEventProcessor[P2CorehrProbationUpdatedV2]):
     def __init__(self, f: Callable[[P2CorehrProbationUpdatedV2], None]):
         self.f = f
@@ -577,6 +595,34 @@ class P2CorehrProcessCommentInfoUpdatedV2Processor(
         return P2CorehrProcessCommentInfoUpdatedV2
 
     def do(self, data: P2CorehrProcessCommentInfoUpdatedV2) -> None:
+        self.f(data)
+
+
+class P2CorehrSeverancePayCalculateStatusUpdateV2Processor(
+    IEventProcessor[P2CorehrSeverancePayCalculateStatusUpdateV2]
+):
+    def __init__(
+        self, f: Callable[[P2CorehrSeverancePayCalculateStatusUpdateV2], None]
+    ):
+        self.f = f
+
+    def type(self) -> Type[P2CorehrSeverancePayCalculateStatusUpdateV2]:
+        return P2CorehrSeverancePayCalculateStatusUpdateV2
+
+    def do(self, data: P2CorehrSeverancePayCalculateStatusUpdateV2) -> None:
+        self.f(data)
+
+
+class P2CorehrSeverancePayStatusUpdateV2Processor(
+    IEventProcessor[P2CorehrSeverancePayStatusUpdateV2]
+):
+    def __init__(self, f: Callable[[P2CorehrSeverancePayStatusUpdateV2], None]):
+        self.f = f
+
+    def type(self) -> Type[P2CorehrSeverancePayStatusUpdateV2]:
+        return P2CorehrSeverancePayStatusUpdateV2
+
+    def do(self, data: P2CorehrSeverancePayStatusUpdateV2) -> None:
         self.f(data)
 
 

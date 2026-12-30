@@ -8,11 +8,13 @@ class CreatePlantumlWhiteboardNodeResponseBody(object):
     _types = {
         "node_id": str,
         "extra": Dict[str, List[str]],
+        "previous_revision": int,
     }
 
     def __init__(self, d=None):
         self.node_id: Optional[str] = None
         self.extra: Optional[Dict[str, List[str]]] = None
+        self.previous_revision: Optional[int] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -36,6 +38,14 @@ class CreatePlantumlWhiteboardNodeResponseBodyBuilder(object):
         self, extra: Dict[str, List[str]]
     ) -> "CreatePlantumlWhiteboardNodeResponseBodyBuilder":
         self._create_plantuml_whiteboard_node_response_body.extra = extra
+        return self
+
+    def previous_revision(
+        self, previous_revision: int
+    ) -> "CreatePlantumlWhiteboardNodeResponseBodyBuilder":
+        self._create_plantuml_whiteboard_node_response_body.previous_revision = (
+            previous_revision
+        )
         return self
 
     def build(self) -> "CreatePlantumlWhiteboardNodeResponseBody":

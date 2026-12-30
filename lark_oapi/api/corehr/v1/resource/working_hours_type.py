@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_working_hours_type_request import CreateWorkingHoursTypeRequest
+
 from ..model.create_working_hours_type_response import CreateWorkingHoursTypeResponse
+
 from ..model.delete_working_hours_type_request import DeleteWorkingHoursTypeRequest
+
 from ..model.delete_working_hours_type_response import DeleteWorkingHoursTypeResponse
+
 from ..model.get_working_hours_type_request import GetWorkingHoursTypeRequest
+
 from ..model.get_working_hours_type_response import GetWorkingHoursTypeResponse
+
 from ..model.list_working_hours_type_request import ListWorkingHoursTypeRequest
+
 from ..model.list_working_hours_type_response import ListWorkingHoursTypeResponse
+
 from ..model.patch_working_hours_type_request import PatchWorkingHoursTypeRequest
+
 from ..model.patch_working_hours_type_response import PatchWorkingHoursTypeResponse
 
 

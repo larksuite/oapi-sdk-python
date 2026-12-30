@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_job_title_request import GetJobTitleRequest
+
 from ..model.get_job_title_response import GetJobTitleResponse
+
 from ..model.list_job_title_request import ListJobTitleRequest
+
 from ..model.list_job_title_response import ListJobTitleResponse
 
 

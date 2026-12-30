@@ -32,6 +32,7 @@ class Instance(object):
         "attendees": List[CalendarEventAttendee],
         "self_rsvp_status": str,
         "description_rich": str,
+        "is_webinar": bool,
     }
 
     def __init__(self, d=None):
@@ -55,6 +56,7 @@ class Instance(object):
         self.attendees: Optional[List[CalendarEventAttendee]] = None
         self.self_rsvp_status: Optional[str] = None
         self.description_rich: Optional[str] = None
+        self.is_webinar: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -144,6 +146,10 @@ class InstanceBuilder(object):
 
     def description_rich(self, description_rich: str) -> "InstanceBuilder":
         self._instance.description_rich = description_rich
+        return self
+
+    def is_webinar(self, is_webinar: bool) -> "InstanceBuilder":
+        self._instance.is_webinar = is_webinar
         return self
 
     def build(self) -> "Instance":

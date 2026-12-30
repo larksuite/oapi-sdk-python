@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.publish_advertisement_request import PublishAdvertisementRequest
+
 from ..model.publish_advertisement_response import PublishAdvertisementResponse
 
 

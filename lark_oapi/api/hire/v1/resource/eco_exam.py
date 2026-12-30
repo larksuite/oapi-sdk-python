@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.login_info_eco_exam_request import LoginInfoEcoExamRequest
+
 from ..model.login_info_eco_exam_response import LoginInfoEcoExamResponse
+
 from ..model.update_result_eco_exam_request import UpdateResultEcoExamRequest
+
 from ..model.update_result_eco_exam_response import UpdateResultEcoExamResponse
 
 

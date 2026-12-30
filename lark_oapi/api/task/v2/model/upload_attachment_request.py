@@ -23,8 +23,8 @@ class UploadAttachmentRequestBuilder(object):
         upload_attachment_request.http_method = HttpMethod.POST
         upload_attachment_request.uri = "/open-apis/task/v2/attachments/upload"
         upload_attachment_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._upload_attachment_request: UploadAttachmentRequest = (
             upload_attachment_request

@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.id_convert_directory_user_request import IdConvertDirectoryUserRequest
+
 from ..model.id_convert_directory_user_response import IdConvertDirectoryUserResponse
 
 

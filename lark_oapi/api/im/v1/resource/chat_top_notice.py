@@ -12,12 +12,15 @@ from requests_toolbelt import MultipartEncoder
 from ..model.delete_top_notice_chat_top_notice_request import (
     DeleteTopNoticeChatTopNoticeRequest,
 )
+
 from ..model.delete_top_notice_chat_top_notice_response import (
     DeleteTopNoticeChatTopNoticeResponse,
 )
+
 from ..model.put_top_notice_chat_top_notice_request import (
     PutTopNoticeChatTopNoticeRequest,
 )
+
 from ..model.put_top_notice_chat_top_notice_response import (
     PutTopNoticeChatTopNoticeResponse,
 )

@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.update_password_request import UpdatePasswordRequest
+
 from ..model.update_password_response import UpdatePasswordResponse
 
 

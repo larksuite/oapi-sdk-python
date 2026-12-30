@@ -14,6 +14,7 @@ class OpenApiTimeRecordPeriodInfo(object):
         "time_unit": int,
         "process_start_time": str,
         "process_pass_time": str,
+        "time_zone": str,
     }
 
     def __init__(self, d=None):
@@ -25,6 +26,7 @@ class OpenApiTimeRecordPeriodInfo(object):
         self.time_unit: Optional[int] = None
         self.process_start_time: Optional[str] = None
         self.process_pass_time: Optional[str] = None
+        self.time_zone: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -70,6 +72,10 @@ class OpenApiTimeRecordPeriodInfoBuilder(object):
         self, process_pass_time: str
     ) -> "OpenApiTimeRecordPeriodInfoBuilder":
         self._open_api_time_record_period_info.process_pass_time = process_pass_time
+        return self
+
+    def time_zone(self, time_zone: str) -> "OpenApiTimeRecordPeriodInfoBuilder":
+        self._open_api_time_record_period_info.time_zone = time_zone
         return self
 
     def build(self) -> "OpenApiTimeRecordPeriodInfo":

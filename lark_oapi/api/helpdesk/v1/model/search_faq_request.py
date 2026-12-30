@@ -8,6 +8,7 @@ from lark_oapi.core.enum import HttpMethod, AccessTokenType
 class SearchFaqRequest(BaseRequest):
     def __init__(self) -> None:
         super().__init__()
+        self.helpdesk_id: Optional[str] = None
         self.query: Optional[str] = None
         self.base64: Optional[str] = None
         self.page_token: Optional[str] = None
@@ -25,6 +26,11 @@ class SearchFaqRequestBuilder(object):
         search_faq_request.uri = "/open-apis/helpdesk/v1/faqs/search"
         search_faq_request.token_types = {AccessTokenType.TENANT}
         self._search_faq_request: SearchFaqRequest = search_faq_request
+
+    def helpdesk_id(self, helpdesk_id: str) -> "SearchFaqRequestBuilder":
+        self._search_faq_request.helpdesk_id = helpdesk_id
+        self._search_faq_request.add_query("helpdesk_id", helpdesk_id)
+        return self
 
     def query(self, query: str) -> "SearchFaqRequestBuilder":
         self._search_faq_request.query = query

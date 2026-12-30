@@ -3,6 +3,9 @@
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .talent_customized_data_child import TalentCustomizedDataChild
+from .i18n import I18n
+from .i18n import I18n
+from .i18n import I18n
 
 
 class CompositeTalentEducationInfo(object):
@@ -16,6 +19,9 @@ class CompositeTalentEducationInfo(object):
         "academic_ranking": int,
         "tag_list": List[int],
         "customized_data_list": List[TalentCustomizedDataChild],
+        "degree_name": I18n,
+        "education_type_name": I18n,
+        "academic_ranking_name": I18n,
     }
 
     def __init__(self, d=None):
@@ -28,6 +34,9 @@ class CompositeTalentEducationInfo(object):
         self.academic_ranking: Optional[int] = None
         self.tag_list: Optional[List[int]] = None
         self.customized_data_list: Optional[List[TalentCustomizedDataChild]] = None
+        self.degree_name: Optional[I18n] = None
+        self.education_type_name: Optional[I18n] = None
+        self.academic_ranking_name: Optional[I18n] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -80,6 +89,24 @@ class CompositeTalentEducationInfoBuilder(object):
     ) -> "CompositeTalentEducationInfoBuilder":
         self._composite_talent_education_info.customized_data_list = (
             customized_data_list
+        )
+        return self
+
+    def degree_name(self, degree_name: I18n) -> "CompositeTalentEducationInfoBuilder":
+        self._composite_talent_education_info.degree_name = degree_name
+        return self
+
+    def education_type_name(
+        self, education_type_name: I18n
+    ) -> "CompositeTalentEducationInfoBuilder":
+        self._composite_talent_education_info.education_type_name = education_type_name
+        return self
+
+    def academic_ranking_name(
+        self, academic_ranking_name: I18n
+    ) -> "CompositeTalentEducationInfoBuilder":
+        self._composite_talent_education_info.academic_ranking_name = (
+            academic_ranking_name
         )
         return self
 

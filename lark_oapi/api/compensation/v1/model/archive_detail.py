@@ -4,6 +4,7 @@ from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .archive_item import ArchiveItem
 from .archive_indicator import ArchiveIndicator
+from .i18n import I18n
 
 
 class ArchiveDetail(object):
@@ -23,6 +24,8 @@ class ArchiveDetail(object):
         "updated_time": str,
         "archive_items": List[ArchiveItem],
         "archive_indicators": List[ArchiveIndicator],
+        "currency_code": str,
+        "currency_name": I18n,
     }
 
     def __init__(self, d=None):
@@ -41,6 +44,8 @@ class ArchiveDetail(object):
         self.updated_time: Optional[str] = None
         self.archive_items: Optional[List[ArchiveItem]] = None
         self.archive_indicators: Optional[List[ArchiveIndicator]] = None
+        self.currency_code: Optional[str] = None
+        self.currency_name: Optional[I18n] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -112,6 +117,14 @@ class ArchiveDetailBuilder(object):
         self, archive_indicators: List[ArchiveIndicator]
     ) -> "ArchiveDetailBuilder":
         self._archive_detail.archive_indicators = archive_indicators
+        return self
+
+    def currency_code(self, currency_code: str) -> "ArchiveDetailBuilder":
+        self._archive_detail.currency_code = currency_code
+        return self
+
+    def currency_name(self, currency_name: I18n) -> "ArchiveDetailBuilder":
+        self._archive_detail.currency_name = currency_name
         return self
 
     def build(self) -> "ArchiveDetail":

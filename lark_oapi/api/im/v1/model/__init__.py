@@ -45,6 +45,8 @@ from .feed_group_rules import *
 from .feed_group_updater import *
 from .flag_item import *
 from .follow_up import *
+from .get_restricted_mode_white_list_bot import *
+from .get_restricted_mode_white_list_user import *
 from .group_item_failed_reason import *
 from .handle_membership_application_item import *
 from .handle_membership_application_result import *
@@ -68,8 +70,12 @@ from .message import *
 from .message_reaction import *
 from .message_body import *
 from .message_cot import *
+from .message_link import *
+from .message_link_chat_info import *
+from .message_link_message import *
 from .message_query import *
 from .message_read_status import *
+from .message_resource_file_item import *
 from .message_search_filter import *
 from .message_search_item import *
 from .message_search_meta import *
@@ -82,12 +88,15 @@ from .reaction import *
 from .reaction_count import *
 from .read_status import *
 from .read_user import *
+from .resource import *
 from .restricted_mode_setting import *
+from .restricted_mode_white_list_setting import *
 from .sender import *
 from .special_focus import *
 from .special_focus_unread import *
 from .success_msg_reaction_count import *
 from .success_msg_reaction_details import *
+from .sync_to_chat_info import *
 from .thread import *
 from .time_range import *
 from .toolkit import *

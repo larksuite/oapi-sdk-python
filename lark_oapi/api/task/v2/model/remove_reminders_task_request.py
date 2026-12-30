@@ -26,8 +26,8 @@ class RemoveRemindersTaskRequestBuilder(object):
             "/open-apis/task/v2/tasks/:task_guid/remove_reminders"
         )
         remove_reminders_task_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._remove_reminders_task_request: RemoveRemindersTaskRequest = (
             remove_reminders_task_request

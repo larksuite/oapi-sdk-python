@@ -8,11 +8,13 @@ class Head(object):
     _types = {
         "tenant_id": str,
         "app_id": str,
+        "auth_type": str,
     }
 
     def __init__(self, d=None):
         self.tenant_id: Optional[str] = None
         self.app_id: Optional[str] = None
+        self.auth_type: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -30,6 +32,10 @@ class HeadBuilder(object):
 
     def app_id(self, app_id: str) -> "HeadBuilder":
         self._head.app_id = app_id
+        return self
+
+    def auth_type(self, auth_type: str) -> "HeadBuilder":
+        self._head.auth_type = auth_type
         return self
 
     def build(self) -> "Head":

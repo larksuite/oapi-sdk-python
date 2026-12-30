@@ -24,8 +24,8 @@ class PatchCommentRequestBuilder(object):
         patch_comment_request.http_method = HttpMethod.PATCH
         patch_comment_request.uri = "/open-apis/task/v2/comments/:comment_id"
         patch_comment_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._patch_comment_request: PatchCommentRequest = patch_comment_request
 

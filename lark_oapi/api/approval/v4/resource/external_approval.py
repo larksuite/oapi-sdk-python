@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_external_approval_request import CreateExternalApprovalRequest
+
 from ..model.create_external_approval_response import CreateExternalApprovalResponse
+
 from ..model.get_external_approval_request import GetExternalApprovalRequest
+
 from ..model.get_external_approval_response import GetExternalApprovalResponse
 
 

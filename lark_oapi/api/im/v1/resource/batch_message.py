@@ -10,10 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.delete_batch_message_request import DeleteBatchMessageRequest
+
 from ..model.delete_batch_message_response import DeleteBatchMessageResponse
+
 from ..model.get_progress_batch_message_request import GetProgressBatchMessageRequest
+
 from ..model.get_progress_batch_message_response import GetProgressBatchMessageResponse
+
 from ..model.read_user_batch_message_request import ReadUserBatchMessageRequest
+
 from ..model.read_user_batch_message_response import ReadUserBatchMessageResponse
 
 

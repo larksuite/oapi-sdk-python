@@ -10,6 +10,7 @@ class ReplyMessageRequestBody(object):
         "msg_type": str,
         "reply_in_thread": bool,
         "uuid": str,
+        "send_mode": str,
     }
 
     def __init__(self, d=None):
@@ -17,6 +18,7 @@ class ReplyMessageRequestBody(object):
         self.msg_type: Optional[str] = None
         self.reply_in_thread: Optional[bool] = None
         self.uuid: Optional[str] = None
+        self.send_mode: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -44,6 +46,10 @@ class ReplyMessageRequestBodyBuilder(object):
 
     def uuid(self, uuid: str) -> "ReplyMessageRequestBodyBuilder":
         self._reply_message_request_body.uuid = uuid
+        return self
+
+    def send_mode(self, send_mode: str) -> "ReplyMessageRequestBodyBuilder":
+        self._reply_message_request_body.send_mode = send_mode
         return self
 
     def build(self) -> "ReplyMessageRequestBody":

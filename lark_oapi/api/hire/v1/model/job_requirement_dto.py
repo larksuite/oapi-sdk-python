@@ -15,6 +15,11 @@ from .id_name_object import IdNameObject
 from .job_requirement_customized_data_dto import JobRequirementCustomizedDataDto
 from .job_type_info import JobTypeInfo
 from .jr_count_data_info import JrCountDataInfo
+from .id_name_object import IdNameObject
+from .id_name_object import IdNameObject
+from .id_name_object import IdNameObject
+from .job_user_info import JobUserInfo
+from .object_id_name import ObjectIdName
 
 
 class JobRequirementDto(object):
@@ -54,6 +59,12 @@ class JobRequirementDto(object):
         "completion_time": str,
         "approval_status": int,
         "count_data": JrCountDataInfo,
+        "employee_subtype_id": str,
+        "employment_job": IdNameObject,
+        "position": IdNameObject,
+        "employee_subtype": IdNameObject,
+        "creator": JobUserInfo,
+        "jobs": List[ObjectIdName],
     }
 
     def __init__(self, d=None):
@@ -94,6 +105,12 @@ class JobRequirementDto(object):
         self.completion_time: Optional[str] = None
         self.approval_status: Optional[int] = None
         self.count_data: Optional[JrCountDataInfo] = None
+        self.employee_subtype_id: Optional[str] = None
+        self.employment_job: Optional[IdNameObject] = None
+        self.position: Optional[IdNameObject] = None
+        self.employee_subtype: Optional[IdNameObject] = None
+        self.creator: Optional[JobUserInfo] = None
+        self.jobs: Optional[List[ObjectIdName]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -253,6 +270,36 @@ class JobRequirementDtoBuilder(object):
 
     def count_data(self, count_data: JrCountDataInfo) -> "JobRequirementDtoBuilder":
         self._job_requirement_dto.count_data = count_data
+        return self
+
+    def employee_subtype_id(
+        self, employee_subtype_id: str
+    ) -> "JobRequirementDtoBuilder":
+        self._job_requirement_dto.employee_subtype_id = employee_subtype_id
+        return self
+
+    def employment_job(
+        self, employment_job: IdNameObject
+    ) -> "JobRequirementDtoBuilder":
+        self._job_requirement_dto.employment_job = employment_job
+        return self
+
+    def position(self, position: IdNameObject) -> "JobRequirementDtoBuilder":
+        self._job_requirement_dto.position = position
+        return self
+
+    def employee_subtype(
+        self, employee_subtype: IdNameObject
+    ) -> "JobRequirementDtoBuilder":
+        self._job_requirement_dto.employee_subtype = employee_subtype
+        return self
+
+    def creator(self, creator: JobUserInfo) -> "JobRequirementDtoBuilder":
+        self._job_requirement_dto.creator = creator
+        return self
+
+    def jobs(self, jobs: List[ObjectIdName]) -> "JobRequirementDtoBuilder":
+        self._job_requirement_dto.jobs = jobs
         return self
 
     def build(self) -> "JobRequirementDto":

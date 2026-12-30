@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.search_workplace_block_access_data_request import (
     SearchWorkplaceBlockAccessDataRequest,
 )
+
 from ..model.search_workplace_block_access_data_response import (
     SearchWorkplaceBlockAccessDataResponse,
 )

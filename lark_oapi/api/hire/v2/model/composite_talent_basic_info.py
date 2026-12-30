@@ -3,6 +3,15 @@
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .talent_customized_data_child import TalentCustomizedDataChild
+from .talent_display_location import TalentDisplayLocation
+from .talent_display_location import TalentDisplayLocation
+from .talent_display_location import TalentDisplayLocation
+from .talent_display_location import TalentDisplayLocation
+from .talent_display_location import TalentDisplayLocation
+from .i18n import I18n
+from .i18n import I18n
+from .i18n import I18n
+from .id_name_object import IdNameObject
 
 
 class CompositeTalentBasicInfo(object):
@@ -28,6 +37,16 @@ class CompositeTalentBasicInfo(object):
         "update_time": str,
         "create_time": str,
         "confidential": int,
+        "creator_id": str,
+        "current_location": TalentDisplayLocation,
+        "preferred_locations": List[TalentDisplayLocation],
+        "nationality": TalentDisplayLocation,
+        "hometown_location": TalentDisplayLocation,
+        "hukou_location": TalentDisplayLocation,
+        "gender_name": I18n,
+        "marital_status_name": I18n,
+        "identification_type_name": I18n,
+        "creator": IdNameObject,
     }
 
     def __init__(self, d=None):
@@ -52,6 +71,16 @@ class CompositeTalentBasicInfo(object):
         self.update_time: Optional[str] = None
         self.create_time: Optional[str] = None
         self.confidential: Optional[int] = None
+        self.creator_id: Optional[str] = None
+        self.current_location: Optional[TalentDisplayLocation] = None
+        self.preferred_locations: Optional[List[TalentDisplayLocation]] = None
+        self.nationality: Optional[TalentDisplayLocation] = None
+        self.hometown_location: Optional[TalentDisplayLocation] = None
+        self.hukou_location: Optional[TalentDisplayLocation] = None
+        self.gender_name: Optional[I18n] = None
+        self.marital_status_name: Optional[I18n] = None
+        self.identification_type_name: Optional[I18n] = None
+        self.creator: Optional[IdNameObject] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -167,6 +196,62 @@ class CompositeTalentBasicInfoBuilder(object):
 
     def confidential(self, confidential: int) -> "CompositeTalentBasicInfoBuilder":
         self._composite_talent_basic_info.confidential = confidential
+        return self
+
+    def creator_id(self, creator_id: str) -> "CompositeTalentBasicInfoBuilder":
+        self._composite_talent_basic_info.creator_id = creator_id
+        return self
+
+    def current_location(
+        self, current_location: TalentDisplayLocation
+    ) -> "CompositeTalentBasicInfoBuilder":
+        self._composite_talent_basic_info.current_location = current_location
+        return self
+
+    def preferred_locations(
+        self, preferred_locations: List[TalentDisplayLocation]
+    ) -> "CompositeTalentBasicInfoBuilder":
+        self._composite_talent_basic_info.preferred_locations = preferred_locations
+        return self
+
+    def nationality(
+        self, nationality: TalentDisplayLocation
+    ) -> "CompositeTalentBasicInfoBuilder":
+        self._composite_talent_basic_info.nationality = nationality
+        return self
+
+    def hometown_location(
+        self, hometown_location: TalentDisplayLocation
+    ) -> "CompositeTalentBasicInfoBuilder":
+        self._composite_talent_basic_info.hometown_location = hometown_location
+        return self
+
+    def hukou_location(
+        self, hukou_location: TalentDisplayLocation
+    ) -> "CompositeTalentBasicInfoBuilder":
+        self._composite_talent_basic_info.hukou_location = hukou_location
+        return self
+
+    def gender_name(self, gender_name: I18n) -> "CompositeTalentBasicInfoBuilder":
+        self._composite_talent_basic_info.gender_name = gender_name
+        return self
+
+    def marital_status_name(
+        self, marital_status_name: I18n
+    ) -> "CompositeTalentBasicInfoBuilder":
+        self._composite_talent_basic_info.marital_status_name = marital_status_name
+        return self
+
+    def identification_type_name(
+        self, identification_type_name: I18n
+    ) -> "CompositeTalentBasicInfoBuilder":
+        self._composite_talent_basic_info.identification_type_name = (
+            identification_type_name
+        )
+        return self
+
+    def creator(self, creator: IdNameObject) -> "CompositeTalentBasicInfoBuilder":
+        self._composite_talent_basic_info.creator = creator
         return self
 
     def build(self) -> "CompositeTalentBasicInfo":

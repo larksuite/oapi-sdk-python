@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_badge_grant_request import CreateBadgeGrantRequest
+
 from ..model.create_badge_grant_response import CreateBadgeGrantResponse
+
 from ..model.delete_badge_grant_request import DeleteBadgeGrantRequest
+
 from ..model.delete_badge_grant_response import DeleteBadgeGrantResponse
+
 from ..model.get_badge_grant_request import GetBadgeGrantRequest
+
 from ..model.get_badge_grant_response import GetBadgeGrantResponse
+
 from ..model.list_badge_grant_request import ListBadgeGrantRequest
+
 from ..model.list_badge_grant_response import ListBadgeGrantResponse
+
 from ..model.update_badge_grant_request import UpdateBadgeGrantRequest
+
 from ..model.update_badge_grant_response import UpdateBadgeGrantResponse
 
 

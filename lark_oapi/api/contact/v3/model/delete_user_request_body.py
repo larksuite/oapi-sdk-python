@@ -16,6 +16,7 @@ class DeleteUserRequestBody(object):
         "survey_acceptor_user_id": str,
         "email_acceptor": ResourceAcceptor,
         "anycross_acceptor_user_id": str,
+        "agent_employee_acceptor_user_id": str,
     }
 
     def __init__(self, d=None):
@@ -28,6 +29,7 @@ class DeleteUserRequestBody(object):
         self.survey_acceptor_user_id: Optional[str] = None
         self.email_acceptor: Optional[ResourceAcceptor] = None
         self.anycross_acceptor_user_id: Optional[str] = None
+        self.agent_employee_acceptor_user_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -102,6 +104,14 @@ class DeleteUserRequestBodyBuilder(object):
     ) -> "DeleteUserRequestBodyBuilder":
         self._delete_user_request_body.anycross_acceptor_user_id = (
             anycross_acceptor_user_id
+        )
+        return self
+
+    def agent_employee_acceptor_user_id(
+        self, agent_employee_acceptor_user_id: str
+    ) -> "DeleteUserRequestBodyBuilder":
+        self._delete_user_request_body.agent_employee_acceptor_user_id = (
+            agent_employee_acceptor_user_id
         )
         return self
 

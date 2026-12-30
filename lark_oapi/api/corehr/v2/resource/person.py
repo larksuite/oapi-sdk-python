@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_person_request import CreatePersonRequest
+
 from ..model.create_person_response import CreatePersonResponse
+
 from ..model.patch_person_request import PatchPersonRequest
+
 from ..model.patch_person_response import PatchPersonResponse
 
 

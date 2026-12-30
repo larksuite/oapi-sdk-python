@@ -22,6 +22,7 @@ class Offer(object):
         "customized_module_list": List[ApplicationOfferCustomModule],
         "job_requirement_id": str,
         "offer_send_record_list": List[OfferSendRecord],
+        "offer_usage_status": int,
     }
 
     def __init__(self, d=None):
@@ -36,6 +37,7 @@ class Offer(object):
         self.customized_module_list: Optional[List[ApplicationOfferCustomModule]] = None
         self.job_requirement_id: Optional[str] = None
         self.offer_send_record_list: Optional[List[OfferSendRecord]] = None
+        self.offer_usage_status: Optional[int] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -93,6 +95,10 @@ class OfferBuilder(object):
         self, offer_send_record_list: List[OfferSendRecord]
     ) -> "OfferBuilder":
         self._offer.offer_send_record_list = offer_send_record_list
+        return self
+
+    def offer_usage_status(self, offer_usage_status: int) -> "OfferBuilder":
+        self._offer.offer_usage_status = offer_usage_status
         return self
 
     def build(self) -> "Offer":

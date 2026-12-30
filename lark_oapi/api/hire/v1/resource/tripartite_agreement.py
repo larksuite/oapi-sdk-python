@@ -10,16 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_tripartite_agreement_request import CreateTripartiteAgreementRequest
+
 from ..model.create_tripartite_agreement_response import (
     CreateTripartiteAgreementResponse,
 )
+
 from ..model.delete_tripartite_agreement_request import DeleteTripartiteAgreementRequest
+
 from ..model.delete_tripartite_agreement_response import (
     DeleteTripartiteAgreementResponse,
 )
+
 from ..model.list_tripartite_agreement_request import ListTripartiteAgreementRequest
+
 from ..model.list_tripartite_agreement_response import ListTripartiteAgreementResponse
+
 from ..model.update_tripartite_agreement_request import UpdateTripartiteAgreementRequest
+
 from ..model.update_tripartite_agreement_response import (
     UpdateTripartiteAgreementResponse,
 )

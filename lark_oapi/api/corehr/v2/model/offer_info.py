@@ -79,6 +79,7 @@ class OfferInfo(object):
         "talent_id": str,
         "reuse_feishu_account": str,
         "reused_feishu_account_id": str,
+        "probation_unit": str,
     }
 
     def __init__(self, d=None):
@@ -148,6 +149,7 @@ class OfferInfo(object):
         self.talent_id: Optional[str] = None
         self.reuse_feishu_account: Optional[str] = None
         self.reused_feishu_account_id: Optional[str] = None
+        self.probation_unit: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -443,6 +445,10 @@ class OfferInfoBuilder(object):
         self, reused_feishu_account_id: str
     ) -> "OfferInfoBuilder":
         self._offer_info.reused_feishu_account_id = reused_feishu_account_id
+        return self
+
+    def probation_unit(self, probation_unit: str) -> "OfferInfoBuilder":
+        self._offer_info.probation_unit = probation_unit
         return self
 
     def build(self) -> "OfferInfo":

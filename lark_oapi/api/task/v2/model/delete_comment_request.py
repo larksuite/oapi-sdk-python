@@ -21,8 +21,8 @@ class DeleteCommentRequestBuilder(object):
         delete_comment_request.http_method = HttpMethod.DELETE
         delete_comment_request.uri = "/open-apis/task/v2/comments/:comment_id"
         delete_comment_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._delete_comment_request: DeleteCommentRequest = delete_comment_request
 

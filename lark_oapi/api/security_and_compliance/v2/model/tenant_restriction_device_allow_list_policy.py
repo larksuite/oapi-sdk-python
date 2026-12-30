@@ -9,12 +9,18 @@ class TenantRestrictionDeviceAllowListPolicy(object):
         "self_only": bool,
         "allow_tenants": List[str],
         "observe_mode": bool,
+        "control_openapi_enabled": bool,
+        "openapi_applicable_lsa_clients": List[int],
+        "openapi_inapplicable_lsa_clients": List[int],
     }
 
     def __init__(self, d=None):
         self.self_only: Optional[bool] = None
         self.allow_tenants: Optional[List[str]] = None
         self.observe_mode: Optional[bool] = None
+        self.control_openapi_enabled: Optional[bool] = None
+        self.openapi_applicable_lsa_clients: Optional[List[int]] = None
+        self.openapi_inapplicable_lsa_clients: Optional[List[int]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -44,6 +50,26 @@ class TenantRestrictionDeviceAllowListPolicyBuilder(object):
         self, observe_mode: bool
     ) -> "TenantRestrictionDeviceAllowListPolicyBuilder":
         self._tenant_restriction_device_allow_list_policy.observe_mode = observe_mode
+        return self
+
+    def control_openapi_enabled(
+        self, control_openapi_enabled: bool
+    ) -> "TenantRestrictionDeviceAllowListPolicyBuilder":
+        self._tenant_restriction_device_allow_list_policy.control_openapi_enabled = (
+            control_openapi_enabled
+        )
+        return self
+
+    def openapi_applicable_lsa_clients(
+        self, openapi_applicable_lsa_clients: List[int]
+    ) -> "TenantRestrictionDeviceAllowListPolicyBuilder":
+        self._tenant_restriction_device_allow_list_policy.openapi_applicable_lsa_clients = openapi_applicable_lsa_clients
+        return self
+
+    def openapi_inapplicable_lsa_clients(
+        self, openapi_inapplicable_lsa_clients: List[int]
+    ) -> "TenantRestrictionDeviceAllowListPolicyBuilder":
+        self._tenant_restriction_device_allow_list_policy.openapi_inapplicable_lsa_clients = openapi_inapplicable_lsa_clients
         return self
 
     def build(self) -> "TenantRestrictionDeviceAllowListPolicy":

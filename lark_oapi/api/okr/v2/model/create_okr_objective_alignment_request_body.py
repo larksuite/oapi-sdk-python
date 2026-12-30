@@ -8,11 +8,13 @@ class CreateOkrObjectiveAlignmentRequestBody(object):
     _types = {
         "to_entity_type": int,
         "to_entity_id": int,
+        "apply_to_draft": bool,
     }
 
     def __init__(self, d=None):
         self.to_entity_type: Optional[int] = None
         self.to_entity_id: Optional[int] = None
+        self.apply_to_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -38,6 +40,14 @@ class CreateOkrObjectiveAlignmentRequestBodyBuilder(object):
         self, to_entity_id: int
     ) -> "CreateOkrObjectiveAlignmentRequestBodyBuilder":
         self._create_okr_objective_alignment_request_body.to_entity_id = to_entity_id
+        return self
+
+    def apply_to_draft(
+        self, apply_to_draft: bool
+    ) -> "CreateOkrObjectiveAlignmentRequestBodyBuilder":
+        self._create_okr_objective_alignment_request_body.apply_to_draft = (
+            apply_to_draft
+        )
         return self
 
     def build(self) -> "CreateOkrObjectiveAlignmentRequestBody":

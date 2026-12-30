@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_by_talent_interview_request import GetByTalentInterviewRequest
+
 from ..model.get_by_talent_interview_response import GetByTalentInterviewResponse
+
 from ..model.list_interview_request import ListInterviewRequest
+
 from ..model.list_interview_response import ListInterviewResponse
 
 

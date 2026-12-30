@@ -35,6 +35,8 @@ class SeverancePay(object):
         "created_time": int,
         "updated_time": int,
         "custom_fields": List[CustomFieldData],
+        "signature_file_ids": List[str],
+        "reason_chain": List[str],
     }
 
     def __init__(self, d=None):
@@ -60,6 +62,8 @@ class SeverancePay(object):
         self.created_time: Optional[int] = None
         self.updated_time: Optional[int] = None
         self.custom_fields: Optional[List[CustomFieldData]] = None
+        self.signature_file_ids: Optional[List[str]] = None
+        self.reason_chain: Optional[List[str]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -167,6 +171,16 @@ class SeverancePayBuilder(object):
         self, custom_fields: List[CustomFieldData]
     ) -> "SeverancePayBuilder":
         self._severance_pay.custom_fields = custom_fields
+        return self
+
+    def signature_file_ids(
+        self, signature_file_ids: List[str]
+    ) -> "SeverancePayBuilder":
+        self._severance_pay.signature_file_ids = signature_file_ids
+        return self
+
+    def reason_chain(self, reason_chain: List[str]) -> "SeverancePayBuilder":
+        self._severance_pay.reason_chain = reason_chain
         return self
 
     def build(self) -> "SeverancePay":

@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.query_user_info_request import QueryUserInfoRequest
+
 from ..model.query_user_info_response import QueryUserInfoResponse
 
 

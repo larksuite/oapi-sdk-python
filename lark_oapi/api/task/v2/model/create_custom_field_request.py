@@ -23,8 +23,8 @@ class CreateCustomFieldRequestBuilder(object):
         create_custom_field_request.http_method = HttpMethod.POST
         create_custom_field_request.uri = "/open-apis/task/v2/custom_fields"
         create_custom_field_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._create_custom_field_request: CreateCustomFieldRequest = (
             create_custom_field_request

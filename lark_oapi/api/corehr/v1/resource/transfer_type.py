@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.query_transfer_type_request import QueryTransferTypeRequest
+
 from ..model.query_transfer_type_response import QueryTransferTypeResponse
 
 

@@ -13,6 +13,7 @@ class GetAppVisibilityAppResponseBody(object):
         "chats": List[str],
         "apply_config": ApplyConfig,
         "require_login": bool,
+        "share_scope_type": int,
     }
 
     def __init__(self, d=None):
@@ -22,6 +23,7 @@ class GetAppVisibilityAppResponseBody(object):
         self.chats: Optional[List[str]] = None
         self.apply_config: Optional[ApplyConfig] = None
         self.require_login: Optional[bool] = None
+        self.share_scope_type: Optional[int] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -61,6 +63,12 @@ class GetAppVisibilityAppResponseBodyBuilder(object):
         self, require_login: bool
     ) -> "GetAppVisibilityAppResponseBodyBuilder":
         self._get_app_visibility_app_response_body.require_login = require_login
+        return self
+
+    def share_scope_type(
+        self, share_scope_type: int
+    ) -> "GetAppVisibilityAppResponseBodyBuilder":
+        self._get_app_visibility_app_response_body.share_scope_type = share_scope_type
         return self
 
     def build(self) -> "GetAppVisibilityAppResponseBody":

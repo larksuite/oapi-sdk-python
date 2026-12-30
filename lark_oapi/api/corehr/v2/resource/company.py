@@ -10,16 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.active_company_request import ActiveCompanyRequest
+
 from ..model.active_company_response import ActiveCompanyResponse
+
 from ..model.batch_get_company_request import BatchGetCompanyRequest
+
 from ..model.batch_get_company_response import BatchGetCompanyResponse
+
 from ..model.query_multi_timeline_company_request import (
     QueryMultiTimelineCompanyRequest,
 )
+
 from ..model.query_multi_timeline_company_response import (
     QueryMultiTimelineCompanyResponse,
 )
+
 from ..model.query_recent_change_company_request import QueryRecentChangeCompanyRequest
+
 from ..model.query_recent_change_company_response import (
     QueryRecentChangeCompanyResponse,
 )

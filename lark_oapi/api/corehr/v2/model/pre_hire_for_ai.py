@@ -52,6 +52,7 @@ from .custom_field_data import CustomFieldData
 from .pre_hire_employee import PreHireEmployee
 from .pre_hire_field import PreHireField
 from .pre_hire_field import PreHireField
+from .pre_hire_task_for_ai import PreHireTaskForAi
 
 
 class PreHireForAi(object):
@@ -128,6 +129,7 @@ class PreHireForAi(object):
         "task_statuses": List[PreHireField],
         "assignee_to_pre_hire": bool,
         "flow_instance_name": PreHireField,
+        "pre_hire_tasks": List[PreHireTaskForAi],
     }
 
     def __init__(self, d=None):
@@ -203,6 +205,7 @@ class PreHireForAi(object):
         self.task_statuses: Optional[List[PreHireField]] = None
         self.assignee_to_pre_hire: Optional[bool] = None
         self.flow_instance_name: Optional[PreHireField] = None
+        self.pre_hire_tasks: Optional[List[PreHireTaskForAi]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -558,6 +561,12 @@ class PreHireForAiBuilder(object):
         self, flow_instance_name: PreHireField
     ) -> "PreHireForAiBuilder":
         self._pre_hire_for_ai.flow_instance_name = flow_instance_name
+        return self
+
+    def pre_hire_tasks(
+        self, pre_hire_tasks: List[PreHireTaskForAi]
+    ) -> "PreHireForAiBuilder":
+        self._pre_hire_for_ai.pre_hire_tasks = pre_hire_tasks
         return self
 
     def build(self) -> "PreHireForAi":

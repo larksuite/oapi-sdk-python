@@ -32,6 +32,7 @@ from .app_detail import *
 from .app_stat import *
 from .builtin_action import *
 from .channel import *
+from .client_request_info import *
 from .data_asset import *
 from .data_asset_chunk import *
 from .data_asset_chunk_source_info import *
@@ -54,6 +55,11 @@ from .intent import *
 from .kctx import *
 from .knowledge import *
 from .lookup_with_avatar import *
+from .managed_agent_bot_spec import *
+from .managed_agent_id_context import *
+from .managed_agent_initial_user_stat import *
+from .managed_agent_skill import *
+from .managed_agent_visibility import *
 from .message import *
 from .message_error import *
 from .message_progress import *
@@ -64,6 +70,9 @@ from .progress_item import *
 from .record_error import *
 from .record_query_option import *
 from .record_result import *
+from .register_managed_agent_id_context import *
+from .register_managed_agent_initial_user_stat import *
+from .register_managed_agent_visibility import *
 from .run import *
 from .run_error import *
 from .sender import *
@@ -79,6 +88,8 @@ from .suggestion import *
 from .table import *
 from .tenant_builtin_skill_detail import *
 from .tenant_builtin_skill_operation_info import *
+from .update_managed_agent_summary import *
+from .update_managed_agent_visibility import *
 from .visibility_config import *
 from .visibility_entity import *
 from .get_agent_agent_artifact_request import *

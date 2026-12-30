@@ -25,8 +25,8 @@ class GetTasklistActivitySubscriptionRequestBuilder(object):
         get_tasklist_activity_subscription_request.http_method = HttpMethod.GET
         get_tasklist_activity_subscription_request.uri = "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions/:activity_subscription_guid"
         get_tasklist_activity_subscription_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._get_tasklist_activity_subscription_request: GetTasklistActivitySubscriptionRequest = get_tasklist_activity_subscription_request
 

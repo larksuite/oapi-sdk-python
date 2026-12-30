@@ -10,18 +10,31 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_chat_request import CreateChatRequest
+
 from ..model.create_chat_response import CreateChatResponse
+
 from ..model.delete_chat_request import DeleteChatRequest
+
 from ..model.delete_chat_response import DeleteChatResponse
+
 from ..model.get_chat_request import GetChatRequest
+
 from ..model.get_chat_response import GetChatResponse
+
 from ..model.link_chat_request import LinkChatRequest
+
 from ..model.link_chat_response import LinkChatResponse
+
 from ..model.list_chat_request import ListChatRequest
+
 from ..model.list_chat_response import ListChatResponse
+
 from ..model.search_chat_request import SearchChatRequest
+
 from ..model.search_chat_response import SearchChatResponse
+
 from ..model.update_chat_request import UpdateChatRequest
+
 from ..model.update_chat_response import UpdateChatResponse
 
 

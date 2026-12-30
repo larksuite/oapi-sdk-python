@@ -23,7 +23,10 @@ class KickoutMeetingRequestBuilder(object):
         kickout_meeting_request = KickoutMeetingRequest()
         kickout_meeting_request.http_method = HttpMethod.POST
         kickout_meeting_request.uri = "/open-apis/vc/v1/meetings/:meeting_id/kickout"
-        kickout_meeting_request.token_types = {AccessTokenType.TENANT}
+        kickout_meeting_request.token_types = {
+            AccessTokenType.USER,
+            AccessTokenType.TENANT,
+        }
         self._kickout_meeting_request: KickoutMeetingRequest = kickout_meeting_request
 
     def user_id_type(self, user_id_type: str) -> "KickoutMeetingRequestBuilder":

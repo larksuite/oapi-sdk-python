@@ -12,6 +12,7 @@ from .department_id import *
 from .docx_source import *
 from .due import *
 from .dummy import *
+from .event_identity import *
 from .href import *
 from .i18n_text import *
 from .input_attachment import *
@@ -38,6 +39,10 @@ from .start import *
 from .task import *
 from .task_assignee import *
 from .task_dependency import *
+from .task_event_assignee_completion_change import *
+from .task_event_change import *
+from .task_event_custom_field_change import *
+from .task_event_snapshot import *
 from .task_in_tasklist_info import *
 from .task_search_filter import *
 from .task_search_item import *

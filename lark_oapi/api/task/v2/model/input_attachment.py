@@ -9,12 +9,14 @@ class InputAttachment(object):
         "resource_type": str,
         "resource_id": str,
         "file": IO[Any],
+        "execution_id": str,
     }
 
     def __init__(self, d=None):
         self.resource_type: Optional[str] = None
         self.resource_id: Optional[str] = None
         self.file: Optional[IO[Any]] = None
+        self.execution_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -36,6 +38,10 @@ class InputAttachmentBuilder(object):
 
     def file(self, file: IO[Any]) -> "InputAttachmentBuilder":
         self._input_attachment.file = file
+        return self
+
+    def execution_id(self, execution_id: str) -> "InputAttachmentBuilder":
+        self._input_attachment.execution_id = execution_id
         return self
 
     def build(self) -> "InputAttachment":

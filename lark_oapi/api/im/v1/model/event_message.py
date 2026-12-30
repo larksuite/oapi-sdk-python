@@ -4,6 +4,7 @@ from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .mention_event import MentionEvent
 from .lark_agent_context import LarkAgentContext
+from .sync_to_chat_info import SyncToChatInfo
 
 
 class EventMessage(object):
@@ -21,6 +22,7 @@ class EventMessage(object):
         "mentions": List[MentionEvent],
         "user_agent": str,
         "lark_agent_context": LarkAgentContext,
+        "sync_to_chat_info": SyncToChatInfo,
     }
 
     def __init__(self, d=None):
@@ -37,6 +39,7 @@ class EventMessage(object):
         self.mentions: Optional[List[MentionEvent]] = None
         self.user_agent: Optional[str] = None
         self.lark_agent_context: Optional[LarkAgentContext] = None
+        self.sync_to_chat_info: Optional[SyncToChatInfo] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -100,6 +103,12 @@ class EventMessageBuilder(object):
         self, lark_agent_context: LarkAgentContext
     ) -> "EventMessageBuilder":
         self._event_message.lark_agent_context = lark_agent_context
+        return self
+
+    def sync_to_chat_info(
+        self, sync_to_chat_info: SyncToChatInfo
+    ) -> "EventMessageBuilder":
+        self._event_message.sync_to_chat_info = sync_to_chat_info
         return self
 
     def build(self) -> "EventMessage":

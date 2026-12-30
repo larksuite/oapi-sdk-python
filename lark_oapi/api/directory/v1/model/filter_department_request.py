@@ -11,6 +11,7 @@ class FilterDepartmentRequest(BaseRequest):
         super().__init__()
         self.employee_id_type: Optional[str] = None
         self.department_id_type: Optional[str] = None
+        self.with_agent_department: Optional[bool] = None
         self.request_body: Optional[FilterDepartmentRequestBody] = None
 
     @staticmethod
@@ -44,6 +45,15 @@ class FilterDepartmentRequestBuilder(object):
         self._filter_department_request.department_id_type = department_id_type
         self._filter_department_request.add_query(
             "department_id_type", department_id_type
+        )
+        return self
+
+    def with_agent_department(
+        self, with_agent_department: bool
+    ) -> "FilterDepartmentRequestBuilder":
+        self._filter_department_request.with_agent_department = with_agent_department
+        self._filter_department_request.add_query(
+            "with_agent_department", with_agent_department
         )
         return self
 
