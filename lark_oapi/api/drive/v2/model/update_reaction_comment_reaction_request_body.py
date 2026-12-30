@@ -9,12 +9,14 @@ class UpdateReactionCommentReactionRequestBody(object):
         "action": str,
         "reply_id": str,
         "reaction_type": str,
+        "notify": bool,
     }
 
     def __init__(self, d=None):
         self.action: Optional[str] = None
         self.reply_id: Optional[str] = None
         self.reaction_type: Optional[str] = None
+        self.notify: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -44,6 +46,10 @@ class UpdateReactionCommentReactionRequestBodyBuilder(object):
         self._update_reaction_comment_reaction_request_body.reaction_type = (
             reaction_type
         )
+        return self
+
+    def notify(self, notify: bool) -> "UpdateReactionCommentReactionRequestBodyBuilder":
+        self._update_reaction_comment_reaction_request_body.notify = notify
         return self
 
     def build(self) -> "UpdateReactionCommentReactionRequestBody":

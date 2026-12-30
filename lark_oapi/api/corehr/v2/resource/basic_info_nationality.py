@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.search_basic_info_nationality_request import (
     SearchBasicInfoNationalityRequest,
 )
+
 from ..model.search_basic_info_nationality_response import (
     SearchBasicInfoNationalityResponse,
 )

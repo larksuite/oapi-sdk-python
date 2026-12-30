@@ -21,7 +21,8 @@ class AppTableFieldForList(object):
         self.field_name: Optional[str] = None
         self.type: Optional[int] = None
         self.property: Optional[AppTableFieldProperty] = None
-        self.description: Optional[Any] = None
+        # Union candidates: string. Caller supplies business discriminator fields.
+        self.description: Optional["Any"] = None
         self.is_primary: Optional[bool] = None
         self.field_id: Optional[str] = None
         self.ui_type: Optional[str] = None
@@ -51,7 +52,7 @@ class AppTableFieldForListBuilder(object):
         self._app_table_field_for_list.property = property
         return self
 
-    def description(self, description: Any) -> "AppTableFieldForListBuilder":
+    def description(self, description: "Any") -> "AppTableFieldForListBuilder":
         self._app_table_field_for_list.description = description
         return self
 

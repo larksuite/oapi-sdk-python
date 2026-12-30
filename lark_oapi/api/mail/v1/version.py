@@ -17,6 +17,12 @@ class V1(object):
         self.user: User = User(config)
         self.user_mailbox: UserMailbox = UserMailbox(config)
         self.user_mailbox_alias: UserMailboxAlias = UserMailboxAlias(config)
+        self.user_mailbox_allow_sender: UserMailboxAllowSender = UserMailboxAllowSender(
+            config
+        )
+        self.user_mailbox_blocked_sender: UserMailboxBlockedSender = (
+            UserMailboxBlockedSender(config)
+        )
         self.user_mailbox_draft: UserMailboxDraft = UserMailboxDraft(config)
         self.user_mailbox_event: UserMailboxEvent = UserMailboxEvent(config)
         self.user_mailbox_folder: UserMailboxFolder = UserMailboxFolder(config)

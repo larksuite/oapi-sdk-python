@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.basic_recognize_image_request import BasicRecognizeImageRequest
+
 from ..model.basic_recognize_image_response import BasicRecognizeImageResponse
 
 

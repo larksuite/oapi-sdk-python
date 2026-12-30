@@ -12,22 +12,33 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_create_mailgroup_member_request import (
     BatchCreateMailgroupMemberRequest,
 )
+
 from ..model.batch_create_mailgroup_member_response import (
     BatchCreateMailgroupMemberResponse,
 )
+
 from ..model.batch_delete_mailgroup_member_request import (
     BatchDeleteMailgroupMemberRequest,
 )
+
 from ..model.batch_delete_mailgroup_member_response import (
     BatchDeleteMailgroupMemberResponse,
 )
+
 from ..model.create_mailgroup_member_request import CreateMailgroupMemberRequest
+
 from ..model.create_mailgroup_member_response import CreateMailgroupMemberResponse
+
 from ..model.delete_mailgroup_member_request import DeleteMailgroupMemberRequest
+
 from ..model.delete_mailgroup_member_response import DeleteMailgroupMemberResponse
+
 from ..model.get_mailgroup_member_request import GetMailgroupMemberRequest
+
 from ..model.get_mailgroup_member_response import GetMailgroupMemberResponse
+
 from ..model.list_mailgroup_member_request import ListMailgroupMemberRequest
+
 from ..model.list_mailgroup_member_response import ListMailgroupMemberResponse
 
 

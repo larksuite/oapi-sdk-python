@@ -7,10 +7,12 @@ from lark_oapi.core.construct import init
 class ForwardMessageRequestBody(object):
     _types = {
         "receive_id": str,
+        "send_mode": str,
     }
 
     def __init__(self, d=None):
         self.receive_id: Optional[str] = None
+        self.send_mode: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -24,6 +26,10 @@ class ForwardMessageRequestBodyBuilder(object):
 
     def receive_id(self, receive_id: str) -> "ForwardMessageRequestBodyBuilder":
         self._forward_message_request_body.receive_id = receive_id
+        return self
+
+    def send_mode(self, send_mode: str) -> "ForwardMessageRequestBodyBuilder":
+        self._forward_message_request_body.send_mode = send_mode
         return self
 
     def build(self) -> "ForwardMessageRequestBody":

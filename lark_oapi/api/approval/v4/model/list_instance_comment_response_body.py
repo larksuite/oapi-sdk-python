@@ -8,10 +8,14 @@ from .comment import Comment
 class ListInstanceCommentResponseBody(object):
     _types = {
         "comments": List[Comment],
+        "has_more": bool,
+        "page_token": str,
     }
 
     def __init__(self, d=None):
         self.comments: Optional[List[Comment]] = None
+        self.has_more: Optional[bool] = None
+        self.page_token: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -27,6 +31,14 @@ class ListInstanceCommentResponseBodyBuilder(object):
         self, comments: List[Comment]
     ) -> "ListInstanceCommentResponseBodyBuilder":
         self._list_instance_comment_response_body.comments = comments
+        return self
+
+    def has_more(self, has_more: bool) -> "ListInstanceCommentResponseBodyBuilder":
+        self._list_instance_comment_response_body.has_more = has_more
+        return self
+
+    def page_token(self, page_token: str) -> "ListInstanceCommentResponseBodyBuilder":
+        self._list_instance_comment_response_body.page_token = page_token
         return self
 
     def build(self) -> "ListInstanceCommentResponseBody":

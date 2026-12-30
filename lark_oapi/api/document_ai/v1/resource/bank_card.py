@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.recognize_bank_card_request import RecognizeBankCardRequest
+
 from ..model.recognize_bank_card_response import RecognizeBankCardResponse
 
 

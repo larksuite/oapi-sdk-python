@@ -20,7 +20,7 @@ class DeleteTaskRequestBuilder(object):
         delete_task_request = DeleteTaskRequest()
         delete_task_request.http_method = HttpMethod.DELETE
         delete_task_request.uri = "/open-apis/task/v2/tasks/:task_guid"
-        delete_task_request.token_types = {AccessTokenType.TENANT, AccessTokenType.USER}
+        delete_task_request.token_types = {AccessTokenType.USER, AccessTokenType.TENANT}
         self._delete_task_request: DeleteTaskRequest = delete_task_request
 
     def task_guid(self, task_guid: str) -> "DeleteTaskRequestBuilder":

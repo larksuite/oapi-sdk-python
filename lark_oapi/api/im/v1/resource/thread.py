@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.forward_thread_request import ForwardThreadRequest
+
 from ..model.forward_thread_response import ForwardThreadResponse
 
 

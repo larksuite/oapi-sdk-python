@@ -12,6 +12,8 @@ class ChatMessageItem(object):
         "message_type": int,
         "content": str,
         "send_time": str,
+        "count": int,
+        "emoji_summary": str,
     }
 
     def __init__(self, d=None):
@@ -20,6 +22,8 @@ class ChatMessageItem(object):
         self.message_type: Optional[int] = None
         self.content: Optional[str] = None
         self.send_time: Optional[str] = None
+        self.count: Optional[int] = None
+        self.emoji_summary: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -49,6 +53,14 @@ class ChatMessageItemBuilder(object):
 
     def send_time(self, send_time: str) -> "ChatMessageItemBuilder":
         self._chat_message_item.send_time = send_time
+        return self
+
+    def count(self, count: int) -> "ChatMessageItemBuilder":
+        self._chat_message_item.count = count
+        return self
+
+    def emoji_summary(self, emoji_summary: str) -> "ChatMessageItemBuilder":
+        self._chat_message_item.emoji_summary = emoji_summary
         return self
 
     def build(self) -> "ChatMessageItem":

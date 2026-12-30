@@ -7,6 +7,7 @@ from .user_report2022 import UserReport2022
 from .user_report2023 import UserReport2023
 from .user_report2024 import UserReport2024
 from .user_report2025 import UserReport2025
+from .user_report2026 import UserReport2026
 
 
 class UserAnnualReport(object):
@@ -16,6 +17,7 @@ class UserAnnualReport(object):
         "year_2023": UserReport2023,
         "year_2024": UserReport2024,
         "year_2025": UserReport2025,
+        "year_2026": UserReport2026,
     }
 
     def __init__(self, d=None):
@@ -24,6 +26,7 @@ class UserAnnualReport(object):
         self.year_2023: Optional[UserReport2023] = None
         self.year_2024: Optional[UserReport2024] = None
         self.year_2025: Optional[UserReport2025] = None
+        self.year_2026: Optional[UserReport2026] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -53,6 +56,10 @@ class UserAnnualReportBuilder(object):
 
     def year_2025(self, year_2025: UserReport2025) -> "UserAnnualReportBuilder":
         self._user_annual_report.year_2025 = year_2025
+        return self
+
+    def year_2026(self, year_2026: UserReport2026) -> "UserAnnualReportBuilder":
+        self._user_annual_report.year_2026 = year_2026
         return self
 
     def build(self) -> "UserAnnualReport":

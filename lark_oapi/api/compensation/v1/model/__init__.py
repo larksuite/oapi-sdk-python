@@ -32,6 +32,7 @@ from .plan_detail import *
 from .plan_indicator import *
 from .plan_item import *
 from .plan_scope import *
+from .plan_scope_value import *
 from .recurring_payment import *
 from .recurring_payment_for_create import *
 from .recurring_payment_for_update import *

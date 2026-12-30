@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.recognize_hkm_mainland_travel_permit_request import (
     RecognizeHkmMainlandTravelPermitRequest,
 )
+
 from ..model.recognize_hkm_mainland_travel_permit_response import (
     RecognizeHkmMainlandTravelPermitResponse,
 )

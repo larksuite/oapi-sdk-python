@@ -2,6 +2,9 @@
 
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
+from .memory_hub_error import MemoryHubError
+from .memory_hub_page import MemoryHubPage
+from .memory_hub_get_item import MemoryHubGetItem
 
 
 class MemoryHubGetData(object):
@@ -13,6 +16,9 @@ class MemoryHubGetData(object):
         "detail_entry": str,
         "payload_type": str,
         "payload": str,
+        "error": MemoryHubError,
+        "page": MemoryHubPage,
+        "items": List[MemoryHubGetItem],
     }
 
     def __init__(self, d=None):
@@ -23,6 +29,9 @@ class MemoryHubGetData(object):
         self.detail_entry: Optional[str] = None
         self.payload_type: Optional[str] = None
         self.payload: Optional[str] = None
+        self.error: Optional[MemoryHubError] = None
+        self.page: Optional[MemoryHubPage] = None
+        self.items: Optional[List[MemoryHubGetItem]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -60,6 +69,18 @@ class MemoryHubGetDataBuilder(object):
 
     def payload(self, payload: str) -> "MemoryHubGetDataBuilder":
         self._memory_hub_get_data.payload = payload
+        return self
+
+    def error(self, error: MemoryHubError) -> "MemoryHubGetDataBuilder":
+        self._memory_hub_get_data.error = error
+        return self
+
+    def page(self, page: MemoryHubPage) -> "MemoryHubGetDataBuilder":
+        self._memory_hub_get_data.page = page
+        return self
+
+    def items(self, items: List[MemoryHubGetItem]) -> "MemoryHubGetDataBuilder":
+        self._memory_hub_get_data.items = items
         return self
 
     def build(self) -> "MemoryHubGetData":

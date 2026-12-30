@@ -12,10 +12,13 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_delete_report_detail_row_request import (
     BatchDeleteReportDetailRowRequest,
 )
+
 from ..model.batch_delete_report_detail_row_response import (
     BatchDeleteReportDetailRowResponse,
 )
+
 from ..model.batch_save_report_detail_row_request import BatchSaveReportDetailRowRequest
+
 from ..model.batch_save_report_detail_row_response import (
     BatchSaveReportDetailRowResponse,
 )

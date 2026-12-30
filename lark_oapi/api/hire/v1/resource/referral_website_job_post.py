@@ -12,12 +12,15 @@ from requests_toolbelt import MultipartEncoder
 from ..model.get_referral_website_job_post_request import (
     GetReferralWebsiteJobPostRequest,
 )
+
 from ..model.get_referral_website_job_post_response import (
     GetReferralWebsiteJobPostResponse,
 )
+
 from ..model.list_referral_website_job_post_request import (
     ListReferralWebsiteJobPostRequest,
 )
+
 from ..model.list_referral_website_job_post_response import (
     ListReferralWebsiteJobPostResponse,
 )

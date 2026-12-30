@@ -4,6 +4,7 @@ from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .minute_chapter import MinuteChapter
 from .minute_todo import MinuteTodo
+from .minute_artifact_statuses import MinuteArtifactStatuses
 
 
 class ArtifactsMinuteResponseBody(object):
@@ -13,6 +14,7 @@ class ArtifactsMinuteResponseBody(object):
         "minute_todos": List[MinuteTodo],
         "keywords": List[str],
         "transcript": str,
+        "artifact_status": MinuteArtifactStatuses,
     }
 
     def __init__(self, d=None):
@@ -21,6 +23,7 @@ class ArtifactsMinuteResponseBody(object):
         self.minute_todos: Optional[List[MinuteTodo]] = None
         self.keywords: Optional[List[str]] = None
         self.transcript: Optional[str] = None
+        self.artifact_status: Optional[MinuteArtifactStatuses] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -54,6 +57,12 @@ class ArtifactsMinuteResponseBodyBuilder(object):
 
     def transcript(self, transcript: str) -> "ArtifactsMinuteResponseBodyBuilder":
         self._artifacts_minute_response_body.transcript = transcript
+        return self
+
+    def artifact_status(
+        self, artifact_status: MinuteArtifactStatuses
+    ) -> "ArtifactsMinuteResponseBodyBuilder":
+        self._artifacts_minute_response_body.artifact_status = artifact_status
         return self
 
     def build(self) -> "ArtifactsMinuteResponseBody":

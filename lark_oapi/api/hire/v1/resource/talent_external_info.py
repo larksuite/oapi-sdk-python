@@ -10,10 +10,13 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_talent_external_info_request import CreateTalentExternalInfoRequest
+
 from ..model.create_talent_external_info_response import (
     CreateTalentExternalInfoResponse,
 )
+
 from ..model.update_talent_external_info_request import UpdateTalentExternalInfoRequest
+
 from ..model.update_talent_external_info_response import (
     UpdateTalentExternalInfoResponse,
 )

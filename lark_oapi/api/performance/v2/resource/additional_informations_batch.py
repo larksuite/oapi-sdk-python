@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.delete_additional_informations_batch_request import (
     DeleteAdditionalInformationsBatchRequest,
 )
+
 from ..model.delete_additional_informations_batch_response import (
     DeleteAdditionalInformationsBatchResponse,
 )

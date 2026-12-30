@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.list_calendar_event_attendee_chat_member_request import (
     ListCalendarEventAttendeeChatMemberRequest,
 )
+
 from ..model.list_calendar_event_attendee_chat_member_response import (
     ListCalendarEventAttendeeChatMemberResponse,
 )

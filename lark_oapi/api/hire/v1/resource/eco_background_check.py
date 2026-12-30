@@ -10,18 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.cancel_eco_background_check_request import CancelEcoBackgroundCheckRequest
+
 from ..model.cancel_eco_background_check_response import (
     CancelEcoBackgroundCheckResponse,
 )
+
 from ..model.update_progress_eco_background_check_request import (
     UpdateProgressEcoBackgroundCheckRequest,
 )
+
 from ..model.update_progress_eco_background_check_response import (
     UpdateProgressEcoBackgroundCheckResponse,
 )
+
 from ..model.update_result_eco_background_check_request import (
     UpdateResultEcoBackgroundCheckRequest,
 )
+
 from ..model.update_result_eco_background_check_response import (
     UpdateResultEcoBackgroundCheckResponse,
 )

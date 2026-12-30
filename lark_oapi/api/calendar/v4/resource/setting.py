@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.generate_caldav_conf_setting_request import (
     GenerateCaldavConfSettingRequest,
 )
+
 from ..model.generate_caldav_conf_setting_response import (
     GenerateCaldavConfSettingResponse,
 )

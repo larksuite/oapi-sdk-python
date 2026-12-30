@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_by_department_bp_request import GetByDepartmentBpRequest
+
 from ..model.get_by_department_bp_response import GetByDepartmentBpResponse
+
 from ..model.list_bp_request import ListBpRequest
+
 from ..model.list_bp_response import ListBpResponse
 
 

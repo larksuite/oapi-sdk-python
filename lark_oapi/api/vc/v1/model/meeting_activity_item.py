@@ -10,6 +10,7 @@ from .chat_message_item import ChatMessageItem
 from .magic_share_started_item import MagicShareStartedItem
 from .magic_share_ended_item import MagicShareEndedItem
 from .document_context_changed_item import DocumentContextChangedItem
+from .countdown_item import CountdownItem
 
 
 class MeetingActivityItem(object):
@@ -23,6 +24,7 @@ class MeetingActivityItem(object):
         "magic_share_started_items": List[MagicShareStartedItem],
         "magic_share_ended_items": List[MagicShareEndedItem],
         "document_context_changed_items": List[DocumentContextChangedItem],
+        "countdown_items": List[CountdownItem],
     }
 
     def __init__(self, d=None):
@@ -37,6 +39,7 @@ class MeetingActivityItem(object):
         self.document_context_changed_items: Optional[
             List[DocumentContextChangedItem]
         ] = None
+        self.countdown_items: Optional[List[CountdownItem]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -106,6 +109,12 @@ class MeetingActivityItemBuilder(object):
         self._meeting_activity_item.document_context_changed_items = (
             document_context_changed_items
         )
+        return self
+
+    def countdown_items(
+        self, countdown_items: List[CountdownItem]
+    ) -> "MeetingActivityItemBuilder":
+        self._meeting_activity_item.countdown_items = countdown_items
         return self
 
     def build(self) -> "MeetingActivityItem":

@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.batch_update_url_preview_request import BatchUpdateUrlPreviewRequest
+
 from ..model.batch_update_url_preview_response import BatchUpdateUrlPreviewResponse
 
 

@@ -39,6 +39,7 @@ from .table_cell_merge_info import *
 from .table_meta import *
 from .text import *
 from .trapezoid import *
+from .whiteboard import *
 from .whiteboard_node import *
 from .download_as_image_whiteboard_request import *
 from .theme_whiteboard_request import *
@@ -54,6 +55,7 @@ from .list_whiteboard_node_request import *
 from .download_as_image_whiteboard_response import *
 from .theme_whiteboard_response_body import *
 from .theme_whiteboard_response import *
+from .update_theme_whiteboard_response_body import *
 from .update_theme_whiteboard_response import *
 from .batch_delete_whiteboard_node_response_body import *
 from .batch_delete_whiteboard_node_response import *

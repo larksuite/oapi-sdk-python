@@ -6,6 +6,7 @@ from .approval_approver_ccer import ApprovalApproverCcer
 from .approval_approver_ccer import ApprovalApproverCcer
 from .field_group import FieldGroup
 from .approver_range import ApproverRange
+from .empty_assignee import EmptyAssignee
 
 
 class ApprovalNode(object):
@@ -19,6 +20,8 @@ class ApprovalNode(object):
         "approver_chosen_multi": bool,
         "approver_chosen_range": List[ApproverRange],
         "starter_assignee": str,
+        "empty_auto_pass": bool,
+        "empty_assignee_list": List[EmptyAssignee],
     }
 
     def __init__(self, d=None):
@@ -31,6 +34,8 @@ class ApprovalNode(object):
         self.approver_chosen_multi: Optional[bool] = None
         self.approver_chosen_range: Optional[List[ApproverRange]] = None
         self.starter_assignee: Optional[str] = None
+        self.empty_auto_pass: Optional[bool] = None
+        self.empty_assignee_list: Optional[List[EmptyAssignee]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -80,6 +85,16 @@ class ApprovalNodeBuilder(object):
 
     def starter_assignee(self, starter_assignee: str) -> "ApprovalNodeBuilder":
         self._approval_node.starter_assignee = starter_assignee
+        return self
+
+    def empty_auto_pass(self, empty_auto_pass: bool) -> "ApprovalNodeBuilder":
+        self._approval_node.empty_auto_pass = empty_auto_pass
+        return self
+
+    def empty_assignee_list(
+        self, empty_assignee_list: List[EmptyAssignee]
+    ) -> "ApprovalNodeBuilder":
+        self._approval_node.empty_assignee_list = empty_assignee_list
         return self
 
     def build(self) -> "ApprovalNode":

@@ -14,6 +14,8 @@ class ListAppRequest(BaseRequest):
         self.keyword: Optional[str] = None
         self.scope: Optional[str] = None
         self.ownership: Optional[str] = None
+        self.owner_id: Optional[str] = None
+        self.user_id_type: Optional[str] = None
 
     @staticmethod
     def builder() -> "ListAppRequestBuilder":
@@ -25,7 +27,7 @@ class ListAppRequestBuilder(object):
         list_app_request = ListAppRequest()
         list_app_request.http_method = HttpMethod.GET
         list_app_request.uri = "/open-apis/spark/v1/apps"
-        list_app_request.token_types = {AccessTokenType.USER}
+        list_app_request.token_types = {AccessTokenType.USER, AccessTokenType.TENANT}
         self._list_app_request: ListAppRequest = list_app_request
 
     def page_size(self, page_size: int) -> "ListAppRequestBuilder":
@@ -56,6 +58,16 @@ class ListAppRequestBuilder(object):
     def ownership(self, ownership: str) -> "ListAppRequestBuilder":
         self._list_app_request.ownership = ownership
         self._list_app_request.add_query("ownership", ownership)
+        return self
+
+    def owner_id(self, owner_id: str) -> "ListAppRequestBuilder":
+        self._list_app_request.owner_id = owner_id
+        self._list_app_request.add_query("owner_id", owner_id)
+        return self
+
+    def user_id_type(self, user_id_type: str) -> "ListAppRequestBuilder":
+        self._list_app_request.user_id_type = user_id_type
+        self._list_app_request.add_query("user_id_type", user_id_type)
         return self
 
     def build(self) -> ListAppRequest:

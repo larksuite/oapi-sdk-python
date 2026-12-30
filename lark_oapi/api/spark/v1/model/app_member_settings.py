@@ -12,6 +12,7 @@ class AppMemberSettings(object):
         "manage_collaborators_by": str,
         "comment_by": str,
         "copy_download_by": str,
+        "create_copy_by": str,
     }
 
     def __init__(self, d=None):
@@ -21,6 +22,7 @@ class AppMemberSettings(object):
         self.manage_collaborators_by: Optional[str] = None
         self.comment_by: Optional[str] = None
         self.copy_download_by: Optional[str] = None
+        self.create_copy_by: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -56,6 +58,10 @@ class AppMemberSettingsBuilder(object):
 
     def copy_download_by(self, copy_download_by: str) -> "AppMemberSettingsBuilder":
         self._app_member_settings.copy_download_by = copy_download_by
+        return self
+
+    def create_copy_by(self, create_copy_by: str) -> "AppMemberSettingsBuilder":
+        self._app_member_settings.create_copy_by = create_copy_by
         return self
 
     def build(self) -> "AppMemberSettings":

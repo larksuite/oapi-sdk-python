@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.list_payment_activity_detail_request import (
     ListPaymentActivityDetailRequest,
 )
+
 from ..model.list_payment_activity_detail_response import (
     ListPaymentActivityDetailResponse,
 )

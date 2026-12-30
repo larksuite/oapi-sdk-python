@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_user_face_request import GetUserFaceRequest
+
 from ..model.get_user_face_response import GetUserFaceResponse
+
 from ..model.update_user_face_request import UpdateUserFaceRequest
+
 from ..model.update_user_face_response import UpdateUserFaceResponse
 
 

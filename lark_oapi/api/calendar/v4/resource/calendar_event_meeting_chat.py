@@ -12,12 +12,15 @@ from requests_toolbelt import MultipartEncoder
 from ..model.create_calendar_event_meeting_chat_request import (
     CreateCalendarEventMeetingChatRequest,
 )
+
 from ..model.create_calendar_event_meeting_chat_response import (
     CreateCalendarEventMeetingChatResponse,
 )
+
 from ..model.delete_calendar_event_meeting_chat_request import (
     DeleteCalendarEventMeetingChatRequest,
 )
+
 from ..model.delete_calendar_event_meeting_chat_response import (
     DeleteCalendarEventMeetingChatResponse,
 )

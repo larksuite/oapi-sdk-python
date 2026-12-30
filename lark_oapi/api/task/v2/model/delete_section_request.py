@@ -21,8 +21,8 @@ class DeleteSectionRequestBuilder(object):
         delete_section_request.http_method = HttpMethod.DELETE
         delete_section_request.uri = "/open-apis/task/v2/sections/:section_guid"
         delete_section_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._delete_section_request: DeleteSectionRequest = delete_section_request
 

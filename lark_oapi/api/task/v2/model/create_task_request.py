@@ -22,7 +22,7 @@ class CreateTaskRequestBuilder(object):
         create_task_request = CreateTaskRequest()
         create_task_request.http_method = HttpMethod.POST
         create_task_request.uri = "/open-apis/task/v2/tasks"
-        create_task_request.token_types = {AccessTokenType.TENANT, AccessTokenType.USER}
+        create_task_request.token_types = {AccessTokenType.USER, AccessTokenType.TENANT}
         self._create_task_request: CreateTaskRequest = create_task_request
 
     def user_id_type(self, user_id_type: str) -> "CreateTaskRequestBuilder":

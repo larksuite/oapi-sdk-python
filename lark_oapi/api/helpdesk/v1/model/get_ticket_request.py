@@ -8,6 +8,7 @@ from lark_oapi.core.enum import HttpMethod, AccessTokenType
 class GetTicketRequest(BaseRequest):
     def __init__(self) -> None:
         super().__init__()
+        self.helpdesk_id: Optional[str] = None
         self.ticket_id: Optional[str] = None
 
     @staticmethod
@@ -22,6 +23,11 @@ class GetTicketRequestBuilder(object):
         get_ticket_request.uri = "/open-apis/helpdesk/v1/tickets/:ticket_id"
         get_ticket_request.token_types = {AccessTokenType.TENANT}
         self._get_ticket_request: GetTicketRequest = get_ticket_request
+
+    def helpdesk_id(self, helpdesk_id: str) -> "GetTicketRequestBuilder":
+        self._get_ticket_request.helpdesk_id = helpdesk_id
+        self._get_ticket_request.add_query("helpdesk_id", helpdesk_id)
+        return self
 
     def ticket_id(self, ticket_id: str) -> "GetTicketRequestBuilder":
         self._get_ticket_request.ticket_id = ticket_id

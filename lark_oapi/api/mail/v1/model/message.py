@@ -35,6 +35,7 @@ class Message(object):
         "security_level": SecurityLevel,
         "references": str,
         "body_calendar": str,
+        "applink": str,
     }
 
     def __init__(self, d=None):
@@ -61,6 +62,7 @@ class Message(object):
         self.security_level: Optional[SecurityLevel] = None
         self.references: Optional[str] = None
         self.body_calendar: Optional[str] = None
+        self.applink: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -162,6 +164,10 @@ class MessageBuilder(object):
 
     def body_calendar(self, body_calendar: str) -> "MessageBuilder":
         self._message.body_calendar = body_calendar
+        return self
+
+    def applink(self, applink: str) -> "MessageBuilder":
+        self._message.applink = applink
         return self
 
     def build(self) -> "Message":

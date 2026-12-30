@@ -12,18 +12,23 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_delete_calendar_event_attendee_request import (
     BatchDeleteCalendarEventAttendeeRequest,
 )
+
 from ..model.batch_delete_calendar_event_attendee_response import (
     BatchDeleteCalendarEventAttendeeResponse,
 )
+
 from ..model.create_calendar_event_attendee_request import (
     CreateCalendarEventAttendeeRequest,
 )
+
 from ..model.create_calendar_event_attendee_response import (
     CreateCalendarEventAttendeeResponse,
 )
+
 from ..model.list_calendar_event_attendee_request import (
     ListCalendarEventAttendeeRequest,
 )
+
 from ..model.list_calendar_event_attendee_response import (
     ListCalendarEventAttendeeResponse,
 )

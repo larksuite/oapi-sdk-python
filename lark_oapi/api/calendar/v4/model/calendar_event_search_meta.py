@@ -17,6 +17,7 @@ class CalendarEventSearchMeta(object):
         "end": TimeInfo,
         "is_all_day": bool,
         "summary": str,
+        "is_webinar": bool,
     }
 
     def __init__(self, d=None):
@@ -29,6 +30,7 @@ class CalendarEventSearchMeta(object):
         self.end: Optional[TimeInfo] = None
         self.is_all_day: Optional[bool] = None
         self.summary: Optional[str] = None
+        self.is_webinar: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -74,6 +76,10 @@ class CalendarEventSearchMetaBuilder(object):
 
     def summary(self, summary: str) -> "CalendarEventSearchMetaBuilder":
         self._calendar_event_search_meta.summary = summary
+        return self
+
+    def is_webinar(self, is_webinar: bool) -> "CalendarEventSearchMetaBuilder":
+        self._calendar_event_search_meta.is_webinar = is_webinar
         return self
 
     def build(self) -> "CalendarEventSearchMeta":

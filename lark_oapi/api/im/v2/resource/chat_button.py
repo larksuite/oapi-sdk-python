@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.update_chat_button_request import UpdateChatButtonRequest
+
 from ..model.update_chat_button_response import UpdateChatButtonResponse
 
 

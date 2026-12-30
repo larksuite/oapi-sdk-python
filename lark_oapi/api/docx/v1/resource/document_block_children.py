@@ -12,16 +12,21 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_delete_document_block_children_request import (
     BatchDeleteDocumentBlockChildrenRequest,
 )
+
 from ..model.batch_delete_document_block_children_response import (
     BatchDeleteDocumentBlockChildrenResponse,
 )
+
 from ..model.create_document_block_children_request import (
     CreateDocumentBlockChildrenRequest,
 )
+
 from ..model.create_document_block_children_response import (
     CreateDocumentBlockChildrenResponse,
 )
+
 from ..model.get_document_block_children_request import GetDocumentBlockChildrenRequest
+
 from ..model.get_document_block_children_response import (
     GetDocumentBlockChildrenResponse,
 )

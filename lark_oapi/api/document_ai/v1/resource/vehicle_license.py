@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.recognize_vehicle_license_request import RecognizeVehicleLicenseRequest
+
 from ..model.recognize_vehicle_license_response import RecognizeVehicleLicenseResponse
 
 

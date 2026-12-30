@@ -3,6 +3,7 @@
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .talent_customized_data_child import TalentCustomizedDataChild
+from .attachment import Attachment
 
 
 class CompositeTalentWorksInfo(object):
@@ -11,6 +12,7 @@ class CompositeTalentWorksInfo(object):
         "link": str,
         "description": str,
         "customized_data_list": List[TalentCustomizedDataChild],
+        "attachments": List[Attachment],
     }
 
     def __init__(self, d=None):
@@ -18,6 +20,7 @@ class CompositeTalentWorksInfo(object):
         self.link: Optional[str] = None
         self.description: Optional[str] = None
         self.customized_data_list: Optional[List[TalentCustomizedDataChild]] = None
+        self.attachments: Optional[List[Attachment]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -45,6 +48,12 @@ class CompositeTalentWorksInfoBuilder(object):
         self, customized_data_list: List[TalentCustomizedDataChild]
     ) -> "CompositeTalentWorksInfoBuilder":
         self._composite_talent_works_info.customized_data_list = customized_data_list
+        return self
+
+    def attachments(
+        self, attachments: List[Attachment]
+    ) -> "CompositeTalentWorksInfoBuilder":
+        self._composite_talent_works_info.attachments = attachments
         return self
 
     def build(self) -> "CompositeTalentWorksInfo":

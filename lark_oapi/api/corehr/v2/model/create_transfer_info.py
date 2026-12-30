@@ -46,6 +46,7 @@ class CreateTransferInfo(object):
         "target_allocation_expiration_time": str,
         "target_default_cost_center": str,
         "target_is_default_cost_center_inherited": bool,
+        "job_requirement_id": str,
     }
 
     def __init__(self, d=None):
@@ -87,6 +88,7 @@ class CreateTransferInfo(object):
         self.target_allocation_expiration_time: Optional[str] = None
         self.target_default_cost_center: Optional[str] = None
         self.target_is_default_cost_center_inherited: Optional[bool] = None
+        self.job_requirement_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -318,6 +320,12 @@ class CreateTransferInfoBuilder(object):
         self._create_transfer_info.target_is_default_cost_center_inherited = (
             target_is_default_cost_center_inherited
         )
+        return self
+
+    def job_requirement_id(
+        self, job_requirement_id: str
+    ) -> "CreateTransferInfoBuilder":
+        self._create_transfer_info.job_requirement_id = job_requirement_id
         return self
 
     def build(self) -> "CreateTransferInfo":

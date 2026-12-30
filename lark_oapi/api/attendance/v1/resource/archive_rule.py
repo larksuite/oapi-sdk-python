@@ -10,14 +10,21 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.del_report_archive_rule_request import DelReportArchiveRuleRequest
+
 from ..model.del_report_archive_rule_response import DelReportArchiveRuleResponse
+
 from ..model.list_archive_rule_request import ListArchiveRuleRequest
+
 from ..model.list_archive_rule_response import ListArchiveRuleResponse
+
 from ..model.upload_report_archive_rule_request import UploadReportArchiveRuleRequest
+
 from ..model.upload_report_archive_rule_response import UploadReportArchiveRuleResponse
+
 from ..model.user_stats_fields_query_archive_rule_request import (
     UserStatsFieldsQueryArchiveRuleRequest,
 )
+
 from ..model.user_stats_fields_query_archive_rule_response import (
     UserStatsFieldsQueryArchiveRuleResponse,
 )

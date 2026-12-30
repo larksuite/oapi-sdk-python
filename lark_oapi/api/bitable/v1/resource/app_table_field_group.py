@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_app_table_field_group_request import CreateAppTableFieldGroupRequest
+
 from ..model.create_app_table_field_group_response import (
     CreateAppTableFieldGroupResponse,
 )

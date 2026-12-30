@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.search_basic_info_bank_request import SearchBasicInfoBankRequest
+
 from ..model.search_basic_info_bank_response import SearchBasicInfoBankResponse
 
 

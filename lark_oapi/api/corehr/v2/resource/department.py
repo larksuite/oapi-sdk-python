@@ -10,36 +10,55 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.batch_get_department_request import BatchGetDepartmentRequest
+
 from ..model.batch_get_department_response import BatchGetDepartmentResponse
+
 from ..model.delete_department_request import DeleteDepartmentRequest
+
 from ..model.delete_department_response import DeleteDepartmentResponse
+
 from ..model.parents_department_request import ParentsDepartmentRequest
+
 from ..model.parents_department_response import ParentsDepartmentResponse
+
 from ..model.patch_department_request import PatchDepartmentRequest
+
 from ..model.patch_department_response import PatchDepartmentResponse
+
 from ..model.query_multi_timeline_department_request import (
     QueryMultiTimelineDepartmentRequest,
 )
+
 from ..model.query_multi_timeline_department_response import (
     QueryMultiTimelineDepartmentResponse,
 )
+
 from ..model.query_operation_logs_department_request import (
     QueryOperationLogsDepartmentRequest,
 )
+
 from ..model.query_operation_logs_department_response import (
     QueryOperationLogsDepartmentResponse,
 )
+
 from ..model.query_recent_change_department_request import (
     QueryRecentChangeDepartmentRequest,
 )
+
 from ..model.query_recent_change_department_response import (
     QueryRecentChangeDepartmentResponse,
 )
+
 from ..model.query_timeline_department_request import QueryTimelineDepartmentRequest
+
 from ..model.query_timeline_department_response import QueryTimelineDepartmentResponse
+
 from ..model.search_department_request import SearchDepartmentRequest
+
 from ..model.search_department_response import SearchDepartmentResponse
+
 from ..model.tree_department_request import TreeDepartmentRequest
+
 from ..model.tree_department_response import TreeDepartmentResponse
 
 

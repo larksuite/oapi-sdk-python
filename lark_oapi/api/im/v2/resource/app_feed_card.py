@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_app_feed_card_request import CreateAppFeedCardRequest
+
 from ..model.create_app_feed_card_response import CreateAppFeedCardResponse
 
 

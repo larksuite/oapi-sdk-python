@@ -30,6 +30,7 @@ from .talent_customized_data_child import *
 from .talent_customized_option import *
 from .talent_customized_time_range import *
 from .talent_customized_value import *
+from .talent_display_location import *
 from .talent_folder import *
 from .talent_interview_registration_simple import *
 from .talent_note import *

@@ -70,6 +70,7 @@ class TransferInfo(object):
         "target_position": str,
         "original_pathway": str,
         "target_pathway": str,
+        "job_requirement_id": str,
     }
 
     def __init__(self, d=None):
@@ -133,6 +134,7 @@ class TransferInfo(object):
         self.target_position: Optional[str] = None
         self.original_pathway: Optional[str] = None
         self.target_pathway: Optional[str] = None
+        self.job_requirement_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -454,6 +456,10 @@ class TransferInfoBuilder(object):
 
     def target_pathway(self, target_pathway: str) -> "TransferInfoBuilder":
         self._transfer_info.target_pathway = target_pathway
+        return self
+
+    def job_requirement_id(self, job_requirement_id: str) -> "TransferInfoBuilder":
+        self._transfer_info.job_requirement_id = job_requirement_id
         return self
 
     def build(self) -> "TransferInfo":

@@ -11,6 +11,7 @@ class PatchEmployeeRequest(BaseRequest):
         super().__init__()
         self.employee_id_type: Optional[str] = None
         self.department_id_type: Optional[str] = None
+        self.user_auth_type: Optional[str] = None
         self.employee_id: Optional[str] = None
         self.request_body: Optional[PatchEmployeeRequestBody] = None
 
@@ -40,6 +41,11 @@ class PatchEmployeeRequestBuilder(object):
     ) -> "PatchEmployeeRequestBuilder":
         self._patch_employee_request.department_id_type = department_id_type
         self._patch_employee_request.add_query("department_id_type", department_id_type)
+        return self
+
+    def user_auth_type(self, user_auth_type: str) -> "PatchEmployeeRequestBuilder":
+        self._patch_employee_request.user_auth_type = user_auth_type
+        self._patch_employee_request.add_query("user_auth_type", user_auth_type)
         return self
 
     def employee_id(self, employee_id: str) -> "PatchEmployeeRequestBuilder":

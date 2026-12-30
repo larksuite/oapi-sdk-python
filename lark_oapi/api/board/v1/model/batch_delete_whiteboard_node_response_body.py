@@ -7,10 +7,12 @@ from lark_oapi.core.construct import init
 class BatchDeleteWhiteboardNodeResponseBody(object):
     _types = {
         "client_token": str,
+        "previous_revision": int,
     }
 
     def __init__(self, d=None):
         self.client_token: Optional[str] = None
+        self.previous_revision: Optional[int] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -28,6 +30,14 @@ class BatchDeleteWhiteboardNodeResponseBodyBuilder(object):
         self, client_token: str
     ) -> "BatchDeleteWhiteboardNodeResponseBodyBuilder":
         self._batch_delete_whiteboard_node_response_body.client_token = client_token
+        return self
+
+    def previous_revision(
+        self, previous_revision: int
+    ) -> "BatchDeleteWhiteboardNodeResponseBodyBuilder":
+        self._batch_delete_whiteboard_node_response_body.previous_revision = (
+            previous_revision
+        )
         return self
 
     def build(self) -> "BatchDeleteWhiteboardNodeResponseBody":

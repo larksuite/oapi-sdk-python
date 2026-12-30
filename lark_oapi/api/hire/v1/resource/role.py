@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_role_request import GetRoleRequest
+
 from ..model.get_role_response import GetRoleResponse
+
 from ..model.list_role_request import ListRoleRequest
+
 from ..model.list_role_response import ListRoleResponse
 
 

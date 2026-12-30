@@ -9,35 +9,62 @@ from lark_oapi.core.http import Transport
 from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
+from ..model.add_or_remove_approver_pre_hire_request import (
+    AddOrRemoveApproverPreHireRequest,
+)
+
+from ..model.add_or_remove_approver_pre_hire_response import (
+    AddOrRemoveApproverPreHireResponse,
+)
+
 from ..model.complete_pre_hire_request import CompletePreHireRequest
+
 from ..model.complete_pre_hire_response import CompletePreHireResponse
+
 from ..model.create_pre_hire_request import CreatePreHireRequest
+
 from ..model.create_pre_hire_response import CreatePreHireResponse
+
 from ..model.delete_pre_hire_request import DeletePreHireRequest
+
 from ..model.delete_pre_hire_response import DeletePreHireResponse
+
 from ..model.patch_pre_hire_request import PatchPreHireRequest
+
 from ..model.patch_pre_hire_response import PatchPreHireResponse
+
 from ..model.query_pre_hire_request import QueryPreHireRequest
+
 from ..model.query_pre_hire_response import QueryPreHireResponse
+
 from ..model.restore_flow_instance_pre_hire_request import (
     RestoreFlowInstancePreHireRequest,
 )
+
 from ..model.restore_flow_instance_pre_hire_response import (
     RestoreFlowInstancePreHireResponse,
 )
+
 from ..model.search_pre_hire_request import SearchPreHireRequest
+
 from ..model.search_pre_hire_response import SearchPreHireResponse
+
 from ..model.transform_onboarding_task_pre_hire_request import (
     TransformOnboardingTaskPreHireRequest,
 )
+
 from ..model.transform_onboarding_task_pre_hire_response import (
     TransformOnboardingTaskPreHireResponse,
 )
+
 from ..model.transit_task_pre_hire_request import TransitTaskPreHireRequest
+
 from ..model.transit_task_pre_hire_response import TransitTaskPreHireResponse
+
 from ..model.withdraw_onboarding_pre_hire_request import (
     WithdrawOnboardingPreHireRequest,
 )
+
 from ..model.withdraw_onboarding_pre_hire_response import (
     WithdrawOnboardingPreHireResponse,
 )
@@ -46,6 +73,54 @@ from ..model.withdraw_onboarding_pre_hire_response import (
 class PreHire(object):
     def __init__(self, config: Config) -> None:
         self.config: Config = config
+
+    def add_or_remove_approver(
+        self,
+        request: AddOrRemoveApproverPreHireRequest,
+        option: Optional[RequestOption] = None,
+    ) -> AddOrRemoveApproverPreHireResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 添加 content-type
+        if request.body is not None:
+            option.headers[CONTENT_TYPE] = f"{APPLICATION_JSON}; charset=utf-8"
+
+        # 发起请求
+        resp: RawResponse = Transport.execute(self.config, request, option)
+
+        # 反序列化
+        response: AddOrRemoveApproverPreHireResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), AddOrRemoveApproverPreHireResponse
+        )
+        response.raw = resp
+
+        return response
+
+    async def aadd_or_remove_approver(
+        self,
+        request: AddOrRemoveApproverPreHireRequest,
+        option: Optional[RequestOption] = None,
+    ) -> AddOrRemoveApproverPreHireResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 发起请求
+        resp: RawResponse = await Transport.aexecute(self.config, request, option)
+
+        # 反序列化
+        response: AddOrRemoveApproverPreHireResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), AddOrRemoveApproverPreHireResponse
+        )
+        response.raw = resp
+
+        return response
 
     def complete(
         self, request: CompletePreHireRequest, option: Optional[RequestOption] = None

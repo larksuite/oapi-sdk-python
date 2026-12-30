@@ -10,6 +10,7 @@ class GetOkrKeyResultRequest(BaseRequest):
         super().__init__()
         self.user_id_type: Optional[str] = None
         self.department_id_type: Optional[str] = None
+        self.prefer_draft: Optional[bool] = None
         self.key_result_id: Optional[int] = None
 
     @staticmethod
@@ -42,6 +43,11 @@ class GetOkrKeyResultRequestBuilder(object):
         self._get_okr_key_result_request.add_query(
             "department_id_type", department_id_type
         )
+        return self
+
+    def prefer_draft(self, prefer_draft: bool) -> "GetOkrKeyResultRequestBuilder":
+        self._get_okr_key_result_request.prefer_draft = prefer_draft
+        self._get_okr_key_result_request.add_query("prefer_draft", prefer_draft)
         return self
 
     def key_result_id(self, key_result_id: int) -> "GetOkrKeyResultRequestBuilder":

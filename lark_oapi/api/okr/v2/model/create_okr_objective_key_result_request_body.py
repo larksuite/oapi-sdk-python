@@ -10,12 +10,14 @@ class CreateOkrObjectiveKeyResultRequestBody(object):
         "content": ContentBlock,
         "deadline": int,
         "score": float,
+        "apply_to_draft": bool,
     }
 
     def __init__(self, d=None):
         self.content: Optional[ContentBlock] = None
         self.deadline: Optional[int] = None
         self.score: Optional[float] = None
+        self.apply_to_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -43,6 +45,14 @@ class CreateOkrObjectiveKeyResultRequestBodyBuilder(object):
 
     def score(self, score: float) -> "CreateOkrObjectiveKeyResultRequestBodyBuilder":
         self._create_okr_objective_key_result_request_body.score = score
+        return self
+
+    def apply_to_draft(
+        self, apply_to_draft: bool
+    ) -> "CreateOkrObjectiveKeyResultRequestBodyBuilder":
+        self._create_okr_objective_key_result_request_body.apply_to_draft = (
+            apply_to_draft
+        )
         return self
 
     def build(self) -> "CreateOkrObjectiveKeyResultRequestBody":

@@ -10,18 +10,31 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_faq_request import CreateFaqRequest
+
 from ..model.create_faq_response import CreateFaqResponse
+
 from ..model.delete_faq_request import DeleteFaqRequest
+
 from ..model.delete_faq_response import DeleteFaqResponse
+
 from ..model.faq_image_faq_request import FaqImageFaqRequest
+
 from ..model.faq_image_faq_response import FaqImageFaqResponse
+
 from ..model.get_faq_request import GetFaqRequest
+
 from ..model.get_faq_response import GetFaqResponse
+
 from ..model.list_faq_request import ListFaqRequest
+
 from ..model.list_faq_response import ListFaqResponse
+
 from ..model.patch_faq_request import PatchFaqRequest
+
 from ..model.patch_faq_response import PatchFaqResponse
+
 from ..model.search_faq_request import SearchFaqRequest
+
 from ..model.search_faq_response import SearchFaqResponse
 
 

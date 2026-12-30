@@ -22,7 +22,7 @@ class ListItemRequestBuilder(object):
         list_item_request = ListItemRequest()
         list_item_request.http_method = HttpMethod.GET
         list_item_request.uri = "/open-apis/compensation/v1/items"
-        list_item_request.token_types = {AccessTokenType.TENANT}
+        list_item_request.token_types = {AccessTokenType.USER, AccessTokenType.TENANT}
         self._list_item_request: ListItemRequest = list_item_request
 
     def page_size(self, page_size: int) -> "ListItemRequestBuilder":

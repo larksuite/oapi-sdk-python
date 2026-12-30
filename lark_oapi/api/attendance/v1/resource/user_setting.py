@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.modify_user_setting_request import ModifyUserSettingRequest
+
 from ..model.modify_user_setting_response import ModifyUserSettingResponse
+
 from ..model.query_user_setting_request import QueryUserSettingRequest
+
 from ..model.query_user_setting_response import QueryUserSettingResponse
 
 

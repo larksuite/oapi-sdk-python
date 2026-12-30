@@ -26,8 +26,8 @@ class ListAttachmentRequestBuilder(object):
         list_attachment_request.http_method = HttpMethod.GET
         list_attachment_request.uri = "/open-apis/task/v2/attachments"
         list_attachment_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._list_attachment_request: ListAttachmentRequest = list_attachment_request
 

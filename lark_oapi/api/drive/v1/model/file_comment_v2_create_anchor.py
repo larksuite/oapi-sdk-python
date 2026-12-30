@@ -2,6 +2,7 @@
 
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
+from .file_comment_v2_whiteboard_position import FileCommentV2WhiteboardPosition
 
 
 class FileCommentV2CreateAnchor(object):
@@ -17,6 +18,7 @@ class FileCommentV2CreateAnchor(object):
         "file_page_num": str,
         "file_extra": str,
         "content_anchor_id": str,
+        "whiteboard_position": FileCommentV2WhiteboardPosition,
     }
 
     def __init__(self, d=None):
@@ -31,6 +33,7 @@ class FileCommentV2CreateAnchor(object):
         self.file_page_num: Optional[str] = None
         self.file_extra: Optional[str] = None
         self.content_anchor_id: Optional[str] = None
+        self.whiteboard_position: Optional[FileCommentV2WhiteboardPosition] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -92,6 +95,12 @@ class FileCommentV2CreateAnchorBuilder(object):
         self, content_anchor_id: str
     ) -> "FileCommentV2CreateAnchorBuilder":
         self._file_comment_v2_create_anchor.content_anchor_id = content_anchor_id
+        return self
+
+    def whiteboard_position(
+        self, whiteboard_position: FileCommentV2WhiteboardPosition
+    ) -> "FileCommentV2CreateAnchorBuilder":
+        self._file_comment_v2_create_anchor.whiteboard_position = whiteboard_position
         return self
 
     def build(self) -> "FileCommentV2CreateAnchor":

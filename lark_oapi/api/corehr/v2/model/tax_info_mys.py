@@ -2,6 +2,7 @@
 
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
+from .object_field_data import ObjectFieldData
 
 
 class TaxInfoMys(object):
@@ -17,6 +18,9 @@ class TaxInfoMys(object):
         "tax_relief_3": str,
         "tax_relief_4": str,
         "tax_relief_5": str,
+        "custom_fields": List[ObjectFieldData],
+        "accumulated_skbbk": str,
+        "wk_id": str,
     }
 
     def __init__(self, d=None):
@@ -31,6 +35,9 @@ class TaxInfoMys(object):
         self.tax_relief_3: Optional[str] = None
         self.tax_relief_4: Optional[str] = None
         self.tax_relief_5: Optional[str] = None
+        self.custom_fields: Optional[List[ObjectFieldData]] = None
+        self.accumulated_skbbk: Optional[str] = None
+        self.wk_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -88,6 +95,20 @@ class TaxInfoMysBuilder(object):
 
     def tax_relief_5(self, tax_relief_5: str) -> "TaxInfoMysBuilder":
         self._tax_info_mys.tax_relief_5 = tax_relief_5
+        return self
+
+    def custom_fields(
+        self, custom_fields: List[ObjectFieldData]
+    ) -> "TaxInfoMysBuilder":
+        self._tax_info_mys.custom_fields = custom_fields
+        return self
+
+    def accumulated_skbbk(self, accumulated_skbbk: str) -> "TaxInfoMysBuilder":
+        self._tax_info_mys.accumulated_skbbk = accumulated_skbbk
+        return self
+
+    def wk_id(self, wk_id: str) -> "TaxInfoMysBuilder":
+        self._tax_info_mys.wk_id = wk_id
         return self
 
     def build(self) -> "TaxInfoMys":

@@ -18,6 +18,8 @@ class RecurringPayment(object):
         "currency_id": str,
         "remark": str,
         "issuance_country_region_id": str,
+        "actual_suspension_date": str,
+        "modify_time": str,
     }
 
     def __init__(self, d=None):
@@ -33,6 +35,8 @@ class RecurringPayment(object):
         self.currency_id: Optional[str] = None
         self.remark: Optional[str] = None
         self.issuance_country_region_id: Optional[str] = None
+        self.actual_suspension_date: Optional[str] = None
+        self.modify_time: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -92,6 +96,16 @@ class RecurringPaymentBuilder(object):
         self, issuance_country_region_id: str
     ) -> "RecurringPaymentBuilder":
         self._recurring_payment.issuance_country_region_id = issuance_country_region_id
+        return self
+
+    def actual_suspension_date(
+        self, actual_suspension_date: str
+    ) -> "RecurringPaymentBuilder":
+        self._recurring_payment.actual_suspension_date = actual_suspension_date
+        return self
+
+    def modify_time(self, modify_time: str) -> "RecurringPaymentBuilder":
+        self._recurring_payment.modify_time = modify_time
         return self
 
     def build(self) -> "RecurringPayment":

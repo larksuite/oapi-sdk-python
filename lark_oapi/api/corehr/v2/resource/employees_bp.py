@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.batch_get_employees_bp_request import BatchGetEmployeesBpRequest
+
 from ..model.batch_get_employees_bp_response import BatchGetEmployeesBpResponse
 
 

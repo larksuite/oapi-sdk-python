@@ -54,6 +54,7 @@ class User(object):
         "assign_info": List[UserAssignInfo],
         "department_path": List[DepartmentDetail],
         "dotted_line_leader_user_ids": List[int],
+        "is_agent": bool,
     }
 
     def __init__(self, d=None):
@@ -97,6 +98,7 @@ class User(object):
         self.assign_info: Optional[List[UserAssignInfo]] = None
         self.department_path: Optional[List[DepartmentDetail]] = None
         self.dotted_line_leader_user_ids: Optional[List[int]] = None
+        self.is_agent: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -270,6 +272,10 @@ class UserBuilder(object):
         self, dotted_line_leader_user_ids: List[int]
     ) -> "UserBuilder":
         self._user.dotted_line_leader_user_ids = dotted_line_leader_user_ids
+        return self
+
+    def is_agent(self, is_agent: bool) -> "UserBuilder":
+        self._user.is_agent = is_agent
         return self
 
     def build(self) -> "User":

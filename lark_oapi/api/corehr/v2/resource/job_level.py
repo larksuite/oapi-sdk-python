@@ -10,10 +10,13 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.batch_get_job_level_request import BatchGetJobLevelRequest
+
 from ..model.batch_get_job_level_response import BatchGetJobLevelResponse
+
 from ..model.query_recent_change_job_level_request import (
     QueryRecentChangeJobLevelRequest,
 )
+
 from ..model.query_recent_change_job_level_response import (
     QueryRecentChangeJobLevelResponse,
 )

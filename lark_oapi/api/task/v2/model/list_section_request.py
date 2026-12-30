@@ -26,8 +26,8 @@ class ListSectionRequestBuilder(object):
         list_section_request.http_method = HttpMethod.GET
         list_section_request.uri = "/open-apis/task/v2/sections"
         list_section_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._list_section_request: ListSectionRequest = list_section_request
 

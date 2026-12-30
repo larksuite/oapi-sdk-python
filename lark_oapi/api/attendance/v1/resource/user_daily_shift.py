@@ -12,16 +12,21 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_create_user_daily_shift_request import (
     BatchCreateUserDailyShiftRequest,
 )
+
 from ..model.batch_create_user_daily_shift_response import (
     BatchCreateUserDailyShiftResponse,
 )
+
 from ..model.batch_create_temp_user_daily_shift_request import (
     BatchCreateTempUserDailyShiftRequest,
 )
+
 from ..model.batch_create_temp_user_daily_shift_response import (
     BatchCreateTempUserDailyShiftResponse,
 )
+
 from ..model.query_user_daily_shift_request import QueryUserDailyShiftRequest
+
 from ..model.query_user_daily_shift_response import QueryUserDailyShiftResponse
 
 

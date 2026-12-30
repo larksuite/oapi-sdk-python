@@ -10,10 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_functional_role_request import CreateFunctionalRoleRequest
+
 from ..model.create_functional_role_response import CreateFunctionalRoleResponse
+
 from ..model.delete_functional_role_request import DeleteFunctionalRoleRequest
+
 from ..model.delete_functional_role_response import DeleteFunctionalRoleResponse
+
 from ..model.update_functional_role_request import UpdateFunctionalRoleRequest
+
 from ..model.update_functional_role_response import UpdateFunctionalRoleResponse
 
 

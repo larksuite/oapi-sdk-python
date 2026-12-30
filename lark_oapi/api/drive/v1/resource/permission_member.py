@@ -10,26 +10,39 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.auth_permission_member_request import AuthPermissionMemberRequest
+
 from ..model.auth_permission_member_response import AuthPermissionMemberResponse
+
 from ..model.batch_create_permission_member_request import (
     BatchCreatePermissionMemberRequest,
 )
+
 from ..model.batch_create_permission_member_response import (
     BatchCreatePermissionMemberResponse,
 )
+
 from ..model.create_permission_member_request import CreatePermissionMemberRequest
+
 from ..model.create_permission_member_response import CreatePermissionMemberResponse
+
 from ..model.delete_permission_member_request import DeletePermissionMemberRequest
+
 from ..model.delete_permission_member_response import DeletePermissionMemberResponse
+
 from ..model.list_permission_member_request import ListPermissionMemberRequest
+
 from ..model.list_permission_member_response import ListPermissionMemberResponse
+
 from ..model.transfer_owner_permission_member_request import (
     TransferOwnerPermissionMemberRequest,
 )
+
 from ..model.transfer_owner_permission_member_response import (
     TransferOwnerPermissionMemberResponse,
 )
+
 from ..model.update_permission_member_request import UpdatePermissionMemberRequest
+
 from ..model.update_permission_member_response import UpdatePermissionMemberResponse
 
 

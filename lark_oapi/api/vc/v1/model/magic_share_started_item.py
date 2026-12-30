@@ -12,6 +12,7 @@ class MagicShareStartedItem(object):
         "share_id": str,
         "share_doc": ShareDoc,
         "time": str,
+        "start_reason": str,
     }
 
     def __init__(self, d=None):
@@ -19,6 +20,7 @@ class MagicShareStartedItem(object):
         self.share_id: Optional[str] = None
         self.share_doc: Optional[ShareDoc] = None
         self.time: Optional[str] = None
+        self.start_reason: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -46,6 +48,10 @@ class MagicShareStartedItemBuilder(object):
 
     def time(self, time: str) -> "MagicShareStartedItemBuilder":
         self._magic_share_started_item.time = time
+        return self
+
+    def start_reason(self, start_reason: str) -> "MagicShareStartedItemBuilder":
+        self._magic_share_started_item.start_reason = start_reason
         return self
 
     def build(self) -> "MagicShareStartedItem":

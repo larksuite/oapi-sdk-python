@@ -11,6 +11,8 @@ class FilterEmployeeRequest(BaseRequest):
         super().__init__()
         self.employee_id_type: Optional[str] = None
         self.department_id_type: Optional[str] = None
+        self.with_agent: Optional[bool] = None
+        self.user_auth_type: Optional[str] = None
         self.request_body: Optional[FilterEmployeeRequestBody] = None
 
     @staticmethod
@@ -41,6 +43,16 @@ class FilterEmployeeRequestBuilder(object):
         self._filter_employee_request.add_query(
             "department_id_type", department_id_type
         )
+        return self
+
+    def with_agent(self, with_agent: bool) -> "FilterEmployeeRequestBuilder":
+        self._filter_employee_request.with_agent = with_agent
+        self._filter_employee_request.add_query("with_agent", with_agent)
+        return self
+
+    def user_auth_type(self, user_auth_type: str) -> "FilterEmployeeRequestBuilder":
+        self._filter_employee_request.user_auth_type = user_auth_type
+        self._filter_employee_request.add_query("user_auth_type", user_auth_type)
         return self
 
     def request_body(

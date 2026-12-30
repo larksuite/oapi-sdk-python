@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_enum_detail_app_enum_request import GetEnumDetailAppEnumRequest
+
 from ..model.get_enum_detail_app_enum_response import GetEnumDetailAppEnumResponse
+
 from ..model.get_enum_list_app_enum_request import GetEnumListAppEnumRequest
+
 from ..model.get_enum_list_app_enum_response import GetEnumListAppEnumResponse
 
 

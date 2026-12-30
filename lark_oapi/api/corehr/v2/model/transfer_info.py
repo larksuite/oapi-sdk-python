@@ -188,6 +188,7 @@ class TransferInfo(object):
         "wk_created_at": str,
         "transform_source": I18nV2,
         "details_of_job_status_change": List[I18nV2],
+        "job_requirement_id": str,
     }
 
     def __init__(self, d=None):
@@ -317,6 +318,7 @@ class TransferInfo(object):
         self.wk_created_at: Optional[str] = None
         self.transform_source: Optional[I18nV2] = None
         self.details_of_job_status_change: Optional[List[I18nV2]] = None
+        self.job_requirement_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -1062,6 +1064,10 @@ class TransferInfoBuilder(object):
         self, details_of_job_status_change: List[I18nV2]
     ) -> "TransferInfoBuilder":
         self._transfer_info.details_of_job_status_change = details_of_job_status_change
+        return self
+
+    def job_requirement_id(self, job_requirement_id: str) -> "TransferInfoBuilder":
+        self._transfer_info.job_requirement_id = job_requirement_id
         return self
 
     def build(self) -> "TransferInfo":

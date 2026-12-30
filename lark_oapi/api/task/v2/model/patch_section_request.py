@@ -24,8 +24,8 @@ class PatchSectionRequestBuilder(object):
         patch_section_request.http_method = HttpMethod.PATCH
         patch_section_request.uri = "/open-apis/task/v2/sections/:section_guid"
         patch_section_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._patch_section_request: PatchSectionRequest = patch_section_request
 

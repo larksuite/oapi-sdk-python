@@ -7,6 +7,7 @@ from .plan_item import PlanItem
 from .plan_indicator import PlanIndicator
 from .i18n_content import I18nContent
 from .i18n_content import I18nContent
+from .i18n import I18n
 
 
 class PlanDetail(object):
@@ -23,6 +24,9 @@ class PlanDetail(object):
         "plan_indicators": List[PlanIndicator],
         "i18n_names": List[I18nContent],
         "i18n_descriptions": List[I18nContent],
+        "expiration_date": str,
+        "currency_code": str,
+        "currency_name": I18n,
     }
 
     def __init__(self, d=None):
@@ -38,6 +42,9 @@ class PlanDetail(object):
         self.plan_indicators: Optional[List[PlanIndicator]] = None
         self.i18n_names: Optional[List[I18nContent]] = None
         self.i18n_descriptions: Optional[List[I18nContent]] = None
+        self.expiration_date: Optional[str] = None
+        self.currency_code: Optional[str] = None
+        self.currency_name: Optional[I18n] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -101,6 +108,18 @@ class PlanDetailBuilder(object):
         self, i18n_descriptions: List[I18nContent]
     ) -> "PlanDetailBuilder":
         self._plan_detail.i18n_descriptions = i18n_descriptions
+        return self
+
+    def expiration_date(self, expiration_date: str) -> "PlanDetailBuilder":
+        self._plan_detail.expiration_date = expiration_date
+        return self
+
+    def currency_code(self, currency_code: str) -> "PlanDetailBuilder":
+        self._plan_detail.currency_code = currency_code
+        return self
+
+    def currency_name(self, currency_name: I18n) -> "PlanDetailBuilder":
+        self._plan_detail.currency_name = currency_name
         return self
 
     def build(self) -> "PlanDetail":

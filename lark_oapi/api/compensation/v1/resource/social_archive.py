@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.query_social_archive_request import QuerySocialArchiveRequest
+
 from ..model.query_social_archive_response import QuerySocialArchiveResponse
 
 

@@ -10,18 +10,29 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.active_position_request import ActivePositionRequest
+
 from ..model.active_position_response import ActivePositionResponse
+
 from ..model.create_position_request import CreatePositionRequest
+
 from ..model.create_position_response import CreatePositionResponse
+
 from ..model.del_position_position_request import DelPositionPositionRequest
+
 from ..model.del_position_position_response import DelPositionPositionResponse
+
 from ..model.patch_position_request import PatchPositionRequest
+
 from ..model.patch_position_response import PatchPositionResponse
+
 from ..model.query_position_request import QueryPositionRequest
+
 from ..model.query_position_response import QueryPositionResponse
+
 from ..model.query_recent_change_position_request import (
     QueryRecentChangePositionRequest,
 )
+
 from ..model.query_recent_change_position_response import (
     QueryRecentChangePositionResponse,
 )

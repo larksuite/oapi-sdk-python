@@ -2,6 +2,7 @@
 
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
+from .generated_source import GeneratedSource
 
 
 class Minute(object):
@@ -14,6 +15,8 @@ class Minute(object):
         "duration": str,
         "url": str,
         "note_id": int,
+        "generated_source": GeneratedSource,
+        "status": int,
     }
 
     def __init__(self, d=None):
@@ -25,6 +28,8 @@ class Minute(object):
         self.duration: Optional[str] = None
         self.url: Optional[str] = None
         self.note_id: Optional[int] = None
+        self.generated_source: Optional[GeneratedSource] = None
+        self.status: Optional[int] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -66,6 +71,14 @@ class MinuteBuilder(object):
 
     def note_id(self, note_id: int) -> "MinuteBuilder":
         self._minute.note_id = note_id
+        return self
+
+    def generated_source(self, generated_source: GeneratedSource) -> "MinuteBuilder":
+        self._minute.generated_source = generated_source
+        return self
+
+    def status(self, status: int) -> "MinuteBuilder":
+        self._minute.status = status
         return self
 
     def build(self) -> "Minute":

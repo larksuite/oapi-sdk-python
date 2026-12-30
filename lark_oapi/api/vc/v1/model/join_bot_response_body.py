@@ -4,17 +4,22 @@ from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .bot_meeting_info import BotMeetingInfo
 from .meeting_user import MeetingUser
+from .bot_lobby_meeting_info import BotLobbyMeetingInfo
 
 
 class JoinBotResponseBody(object):
     _types = {
         "meeting": BotMeetingInfo,
         "join_user": MeetingUser,
+        "join_status": int,
+        "lobby_meeting": BotLobbyMeetingInfo,
     }
 
     def __init__(self, d=None):
         self.meeting: Optional[BotMeetingInfo] = None
         self.join_user: Optional[MeetingUser] = None
+        self.join_status: Optional[int] = None
+        self.lobby_meeting: Optional[BotLobbyMeetingInfo] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -32,6 +37,16 @@ class JoinBotResponseBodyBuilder(object):
 
     def join_user(self, join_user: MeetingUser) -> "JoinBotResponseBodyBuilder":
         self._join_bot_response_body.join_user = join_user
+        return self
+
+    def join_status(self, join_status: int) -> "JoinBotResponseBodyBuilder":
+        self._join_bot_response_body.join_status = join_status
+        return self
+
+    def lobby_meeting(
+        self, lobby_meeting: BotLobbyMeetingInfo
+    ) -> "JoinBotResponseBodyBuilder":
+        self._join_bot_response_body.lobby_meeting = lobby_meeting
         return self
 
     def build(self) -> "JoinBotResponseBody":

@@ -12,12 +12,15 @@ from requests_toolbelt import MultipartEncoder
 from ..model.create_leave_granting_record_request import (
     CreateLeaveGrantingRecordRequest,
 )
+
 from ..model.create_leave_granting_record_response import (
     CreateLeaveGrantingRecordResponse,
 )
+
 from ..model.delete_leave_granting_record_request import (
     DeleteLeaveGrantingRecordRequest,
 )
+
 from ..model.delete_leave_granting_record_response import (
     DeleteLeaveGrantingRecordResponse,
 )

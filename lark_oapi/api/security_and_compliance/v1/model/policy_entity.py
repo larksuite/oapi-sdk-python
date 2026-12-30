@@ -8,11 +8,13 @@ class PolicyEntity(object):
     _types = {
         "policy_id": str,
         "policy_name": str,
+        "policy_main_id": str,
     }
 
     def __init__(self, d=None):
         self.policy_id: Optional[str] = None
         self.policy_name: Optional[str] = None
+        self.policy_main_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -30,6 +32,10 @@ class PolicyEntityBuilder(object):
 
     def policy_name(self, policy_name: str) -> "PolicyEntityBuilder":
         self._policy_entity.policy_name = policy_name
+        return self
+
+    def policy_main_id(self, policy_main_id: str) -> "PolicyEntityBuilder":
+        self._policy_entity.policy_main_id = policy_main_id
         return self
 
     def build(self) -> "PolicyEntity":

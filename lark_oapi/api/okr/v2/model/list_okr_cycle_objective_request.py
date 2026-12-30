@@ -12,6 +12,7 @@ class ListOkrCycleObjectiveRequest(BaseRequest):
         self.page_token: Optional[str] = None
         self.user_id_type: Optional[str] = None
         self.department_id_type: Optional[str] = None
+        self.prefer_draft: Optional[bool] = None
         self.cycle_id: Optional[int] = None
 
     @staticmethod
@@ -56,6 +57,11 @@ class ListOkrCycleObjectiveRequestBuilder(object):
         self._list_okr_cycle_objective_request.add_query(
             "department_id_type", department_id_type
         )
+        return self
+
+    def prefer_draft(self, prefer_draft: bool) -> "ListOkrCycleObjectiveRequestBuilder":
+        self._list_okr_cycle_objective_request.prefer_draft = prefer_draft
+        self._list_okr_cycle_objective_request.add_query("prefer_draft", prefer_draft)
         return self
 
     def cycle_id(self, cycle_id: int) -> "ListOkrCycleObjectiveRequestBuilder":

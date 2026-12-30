@@ -21,6 +21,8 @@ class TenantBuiltinSkillDetail(object):
         "tags_json": str,
         "category_info": SkillCategoryInfoForOpenApi,
         "operation_info": TenantBuiltinSkillOperationInfo,
+        "icon_url": str,
+        "package_hash": str,
     }
 
     def __init__(self, d=None):
@@ -36,6 +38,8 @@ class TenantBuiltinSkillDetail(object):
         self.tags_json: Optional[str] = None
         self.category_info: Optional[SkillCategoryInfoForOpenApi] = None
         self.operation_info: Optional[TenantBuiltinSkillOperationInfo] = None
+        self.icon_url: Optional[str] = None
+        self.package_hash: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -101,6 +105,14 @@ class TenantBuiltinSkillDetailBuilder(object):
         self, operation_info: TenantBuiltinSkillOperationInfo
     ) -> "TenantBuiltinSkillDetailBuilder":
         self._tenant_builtin_skill_detail.operation_info = operation_info
+        return self
+
+    def icon_url(self, icon_url: str) -> "TenantBuiltinSkillDetailBuilder":
+        self._tenant_builtin_skill_detail.icon_url = icon_url
+        return self
+
+    def package_hash(self, package_hash: str) -> "TenantBuiltinSkillDetailBuilder":
+        self._tenant_builtin_skill_detail.package_hash = package_hash
         return self
 
     def build(self) -> "TenantBuiltinSkillDetail":

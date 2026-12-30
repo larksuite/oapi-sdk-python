@@ -25,7 +25,10 @@ class UpdateUserStatsViewRequestBuilder(object):
         update_user_stats_view_request.uri = (
             "/open-apis/attendance/v1/user_stats_views/:user_stats_view_id"
         )
-        update_user_stats_view_request.token_types = {AccessTokenType.TENANT}
+        update_user_stats_view_request.token_types = {
+            AccessTokenType.TENANT,
+            AccessTokenType.USER,
+        }
         self._update_user_stats_view_request: UpdateUserStatsViewRequest = (
             update_user_stats_view_request
         )

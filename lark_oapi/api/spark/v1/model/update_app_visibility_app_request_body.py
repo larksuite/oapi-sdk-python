@@ -13,6 +13,7 @@ class UpdateAppVisibilityAppRequestBody(object):
         "apply_config": ApplyConfig,
         "require_login": bool,
         "scope": str,
+        "share_scope_type": int,
     }
 
     def __init__(self, d=None):
@@ -22,6 +23,7 @@ class UpdateAppVisibilityAppRequestBody(object):
         self.apply_config: Optional[ApplyConfig] = None
         self.require_login: Optional[bool] = None
         self.scope: Optional[str] = None
+        self.share_scope_type: Optional[int] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -63,6 +65,12 @@ class UpdateAppVisibilityAppRequestBodyBuilder(object):
 
     def scope(self, scope: str) -> "UpdateAppVisibilityAppRequestBodyBuilder":
         self._update_app_visibility_app_request_body.scope = scope
+        return self
+
+    def share_scope_type(
+        self, share_scope_type: int
+    ) -> "UpdateAppVisibilityAppRequestBodyBuilder":
+        self._update_app_visibility_app_request_body.share_scope_type = share_scope_type
         return self
 
     def build(self) -> "UpdateAppVisibilityAppRequestBody":

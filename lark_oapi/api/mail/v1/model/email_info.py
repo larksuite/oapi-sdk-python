@@ -9,12 +9,14 @@ class EmailInfo(object):
         "email_address": str,
         "email_type": str,
         "name": str,
+        "is_selectable_in_lark_mail_client": bool,
     }
 
     def __init__(self, d=None):
         self.email_address: Optional[str] = None
         self.email_type: Optional[str] = None
         self.name: Optional[str] = None
+        self.is_selectable_in_lark_mail_client: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -36,6 +38,14 @@ class EmailInfoBuilder(object):
 
     def name(self, name: str) -> "EmailInfoBuilder":
         self._email_info.name = name
+        return self
+
+    def is_selectable_in_lark_mail_client(
+        self, is_selectable_in_lark_mail_client: bool
+    ) -> "EmailInfoBuilder":
+        self._email_info.is_selectable_in_lark_mail_client = (
+            is_selectable_in_lark_mail_client
+        )
         return self
 
     def build(self) -> "EmailInfo":

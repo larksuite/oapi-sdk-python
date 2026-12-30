@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.list_talent_folder_request import ListTalentFolderRequest
+
 from ..model.list_talent_folder_response import ListTalentFolderResponse
 
 

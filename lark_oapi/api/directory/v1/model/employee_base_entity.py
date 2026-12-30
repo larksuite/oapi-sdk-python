@@ -68,6 +68,7 @@ class EmployeeBaseEntity(object):
         "subscription_ids": List[int],
         "virtual_org_infos": List[UserVirtualOrgInfo],
         "is_forbidden_delete_employee": bool,
+        "is_agent": bool,
     }
 
     def __init__(self, d=None):
@@ -121,6 +122,7 @@ class EmployeeBaseEntity(object):
         self.subscription_ids: Optional[List[int]] = None
         self.virtual_org_infos: Optional[List[UserVirtualOrgInfo]] = None
         self.is_forbidden_delete_employee: Optional[bool] = None
+        self.is_agent: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -374,6 +376,10 @@ class EmployeeBaseEntityBuilder(object):
         self._employee_base_entity.is_forbidden_delete_employee = (
             is_forbidden_delete_employee
         )
+        return self
+
+    def is_agent(self, is_agent: bool) -> "EmployeeBaseEntityBuilder":
+        self._employee_base_entity.is_agent = is_agent
         return self
 
     def build(self) -> "EmployeeBaseEntity":

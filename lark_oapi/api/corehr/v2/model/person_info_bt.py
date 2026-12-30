@@ -23,6 +23,7 @@ from .personal_profile import PersonalProfile
 from .enum import Enum
 from .enum import Enum
 from .custom_field_data import CustomFieldData
+from .tax_info_mys import TaxInfoMys
 from .resident_tax import ResidentTax
 from .enum import Enum
 from .person_name import PersonName
@@ -81,6 +82,7 @@ class PersonInfoBt(object):
         "is_martyr_family": bool,
         "martyr_card_number": str,
         "is_old_alone": bool,
+        "tax_info_mys": TaxInfoMys,
         "resident_taxes": List[ResidentTax],
         "first_entry_time": str,
         "leave_time": str,
@@ -94,6 +96,7 @@ class PersonInfoBt(object):
         "mother_name": str,
         "city_of_birth": str,
         "region_of_birth": str,
+        "city_of_birth_text": str,
     }
 
     def __init__(self, d=None):
@@ -144,6 +147,7 @@ class PersonInfoBt(object):
         self.is_martyr_family: Optional[bool] = None
         self.martyr_card_number: Optional[str] = None
         self.is_old_alone: Optional[bool] = None
+        self.tax_info_mys: Optional[TaxInfoMys] = None
         self.resident_taxes: Optional[List[ResidentTax]] = None
         self.first_entry_time: Optional[str] = None
         self.leave_time: Optional[str] = None
@@ -157,6 +161,7 @@ class PersonInfoBt(object):
         self.mother_name: Optional[str] = None
         self.city_of_birth: Optional[str] = None
         self.region_of_birth: Optional[str] = None
+        self.city_of_birth_text: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -384,6 +389,10 @@ class PersonInfoBtBuilder(object):
         self._person_info_bt.is_old_alone = is_old_alone
         return self
 
+    def tax_info_mys(self, tax_info_mys: TaxInfoMys) -> "PersonInfoBtBuilder":
+        self._person_info_bt.tax_info_mys = tax_info_mys
+        return self
+
     def resident_taxes(
         self, resident_taxes: List[ResidentTax]
     ) -> "PersonInfoBtBuilder":
@@ -440,6 +449,10 @@ class PersonInfoBtBuilder(object):
 
     def region_of_birth(self, region_of_birth: str) -> "PersonInfoBtBuilder":
         self._person_info_bt.region_of_birth = region_of_birth
+        return self
+
+    def city_of_birth_text(self, city_of_birth_text: str) -> "PersonInfoBtBuilder":
+        self._person_info_bt.city_of_birth_text = city_of_birth_text
         return self
 
     def build(self) -> "PersonInfoBt":

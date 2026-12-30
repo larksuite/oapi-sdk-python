@@ -23,8 +23,8 @@ class GetDepartmentRequestBuilder(object):
         get_department_request.http_method = HttpMethod.GET
         get_department_request.uri = "/open-apis/contact/v3/departments/:department_id"
         get_department_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._get_department_request: GetDepartmentRequest = get_department_request
 

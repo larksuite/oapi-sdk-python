@@ -10,12 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.bind_user_auth_data_relation_request import BindUserAuthDataRelationRequest
+
 from ..model.bind_user_auth_data_relation_response import (
     BindUserAuthDataRelationResponse,
 )
+
 from ..model.unbind_user_auth_data_relation_request import (
     UnbindUserAuthDataRelationRequest,
 )
+
 from ..model.unbind_user_auth_data_relation_response import (
     UnbindUserAuthDataRelationResponse,
 )

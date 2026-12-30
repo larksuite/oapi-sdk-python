@@ -15,6 +15,7 @@ class P2ImMessageReactionCreatedV1Data(object):
         "user_id": UserId,
         "app_id": str,
         "action_time": str,
+        "is_agent": bool,
     }
 
     def __init__(self, d=None):
@@ -24,6 +25,7 @@ class P2ImMessageReactionCreatedV1Data(object):
         self.user_id: Optional[UserId] = None
         self.app_id: Optional[str] = None
         self.action_time: Optional[str] = None
+        self.is_agent: Optional[bool] = None
         init(self, d, self._types)
 
 

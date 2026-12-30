@@ -10,10 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.batch_delete_eco_exam_paper_request import BatchDeleteEcoExamPaperRequest
+
 from ..model.batch_delete_eco_exam_paper_response import BatchDeleteEcoExamPaperResponse
+
 from ..model.batch_update_eco_exam_paper_request import BatchUpdateEcoExamPaperRequest
+
 from ..model.batch_update_eco_exam_paper_response import BatchUpdateEcoExamPaperResponse
+
 from ..model.create_eco_exam_paper_request import CreateEcoExamPaperRequest
+
 from ..model.create_eco_exam_paper_response import CreateEcoExamPaperResponse
 
 

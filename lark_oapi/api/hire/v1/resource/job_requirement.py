@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_job_requirement_request import CreateJobRequirementRequest
+
 from ..model.create_job_requirement_response import CreateJobRequirementResponse
+
 from ..model.delete_job_requirement_request import DeleteJobRequirementRequest
+
 from ..model.delete_job_requirement_response import DeleteJobRequirementResponse
+
 from ..model.list_job_requirement_request import ListJobRequirementRequest
+
 from ..model.list_job_requirement_response import ListJobRequirementResponse
+
 from ..model.list_by_id_job_requirement_request import ListByIdJobRequirementRequest
+
 from ..model.list_by_id_job_requirement_response import ListByIdJobRequirementResponse
+
 from ..model.update_job_requirement_request import UpdateJobRequirementRequest
+
 from ..model.update_job_requirement_response import UpdateJobRequirementResponse
 
 

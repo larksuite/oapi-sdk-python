@@ -26,8 +26,8 @@ class AddMembersTasklistRequestBuilder(object):
             "/open-apis/task/v2/tasklists/:tasklist_guid/add_members"
         )
         add_members_tasklist_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._add_members_tasklist_request: AddMembersTasklistRequest = (
             add_members_tasklist_request

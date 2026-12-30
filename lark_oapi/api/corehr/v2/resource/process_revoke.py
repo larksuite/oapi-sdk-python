@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.update_process_revoke_request import UpdateProcessRevokeRequest
+
 from ..model.update_process_revoke_response import UpdateProcessRevokeResponse
 
 

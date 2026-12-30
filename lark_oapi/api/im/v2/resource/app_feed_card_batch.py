@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.delete_app_feed_card_batch_request import DeleteAppFeedCardBatchRequest
+
 from ..model.delete_app_feed_card_batch_response import DeleteAppFeedCardBatchResponse
+
 from ..model.update_app_feed_card_batch_request import UpdateAppFeedCardBatchRequest
+
 from ..model.update_app_feed_card_batch_response import UpdateAppFeedCardBatchResponse
 
 

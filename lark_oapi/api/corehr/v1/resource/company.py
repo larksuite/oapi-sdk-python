@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_company_request import CreateCompanyRequest
+
 from ..model.create_company_response import CreateCompanyResponse
+
 from ..model.delete_company_request import DeleteCompanyRequest
+
 from ..model.delete_company_response import DeleteCompanyResponse
+
 from ..model.get_company_request import GetCompanyRequest
+
 from ..model.get_company_response import GetCompanyResponse
+
 from ..model.list_company_request import ListCompanyRequest
+
 from ..model.list_company_response import ListCompanyResponse
+
 from ..model.patch_company_request import PatchCompanyRequest
+
 from ..model.patch_company_response import PatchCompanyResponse
 
 

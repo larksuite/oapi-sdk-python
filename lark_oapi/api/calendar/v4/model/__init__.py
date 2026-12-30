@@ -13,6 +13,7 @@ from .calendar_event_attendee_chat_member import *
 from .calendar_event_attendee_id import *
 from .calendar_event_attendee_resp import *
 from .calendar_event_resp import *
+from .calendar_event_filtered_user import *
 from .calendar_event_search_filter import *
 from .calendar_event_search_item import *
 from .calendar_event_search_meta import *
@@ -69,6 +70,8 @@ from .schema import *
 from .search_event_data import *
 from .search_user_data_ai import *
 from .search_user_result_ai import *
+from .subscription_event import *
+from .subscription_user import *
 from .system_info import *
 from .third_party_meeting_settings import *
 from .time_info import *

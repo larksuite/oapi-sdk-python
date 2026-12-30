@@ -24,7 +24,7 @@ class SearchTaskRequestBuilder(object):
         search_task_request = SearchTaskRequest()
         search_task_request.http_method = HttpMethod.POST
         search_task_request.uri = "/open-apis/task/v2/tasks/search"
-        search_task_request.token_types = {AccessTokenType.USER}
+        search_task_request.token_types = {AccessTokenType.USER, AccessTokenType.TENANT}
         self._search_task_request: SearchTaskRequest = search_task_request
 
     def page_size(self, page_size: int) -> "SearchTaskRequestBuilder":

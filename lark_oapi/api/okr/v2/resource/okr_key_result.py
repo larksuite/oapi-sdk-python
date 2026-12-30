@@ -10,10 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.delete_okr_key_result_request import DeleteOkrKeyResultRequest
+
 from ..model.delete_okr_key_result_response import DeleteOkrKeyResultResponse
+
 from ..model.get_okr_key_result_request import GetOkrKeyResultRequest
+
 from ..model.get_okr_key_result_response import GetOkrKeyResultResponse
+
 from ..model.patch_okr_key_result_request import PatchOkrKeyResultRequest
+
 from ..model.patch_okr_key_result_response import PatchOkrKeyResultResponse
 
 

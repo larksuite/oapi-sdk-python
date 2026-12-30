@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_national_id_type_request import CreateNationalIdTypeRequest
+
 from ..model.create_national_id_type_response import CreateNationalIdTypeResponse
+
 from ..model.delete_national_id_type_request import DeleteNationalIdTypeRequest
+
 from ..model.delete_national_id_type_response import DeleteNationalIdTypeResponse
+
 from ..model.get_national_id_type_request import GetNationalIdTypeRequest
+
 from ..model.get_national_id_type_response import GetNationalIdTypeResponse
+
 from ..model.list_national_id_type_request import ListNationalIdTypeRequest
+
 from ..model.list_national_id_type_response import ListNationalIdTypeResponse
+
 from ..model.patch_national_id_type_request import PatchNationalIdTypeRequest
+
 from ..model.patch_national_id_type_response import PatchNationalIdTypeResponse
 
 

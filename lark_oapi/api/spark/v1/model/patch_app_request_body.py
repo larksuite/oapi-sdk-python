@@ -9,12 +9,14 @@ class PatchAppRequestBody(object):
         "name": str,
         "description": str,
         "icon_url": str,
+        "badge_status": str,
     }
 
     def __init__(self, d=None):
         self.name: Optional[str] = None
         self.description: Optional[str] = None
         self.icon_url: Optional[str] = None
+        self.badge_status: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -36,6 +38,10 @@ class PatchAppRequestBodyBuilder(object):
 
     def icon_url(self, icon_url: str) -> "PatchAppRequestBodyBuilder":
         self._patch_app_request_body.icon_url = icon_url
+        return self
+
+    def badge_status(self, badge_status: str) -> "PatchAppRequestBodyBuilder":
+        self._patch_app_request_body.badge_status = badge_status
         return self
 
     def build(self) -> "PatchAppRequestBody":

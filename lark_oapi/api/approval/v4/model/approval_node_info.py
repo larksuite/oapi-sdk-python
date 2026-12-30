@@ -3,6 +3,7 @@
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .approver_chosen_range import ApproverChosenRange
+from .empty_assignee import EmptyAssignee
 
 
 class ApprovalNodeInfo(object):
@@ -15,6 +16,8 @@ class ApprovalNodeInfo(object):
         "approver_chosen_multi": bool,
         "approver_chosen_range": List[ApproverChosenRange],
         "require_signature": bool,
+        "empty_auto_pass": bool,
+        "empty_assignee_list": List[EmptyAssignee],
     }
 
     def __init__(self, d=None):
@@ -26,6 +29,8 @@ class ApprovalNodeInfo(object):
         self.approver_chosen_multi: Optional[bool] = None
         self.approver_chosen_range: Optional[List[ApproverChosenRange]] = None
         self.require_signature: Optional[bool] = None
+        self.empty_auto_pass: Optional[bool] = None
+        self.empty_assignee_list: Optional[List[EmptyAssignee]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -71,6 +76,16 @@ class ApprovalNodeInfoBuilder(object):
 
     def require_signature(self, require_signature: bool) -> "ApprovalNodeInfoBuilder":
         self._approval_node_info.require_signature = require_signature
+        return self
+
+    def empty_auto_pass(self, empty_auto_pass: bool) -> "ApprovalNodeInfoBuilder":
+        self._approval_node_info.empty_auto_pass = empty_auto_pass
+        return self
+
+    def empty_assignee_list(
+        self, empty_assignee_list: List[EmptyAssignee]
+    ) -> "ApprovalNodeInfoBuilder":
+        self._approval_node_info.empty_assignee_list = empty_assignee_list
         return self
 
     def build(self) -> "ApprovalNodeInfo":

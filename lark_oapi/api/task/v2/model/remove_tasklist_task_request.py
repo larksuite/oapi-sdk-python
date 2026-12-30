@@ -26,8 +26,8 @@ class RemoveTasklistTaskRequestBuilder(object):
             "/open-apis/task/v2/tasks/:task_guid/remove_tasklist"
         )
         remove_tasklist_task_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._remove_tasklist_task_request: RemoveTasklistTaskRequest = (
             remove_tasklist_task_request

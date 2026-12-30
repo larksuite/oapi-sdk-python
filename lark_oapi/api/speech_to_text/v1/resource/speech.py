@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.file_recognize_speech_request import FileRecognizeSpeechRequest
+
 from ..model.file_recognize_speech_response import FileRecognizeSpeechResponse
+
 from ..model.stream_recognize_speech_request import StreamRecognizeSpeechRequest
+
 from ..model.stream_recognize_speech_response import StreamRecognizeSpeechResponse
 
 

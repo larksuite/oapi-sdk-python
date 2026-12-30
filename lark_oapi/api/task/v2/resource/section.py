@@ -10,16 +10,27 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_section_request import CreateSectionRequest
+
 from ..model.create_section_response import CreateSectionResponse
+
 from ..model.delete_section_request import DeleteSectionRequest
+
 from ..model.delete_section_response import DeleteSectionResponse
+
 from ..model.get_section_request import GetSectionRequest
+
 from ..model.get_section_response import GetSectionResponse
+
 from ..model.list_section_request import ListSectionRequest
+
 from ..model.list_section_response import ListSectionResponse
+
 from ..model.patch_section_request import PatchSectionRequest
+
 from ..model.patch_section_response import PatchSectionResponse
+
 from ..model.tasks_section_request import TasksSectionRequest
+
 from ..model.tasks_section_response import TasksSectionResponse
 
 

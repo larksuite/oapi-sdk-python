@@ -8,11 +8,13 @@ class BatchGetUserMailboxMessageRequestBody(object):
     _types = {
         "format": str,
         "message_ids": List[str],
+        "include_applink": bool,
     }
 
     def __init__(self, d=None):
         self.format: Optional[str] = None
         self.message_ids: Optional[List[str]] = None
+        self.include_applink: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -34,6 +36,14 @@ class BatchGetUserMailboxMessageRequestBodyBuilder(object):
         self, message_ids: List[str]
     ) -> "BatchGetUserMailboxMessageRequestBodyBuilder":
         self._batch_get_user_mailbox_message_request_body.message_ids = message_ids
+        return self
+
+    def include_applink(
+        self, include_applink: bool
+    ) -> "BatchGetUserMailboxMessageRequestBodyBuilder":
+        self._batch_get_user_mailbox_message_request_body.include_applink = (
+            include_applink
+        )
         return self
 
     def build(self) -> "BatchGetUserMailboxMessageRequestBody":

@@ -9,12 +9,14 @@ class TenantRestrictionNetworkAllowListPolicy(object):
         "self_only": bool,
         "allow_tenants": List[str],
         "observe_mode": bool,
+        "control_openapi_enabled": bool,
     }
 
     def __init__(self, d=None):
         self.self_only: Optional[bool] = None
         self.allow_tenants: Optional[List[str]] = None
         self.observe_mode: Optional[bool] = None
+        self.control_openapi_enabled: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -44,6 +46,14 @@ class TenantRestrictionNetworkAllowListPolicyBuilder(object):
         self, observe_mode: bool
     ) -> "TenantRestrictionNetworkAllowListPolicyBuilder":
         self._tenant_restriction_network_allow_list_policy.observe_mode = observe_mode
+        return self
+
+    def control_openapi_enabled(
+        self, control_openapi_enabled: bool
+    ) -> "TenantRestrictionNetworkAllowListPolicyBuilder":
+        self._tenant_restriction_network_allow_list_policy.control_openapi_enabled = (
+            control_openapi_enabled
+        )
         return self
 
     def build(self) -> "TenantRestrictionNetworkAllowListPolicy":

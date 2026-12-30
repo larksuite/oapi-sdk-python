@@ -10,12 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.delete_attachment_request import DeleteAttachmentRequest
+
 from ..model.delete_attachment_response import DeleteAttachmentResponse
+
 from ..model.get_attachment_request import GetAttachmentRequest
+
 from ..model.get_attachment_response import GetAttachmentResponse
+
 from ..model.list_attachment_request import ListAttachmentRequest
+
 from ..model.list_attachment_response import ListAttachmentResponse
+
 from ..model.upload_attachment_request import UploadAttachmentRequest
+
 from ..model.upload_attachment_response import UploadAttachmentResponse
 
 

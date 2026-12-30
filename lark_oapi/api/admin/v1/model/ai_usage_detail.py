@@ -11,6 +11,11 @@ class AiUsageDetail(object):
         "usage_value_general_ai_quota": float,
         "usage_value_ai_notes_quota": float,
         "usage_value_feishu_aily_quota": float,
+        "usage_value_general_ai_plan_quota": float,
+        "usage_value_doubao_team_subscription_quota": float,
+        "usage_value_doubao_team_gift_quota": float,
+        "usage_value_doubao_team_upgrade_quota": float,
+        "usage_value_doubao_ai_trial_quota": float,
     }
 
     def __init__(self, d=None):
@@ -19,6 +24,11 @@ class AiUsageDetail(object):
         self.usage_value_general_ai_quota: Optional[float] = None
         self.usage_value_ai_notes_quota: Optional[float] = None
         self.usage_value_feishu_aily_quota: Optional[float] = None
+        self.usage_value_general_ai_plan_quota: Optional[float] = None
+        self.usage_value_doubao_team_subscription_quota: Optional[float] = None
+        self.usage_value_doubao_team_gift_quota: Optional[float] = None
+        self.usage_value_doubao_team_upgrade_quota: Optional[float] = None
+        self.usage_value_doubao_ai_trial_quota: Optional[float] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -57,6 +67,46 @@ class AiUsageDetailBuilder(object):
     ) -> "AiUsageDetailBuilder":
         self._ai_usage_detail.usage_value_feishu_aily_quota = (
             usage_value_feishu_aily_quota
+        )
+        return self
+
+    def usage_value_general_ai_plan_quota(
+        self, usage_value_general_ai_plan_quota: float
+    ) -> "AiUsageDetailBuilder":
+        self._ai_usage_detail.usage_value_general_ai_plan_quota = (
+            usage_value_general_ai_plan_quota
+        )
+        return self
+
+    def usage_value_doubao_team_subscription_quota(
+        self, usage_value_doubao_team_subscription_quota: float
+    ) -> "AiUsageDetailBuilder":
+        self._ai_usage_detail.usage_value_doubao_team_subscription_quota = (
+            usage_value_doubao_team_subscription_quota
+        )
+        return self
+
+    def usage_value_doubao_team_gift_quota(
+        self, usage_value_doubao_team_gift_quota: float
+    ) -> "AiUsageDetailBuilder":
+        self._ai_usage_detail.usage_value_doubao_team_gift_quota = (
+            usage_value_doubao_team_gift_quota
+        )
+        return self
+
+    def usage_value_doubao_team_upgrade_quota(
+        self, usage_value_doubao_team_upgrade_quota: float
+    ) -> "AiUsageDetailBuilder":
+        self._ai_usage_detail.usage_value_doubao_team_upgrade_quota = (
+            usage_value_doubao_team_upgrade_quota
+        )
+        return self
+
+    def usage_value_doubao_ai_trial_quota(
+        self, usage_value_doubao_ai_trial_quota: float
+    ) -> "AiUsageDetailBuilder":
+        self._ai_usage_detail.usage_value_doubao_ai_trial_quota = (
+            usage_value_doubao_ai_trial_quota
         )
         return self
 

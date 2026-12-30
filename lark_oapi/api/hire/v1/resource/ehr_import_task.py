@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.patch_ehr_import_task_request import PatchEhrImportTaskRequest
+
 from ..model.patch_ehr_import_task_response import PatchEhrImportTaskResponse
 
 

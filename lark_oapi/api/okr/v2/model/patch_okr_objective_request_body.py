@@ -13,6 +13,7 @@ class PatchOkrObjectiveRequestBody(object):
         "notes": ContentBlock,
         "deadline": str,
         "category_id": str,
+        "apply_to_draft": bool,
     }
 
     def __init__(self, d=None):
@@ -21,6 +22,7 @@ class PatchOkrObjectiveRequestBody(object):
         self.notes: Optional[ContentBlock] = None
         self.deadline: Optional[str] = None
         self.category_id: Optional[str] = None
+        self.apply_to_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -50,6 +52,12 @@ class PatchOkrObjectiveRequestBodyBuilder(object):
 
     def category_id(self, category_id: str) -> "PatchOkrObjectiveRequestBodyBuilder":
         self._patch_okr_objective_request_body.category_id = category_id
+        return self
+
+    def apply_to_draft(
+        self, apply_to_draft: bool
+    ) -> "PatchOkrObjectiveRequestBodyBuilder":
+        self._patch_okr_objective_request_body.apply_to_draft = apply_to_draft
         return self
 
     def build(self) -> "PatchOkrObjectiveRequestBody":

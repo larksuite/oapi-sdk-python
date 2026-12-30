@@ -23,8 +23,8 @@ class CreateTasklistRequestBuilder(object):
         create_tasklist_request.http_method = HttpMethod.POST
         create_tasklist_request.uri = "/open-apis/task/v2/tasklists"
         create_tasklist_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._create_tasklist_request: CreateTasklistRequest = create_tasklist_request
 

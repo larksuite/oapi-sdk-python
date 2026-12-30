@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.query_metric_template_request import QueryMetricTemplateRequest
+
 from ..model.query_metric_template_response import QueryMetricTemplateResponse
 
 

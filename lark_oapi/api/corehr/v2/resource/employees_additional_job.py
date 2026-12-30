@@ -12,24 +12,31 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_employees_additional_job_request import (
     BatchEmployeesAdditionalJobRequest,
 )
+
 from ..model.batch_employees_additional_job_response import (
     BatchEmployeesAdditionalJobResponse,
 )
+
 from ..model.create_employees_additional_job_request import (
     CreateEmployeesAdditionalJobRequest,
 )
+
 from ..model.create_employees_additional_job_response import (
     CreateEmployeesAdditionalJobResponse,
 )
+
 from ..model.delete_employees_additional_job_request import (
     DeleteEmployeesAdditionalJobRequest,
 )
+
 from ..model.delete_employees_additional_job_response import (
     DeleteEmployeesAdditionalJobResponse,
 )
+
 from ..model.patch_employees_additional_job_request import (
     PatchEmployeesAdditionalJobRequest,
 )
+
 from ..model.patch_employees_additional_job_response import (
     PatchEmployeesAdditionalJobResponse,
 )

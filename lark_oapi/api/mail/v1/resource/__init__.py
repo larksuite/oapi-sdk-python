@@ -10,6 +10,8 @@ from .public_mailbox_member import *
 from .user import *
 from .user_mailbox import *
 from .user_mailbox_alias import *
+from .user_mailbox_allow_sender import *
+from .user_mailbox_blocked_sender import *
 from .user_mailbox_draft import *
 from .user_mailbox_event import *
 from .user_mailbox_folder import *

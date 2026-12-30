@@ -17,7 +17,8 @@ class CalcResultType(object):
     def __init__(self, d=None):
         self.type: Optional[str] = None
         self.auto: Optional[bool] = None
-        self.style: Optional[Dict[str, Any]] = None
+        # Union candidates: string, int, int64, float, boolean. Caller supplies business discriminator fields.
+        self.style: Optional["Dict[str, Any]"] = None
         self.multiple: Optional[bool] = None
         self.options: Optional[List[FieldOption]] = None
         init(self, d, self._types)
@@ -39,7 +40,7 @@ class CalcResultTypeBuilder(object):
         self._calc_result_type.auto = auto
         return self
 
-    def style(self, style: Dict[str, Any]) -> "CalcResultTypeBuilder":
+    def style(self, style: "Dict[str, Any]") -> "CalcResultTypeBuilder":
         self._calc_result_type.style = style
         return self
 

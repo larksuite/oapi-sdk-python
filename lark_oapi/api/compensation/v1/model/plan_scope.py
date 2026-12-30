@@ -9,11 +9,13 @@ class PlanScope(object):
     _types = {
         "is_all": bool,
         "plan_conditions": List[PlanCondition],
+        "rule_logic": str,
     }
 
     def __init__(self, d=None):
         self.is_all: Optional[bool] = None
         self.plan_conditions: Optional[List[PlanCondition]] = None
+        self.rule_logic: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -33,6 +35,10 @@ class PlanScopeBuilder(object):
         self, plan_conditions: List[PlanCondition]
     ) -> "PlanScopeBuilder":
         self._plan_scope.plan_conditions = plan_conditions
+        return self
+
+    def rule_logic(self, rule_logic: str) -> "PlanScopeBuilder":
+        self._plan_scope.rule_logic = rule_logic
         return self
 
     def build(self) -> "PlanScope":

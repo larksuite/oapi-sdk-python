@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.query_social_archive_adjust_record_request import (
     QuerySocialArchiveAdjustRecordRequest,
 )
+
 from ..model.query_social_archive_adjust_record_response import (
     QuerySocialArchiveAdjustRecordResponse,
 )

@@ -22,7 +22,10 @@ class UpdateMessageRequestBuilder(object):
         update_message_request = UpdateMessageRequest()
         update_message_request.http_method = HttpMethod.PUT
         update_message_request.uri = "/open-apis/im/v1/messages/:message_id"
-        update_message_request.token_types = {AccessTokenType.TENANT}
+        update_message_request.token_types = {
+            AccessTokenType.USER,
+            AccessTokenType.TENANT,
+        }
         self._update_message_request: UpdateMessageRequest = update_message_request
 
     def message_id(self, message_id: str) -> "UpdateMessageRequestBuilder":

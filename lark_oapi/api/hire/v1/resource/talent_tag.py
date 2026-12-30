@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.list_talent_tag_request import ListTalentTagRequest
+
 from ..model.list_talent_tag_response import ListTalentTagResponse
 
 

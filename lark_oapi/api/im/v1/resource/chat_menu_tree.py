@@ -10,12 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_chat_menu_tree_request import CreateChatMenuTreeRequest
+
 from ..model.create_chat_menu_tree_response import CreateChatMenuTreeResponse
+
 from ..model.delete_chat_menu_tree_request import DeleteChatMenuTreeRequest
+
 from ..model.delete_chat_menu_tree_response import DeleteChatMenuTreeResponse
+
 from ..model.get_chat_menu_tree_request import GetChatMenuTreeRequest
+
 from ..model.get_chat_menu_tree_response import GetChatMenuTreeResponse
+
 from ..model.sort_chat_menu_tree_request import SortChatMenuTreeRequest
+
 from ..model.sort_chat_menu_tree_response import SortChatMenuTreeResponse
 
 

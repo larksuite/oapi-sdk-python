@@ -10,12 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.copy_app_request import CopyAppRequest
+
 from ..model.copy_app_response import CopyAppResponse
+
 from ..model.create_app_request import CreateAppRequest
+
 from ..model.create_app_response import CreateAppResponse
+
 from ..model.get_app_request import GetAppRequest
+
 from ..model.get_app_response import GetAppResponse
+
 from ..model.update_app_request import UpdateAppRequest
+
 from ..model.update_app_response import UpdateAppResponse
 
 

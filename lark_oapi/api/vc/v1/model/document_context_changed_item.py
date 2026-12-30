@@ -7,6 +7,9 @@ from .share_doc import ShareDoc
 from .comment_focus import CommentFocus
 from .section_location import SectionLocation
 from .element_preview import ElementPreview
+from .document_position import DocumentPosition
+from .subscription_bitable_context import SubscriptionBitableContext
+from .subscription_sheet_context import SubscriptionSheetContext
 
 
 class DocumentContextChangedItem(object):
@@ -18,6 +21,9 @@ class DocumentContextChangedItem(object):
         "comment_focus": CommentFocus,
         "section_location": SectionLocation,
         "element_preview": ElementPreview,
+        "position": DocumentPosition,
+        "bitable_context": SubscriptionBitableContext,
+        "sheet_context": SubscriptionSheetContext,
     }
 
     def __init__(self, d=None):
@@ -28,6 +34,9 @@ class DocumentContextChangedItem(object):
         self.comment_focus: Optional[CommentFocus] = None
         self.section_location: Optional[SectionLocation] = None
         self.element_preview: Optional[ElementPreview] = None
+        self.position: Optional[DocumentPosition] = None
+        self.bitable_context: Optional[SubscriptionBitableContext] = None
+        self.sheet_context: Optional[SubscriptionSheetContext] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -73,6 +82,24 @@ class DocumentContextChangedItemBuilder(object):
         self, element_preview: ElementPreview
     ) -> "DocumentContextChangedItemBuilder":
         self._document_context_changed_item.element_preview = element_preview
+        return self
+
+    def position(
+        self, position: DocumentPosition
+    ) -> "DocumentContextChangedItemBuilder":
+        self._document_context_changed_item.position = position
+        return self
+
+    def bitable_context(
+        self, bitable_context: SubscriptionBitableContext
+    ) -> "DocumentContextChangedItemBuilder":
+        self._document_context_changed_item.bitable_context = bitable_context
+        return self
+
+    def sheet_context(
+        self, sheet_context: SubscriptionSheetContext
+    ) -> "DocumentContextChangedItemBuilder":
+        self._document_context_changed_item.sheet_context = sheet_context
         return self
 
     def build(self) -> "DocumentContextChangedItem":

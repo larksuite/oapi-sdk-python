@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.bot_time_sentive_feed_card_request import BotTimeSentiveFeedCardRequest
+
 from ..model.bot_time_sentive_feed_card_response import BotTimeSentiveFeedCardResponse
+
 from ..model.patch_feed_card_request import PatchFeedCardRequest
+
 from ..model.patch_feed_card_response import PatchFeedCardResponse
 
 

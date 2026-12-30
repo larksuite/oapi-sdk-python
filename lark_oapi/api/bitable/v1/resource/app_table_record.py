@@ -12,34 +12,53 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_create_app_table_record_request import (
     BatchCreateAppTableRecordRequest,
 )
+
 from ..model.batch_create_app_table_record_response import (
     BatchCreateAppTableRecordResponse,
 )
+
 from ..model.batch_delete_app_table_record_request import (
     BatchDeleteAppTableRecordRequest,
 )
+
 from ..model.batch_delete_app_table_record_response import (
     BatchDeleteAppTableRecordResponse,
 )
+
 from ..model.batch_get_app_table_record_request import BatchGetAppTableRecordRequest
+
 from ..model.batch_get_app_table_record_response import BatchGetAppTableRecordResponse
+
 from ..model.batch_update_app_table_record_request import (
     BatchUpdateAppTableRecordRequest,
 )
+
 from ..model.batch_update_app_table_record_response import (
     BatchUpdateAppTableRecordResponse,
 )
+
 from ..model.create_app_table_record_request import CreateAppTableRecordRequest
+
 from ..model.create_app_table_record_response import CreateAppTableRecordResponse
+
 from ..model.delete_app_table_record_request import DeleteAppTableRecordRequest
+
 from ..model.delete_app_table_record_response import DeleteAppTableRecordResponse
+
 from ..model.get_app_table_record_request import GetAppTableRecordRequest
+
 from ..model.get_app_table_record_response import GetAppTableRecordResponse
+
 from ..model.list_app_table_record_request import ListAppTableRecordRequest
+
 from ..model.list_app_table_record_response import ListAppTableRecordResponse
+
 from ..model.search_app_table_record_request import SearchAppTableRecordRequest
+
 from ..model.search_app_table_record_response import SearchAppTableRecordResponse
+
 from ..model.update_app_table_record_request import UpdateAppTableRecordRequest
+
 from ..model.update_app_table_record_response import UpdateAppTableRecordResponse
 
 

@@ -12,6 +12,7 @@ class MentionEvent(object):
         "mentioned_type": str,
         "name": str,
         "tenant_key": str,
+        "is_agent": bool,
     }
 
     def __init__(self, d=None):
@@ -20,6 +21,7 @@ class MentionEvent(object):
         self.mentioned_type: Optional[str] = None
         self.name: Optional[str] = None
         self.tenant_key: Optional[str] = None
+        self.is_agent: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -49,6 +51,10 @@ class MentionEventBuilder(object):
 
     def tenant_key(self, tenant_key: str) -> "MentionEventBuilder":
         self._mention_event.tenant_key = tenant_key
+        return self
+
+    def is_agent(self, is_agent: bool) -> "MentionEventBuilder":
+        self._mention_event.is_agent = is_agent
         return self
 
     def build(self) -> "MentionEvent":

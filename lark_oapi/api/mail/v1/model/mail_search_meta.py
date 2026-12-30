@@ -12,6 +12,7 @@ class MailSearchMeta(object):
         "create_time": str,
         "message_biz_id": str,
         "from_": MailAddress,
+        "app_link": str,
     }
 
     def __init__(self, d=None):
@@ -20,6 +21,7 @@ class MailSearchMeta(object):
         self.create_time: Optional[str] = None
         self.message_biz_id: Optional[str] = None
         self.from_: Optional[MailAddress] = None
+        self.app_link: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -49,6 +51,10 @@ class MailSearchMetaBuilder(object):
 
     def from_(self, from_: MailAddress) -> "MailSearchMetaBuilder":
         self._mail_search_meta.from_ = from_
+        return self
+
+    def app_link(self, app_link: str) -> "MailSearchMetaBuilder":
+        self._mail_search_meta.app_link = app_link
         return self
 
     def build(self) -> "MailSearchMeta":

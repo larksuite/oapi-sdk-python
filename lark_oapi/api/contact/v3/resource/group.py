@@ -10,16 +10,27 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_group_request import CreateGroupRequest
+
 from ..model.create_group_response import CreateGroupResponse
+
 from ..model.delete_group_request import DeleteGroupRequest
+
 from ..model.delete_group_response import DeleteGroupResponse
+
 from ..model.get_group_request import GetGroupRequest
+
 from ..model.get_group_response import GetGroupResponse
+
 from ..model.member_belong_group_request import MemberBelongGroupRequest
+
 from ..model.member_belong_group_response import MemberBelongGroupResponse
+
 from ..model.patch_group_request import PatchGroupRequest
+
 from ..model.patch_group_response import PatchGroupResponse
+
 from ..model.simplelist_group_request import SimplelistGroupRequest
+
 from ..model.simplelist_group_response import SimplelistGroupResponse
 
 

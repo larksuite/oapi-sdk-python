@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.list_resume_source_request import ListResumeSourceRequest
+
 from ..model.list_resume_source_response import ListResumeSourceResponse
 
 

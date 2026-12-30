@@ -14,6 +14,7 @@ class InitiatedInstanceRequest(BaseRequest):
         self.definition_code: Optional[str] = None
         self.start_timestamp: Optional[int] = None
         self.end_timestamp: Optional[int] = None
+        self.keyword: Optional[str] = None
         self.user_id_type: Optional[str] = None
 
     @staticmethod
@@ -63,6 +64,11 @@ class InitiatedInstanceRequestBuilder(object):
     def end_timestamp(self, end_timestamp: int) -> "InitiatedInstanceRequestBuilder":
         self._initiated_instance_request.end_timestamp = end_timestamp
         self._initiated_instance_request.add_query("end_timestamp", end_timestamp)
+        return self
+
+    def keyword(self, keyword: str) -> "InitiatedInstanceRequestBuilder":
+        self._initiated_instance_request.keyword = keyword
+        self._initiated_instance_request.add_query("keyword", keyword)
         return self
 
     def user_id_type(self, user_id_type: str) -> "InitiatedInstanceRequestBuilder":

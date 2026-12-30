@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.recognize_train_invoice_request import RecognizeTrainInvoiceRequest
+
 from ..model.recognize_train_invoice_response import RecognizeTrainInvoiceResponse
 
 

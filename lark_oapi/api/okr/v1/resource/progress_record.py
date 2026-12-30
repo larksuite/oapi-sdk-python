@@ -10,12 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_progress_record_request import CreateProgressRecordRequest
+
 from ..model.create_progress_record_response import CreateProgressRecordResponse
+
 from ..model.delete_progress_record_request import DeleteProgressRecordRequest
+
 from ..model.delete_progress_record_response import DeleteProgressRecordResponse
+
 from ..model.get_progress_record_request import GetProgressRecordRequest
+
 from ..model.get_progress_record_response import GetProgressRecordResponse
+
 from ..model.update_progress_record_request import UpdateProgressRecordRequest
+
 from ..model.update_progress_record_response import UpdateProgressRecordResponse
 
 

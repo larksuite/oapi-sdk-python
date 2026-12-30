@@ -10,6 +10,7 @@ class ListOkrObjectiveIndicatorRequest(BaseRequest):
         super().__init__()
         self.user_id_type: Optional[str] = None
         self.department_id_type: Optional[str] = None
+        self.prefer_draft: Optional[bool] = None
         self.objective_id: Optional[int] = None
 
     @staticmethod
@@ -49,6 +50,15 @@ class ListOkrObjectiveIndicatorRequestBuilder(object):
         )
         self._list_okr_objective_indicator_request.add_query(
             "department_id_type", department_id_type
+        )
+        return self
+
+    def prefer_draft(
+        self, prefer_draft: bool
+    ) -> "ListOkrObjectiveIndicatorRequestBuilder":
+        self._list_okr_objective_indicator_request.prefer_draft = prefer_draft
+        self._list_okr_objective_indicator_request.add_query(
+            "prefer_draft", prefer_draft
         )
         return self
 

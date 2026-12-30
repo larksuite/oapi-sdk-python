@@ -10,34 +10,55 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_calendar_event_request import CreateCalendarEventRequest
+
 from ..model.create_calendar_event_response import CreateCalendarEventResponse
+
 from ..model.delete_calendar_event_request import DeleteCalendarEventRequest
+
 from ..model.delete_calendar_event_response import DeleteCalendarEventResponse
+
 from ..model.get_calendar_event_request import GetCalendarEventRequest
+
 from ..model.get_calendar_event_response import GetCalendarEventResponse
+
 from ..model.instance_view_calendar_event_request import (
     InstanceViewCalendarEventRequest,
 )
+
 from ..model.instance_view_calendar_event_response import (
     InstanceViewCalendarEventResponse,
 )
+
 from ..model.instances_calendar_event_request import InstancesCalendarEventRequest
+
 from ..model.instances_calendar_event_response import InstancesCalendarEventResponse
+
 from ..model.list_calendar_event_request import ListCalendarEventRequest
+
 from ..model.list_calendar_event_response import ListCalendarEventResponse
+
 from ..model.patch_calendar_event_request import PatchCalendarEventRequest
+
 from ..model.patch_calendar_event_response import PatchCalendarEventResponse
+
 from ..model.reply_calendar_event_request import ReplyCalendarEventRequest
+
 from ..model.reply_calendar_event_response import ReplyCalendarEventResponse
+
 from ..model.search_calendar_event_request import SearchCalendarEventRequest
+
 from ..model.search_calendar_event_response import SearchCalendarEventResponse
+
 from ..model.subscription_calendar_event_request import SubscriptionCalendarEventRequest
+
 from ..model.subscription_calendar_event_response import (
     SubscriptionCalendarEventResponse,
 )
+
 from ..model.unsubscription_calendar_event_request import (
     UnsubscriptionCalendarEventRequest,
 )
+
 from ..model.unsubscription_calendar_event_response import (
     UnsubscriptionCalendarEventResponse,
 )

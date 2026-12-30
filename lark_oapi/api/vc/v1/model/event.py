@@ -2,7 +2,7 @@
 
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
-from .meeting_activity_item import MeetingActivityItem
+from .meeting_activity_item_query import MeetingActivityItemQuery
 
 
 class Event(object):
@@ -10,14 +10,14 @@ class Event(object):
         "event_id": str,
         "event_type": str,
         "event_time": str,
-        "payload": MeetingActivityItem,
+        "payload": MeetingActivityItemQuery,
     }
 
     def __init__(self, d=None):
         self.event_id: Optional[str] = None
         self.event_type: Optional[str] = None
         self.event_time: Optional[str] = None
-        self.payload: Optional[MeetingActivityItem] = None
+        self.payload: Optional[MeetingActivityItemQuery] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -41,7 +41,7 @@ class EventBuilder(object):
         self._event.event_time = event_time
         return self
 
-    def payload(self, payload: MeetingActivityItem) -> "EventBuilder":
+    def payload(self, payload: MeetingActivityItemQuery) -> "EventBuilder":
         self._event.payload = payload
         return self
 

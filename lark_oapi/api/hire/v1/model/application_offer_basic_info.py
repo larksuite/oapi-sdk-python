@@ -11,6 +11,22 @@ from .base_address import BaseAddress
 from .base_address import BaseAddress
 from .application_offer_custom_value import ApplicationOfferCustomValue
 from .master_location_address_info import MasterLocationAddressInfo
+from .basic_department_info import BasicDepartmentInfo
+from .job_user_info import JobUserInfo
+from .job_user_info import JobUserInfo
+from .job_user_info import JobUserInfo
+from .id_name_object import IdNameObject
+from .id_name_object import IdNameObject
+from .id_name_object import IdNameObject
+from .id_name_object import IdNameObject
+from .id_name_object import IdNameObject
+from .offer_cost_center_allocation import OfferCostCenterAllocation
+from .id_name_object import IdNameObject
+from .id_name_object import IdNameObject
+from .id_name_object import IdNameObject
+from .offer_workforce_city import OfferWorkforceCity
+from .offer_workforce_city import OfferWorkforceCity
+from .offer_nationality import OfferNationality
 
 
 class ApplicationOfferBasicInfo(object):
@@ -40,6 +56,29 @@ class ApplicationOfferBasicInfo(object):
         "job_grade_id": str,
         "common_attachment_id_list": List[str],
         "pathway_id": str,
+        "department": BasicDepartmentInfo,
+        "owner": JobUserInfo,
+        "creator": JobUserInfo,
+        "leader": JobUserInfo,
+        "position": IdNameObject,
+        "employment_job": IdNameObject,
+        "employee_subtype": IdNameObject,
+        "job_grade": IdNameObject,
+        "pathway": IdNameObject,
+        "company_main_body_id": str,
+        "employee_subtype_id": str,
+        "contract_type_id": str,
+        "contract_term_type_id": str,
+        "social_security_city_id": str,
+        "provident_fund_city_id": str,
+        "cost_centers": List[OfferCostCenterAllocation],
+        "nationality_code": str,
+        "company_main_body": IdNameObject,
+        "contract_type": IdNameObject,
+        "contract_term_type": IdNameObject,
+        "social_security_city": OfferWorkforceCity,
+        "provident_fund_city": OfferWorkforceCity,
+        "nationality": OfferNationality,
     }
 
     def __init__(self, d=None):
@@ -68,6 +107,29 @@ class ApplicationOfferBasicInfo(object):
         self.job_grade_id: Optional[str] = None
         self.common_attachment_id_list: Optional[List[str]] = None
         self.pathway_id: Optional[str] = None
+        self.department: Optional[BasicDepartmentInfo] = None
+        self.owner: Optional[JobUserInfo] = None
+        self.creator: Optional[JobUserInfo] = None
+        self.leader: Optional[JobUserInfo] = None
+        self.position: Optional[IdNameObject] = None
+        self.employment_job: Optional[IdNameObject] = None
+        self.employee_subtype: Optional[IdNameObject] = None
+        self.job_grade: Optional[IdNameObject] = None
+        self.pathway: Optional[IdNameObject] = None
+        self.company_main_body_id: Optional[str] = None
+        self.employee_subtype_id: Optional[str] = None
+        self.contract_type_id: Optional[str] = None
+        self.contract_term_type_id: Optional[str] = None
+        self.social_security_city_id: Optional[str] = None
+        self.provident_fund_city_id: Optional[str] = None
+        self.cost_centers: Optional[List[OfferCostCenterAllocation]] = None
+        self.nationality_code: Optional[str] = None
+        self.company_main_body: Optional[IdNameObject] = None
+        self.contract_type: Optional[IdNameObject] = None
+        self.contract_term_type: Optional[IdNameObject] = None
+        self.social_security_city: Optional[OfferWorkforceCity] = None
+        self.provident_fund_city: Optional[OfferWorkforceCity] = None
+        self.nationality: Optional[OfferNationality] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -203,6 +265,136 @@ class ApplicationOfferBasicInfoBuilder(object):
 
     def pathway_id(self, pathway_id: str) -> "ApplicationOfferBasicInfoBuilder":
         self._application_offer_basic_info.pathway_id = pathway_id
+        return self
+
+    def department(
+        self, department: BasicDepartmentInfo
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.department = department
+        return self
+
+    def owner(self, owner: JobUserInfo) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.owner = owner
+        return self
+
+    def creator(self, creator: JobUserInfo) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.creator = creator
+        return self
+
+    def leader(self, leader: JobUserInfo) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.leader = leader
+        return self
+
+    def position(self, position: IdNameObject) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.position = position
+        return self
+
+    def employment_job(
+        self, employment_job: IdNameObject
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.employment_job = employment_job
+        return self
+
+    def employee_subtype(
+        self, employee_subtype: IdNameObject
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.employee_subtype = employee_subtype
+        return self
+
+    def job_grade(self, job_grade: IdNameObject) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.job_grade = job_grade
+        return self
+
+    def pathway(self, pathway: IdNameObject) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.pathway = pathway
+        return self
+
+    def company_main_body_id(
+        self, company_main_body_id: str
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.company_main_body_id = company_main_body_id
+        return self
+
+    def employee_subtype_id(
+        self, employee_subtype_id: str
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.employee_subtype_id = employee_subtype_id
+        return self
+
+    def contract_type_id(
+        self, contract_type_id: str
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.contract_type_id = contract_type_id
+        return self
+
+    def contract_term_type_id(
+        self, contract_term_type_id: str
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.contract_term_type_id = contract_term_type_id
+        return self
+
+    def social_security_city_id(
+        self, social_security_city_id: str
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.social_security_city_id = (
+            social_security_city_id
+        )
+        return self
+
+    def provident_fund_city_id(
+        self, provident_fund_city_id: str
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.provident_fund_city_id = (
+            provident_fund_city_id
+        )
+        return self
+
+    def cost_centers(
+        self, cost_centers: List[OfferCostCenterAllocation]
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.cost_centers = cost_centers
+        return self
+
+    def nationality_code(
+        self, nationality_code: str
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.nationality_code = nationality_code
+        return self
+
+    def company_main_body(
+        self, company_main_body: IdNameObject
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.company_main_body = company_main_body
+        return self
+
+    def contract_type(
+        self, contract_type: IdNameObject
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.contract_type = contract_type
+        return self
+
+    def contract_term_type(
+        self, contract_term_type: IdNameObject
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.contract_term_type = contract_term_type
+        return self
+
+    def social_security_city(
+        self, social_security_city: OfferWorkforceCity
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.social_security_city = social_security_city
+        return self
+
+    def provident_fund_city(
+        self, provident_fund_city: OfferWorkforceCity
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.provident_fund_city = provident_fund_city
+        return self
+
+    def nationality(
+        self, nationality: OfferNationality
+    ) -> "ApplicationOfferBasicInfoBuilder":
+        self._application_offer_basic_info.nationality = nationality
         return self
 
     def build(self) -> "ApplicationOfferBasicInfo":

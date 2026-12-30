@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.search_test_request import SearchTestRequest
+
 from ..model.search_test_response import SearchTestResponse
 
 

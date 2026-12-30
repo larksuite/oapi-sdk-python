@@ -10,14 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_public_mailbox_alias_request import CreatePublicMailboxAliasRequest
+
 from ..model.create_public_mailbox_alias_response import (
     CreatePublicMailboxAliasResponse,
 )
+
 from ..model.delete_public_mailbox_alias_request import DeletePublicMailboxAliasRequest
+
 from ..model.delete_public_mailbox_alias_response import (
     DeletePublicMailboxAliasResponse,
 )
+
 from ..model.list_public_mailbox_alias_request import ListPublicMailboxAliasRequest
+
 from ..model.list_public_mailbox_alias_response import ListPublicMailboxAliasResponse
 
 

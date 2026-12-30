@@ -12,12 +12,15 @@ from requests_toolbelt import MultipartEncoder
 from ..model.import_additional_information_request import (
     ImportAdditionalInformationRequest,
 )
+
 from ..model.import_additional_information_response import (
     ImportAdditionalInformationResponse,
 )
+
 from ..model.query_additional_information_request import (
     QueryAdditionalInformationRequest,
 )
+
 from ..model.query_additional_information_response import (
     QueryAdditionalInformationResponse,
 )

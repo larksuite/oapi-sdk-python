@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.batch_freebusy_request import BatchFreebusyRequest
+
 from ..model.batch_freebusy_response import BatchFreebusyResponse
+
 from ..model.list_freebusy_request import ListFreebusyRequest
+
 from ..model.list_freebusy_response import ListFreebusyResponse
 
 

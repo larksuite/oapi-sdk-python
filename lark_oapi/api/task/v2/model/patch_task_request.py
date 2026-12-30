@@ -23,7 +23,7 @@ class PatchTaskRequestBuilder(object):
         patch_task_request = PatchTaskRequest()
         patch_task_request.http_method = HttpMethod.PATCH
         patch_task_request.uri = "/open-apis/task/v2/tasks/:task_guid"
-        patch_task_request.token_types = {AccessTokenType.TENANT, AccessTokenType.USER}
+        patch_task_request.token_types = {AccessTokenType.USER, AccessTokenType.TENANT}
         self._patch_task_request: PatchTaskRequest = patch_task_request
 
     def user_id_type(self, user_id_type: str) -> "PatchTaskRequestBuilder":

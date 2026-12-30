@@ -9,12 +9,18 @@ class Freebusy(object):
         "start_time": str,
         "end_time": str,
         "rsvp_status": str,
+        "is_timeoff": bool,
+        "summary": str,
+        "event_id": str,
     }
 
     def __init__(self, d=None):
         self.start_time: Optional[str] = None
         self.end_time: Optional[str] = None
         self.rsvp_status: Optional[str] = None
+        self.is_timeoff: Optional[bool] = None
+        self.summary: Optional[str] = None
+        self.event_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -36,6 +42,18 @@ class FreebusyBuilder(object):
 
     def rsvp_status(self, rsvp_status: str) -> "FreebusyBuilder":
         self._freebusy.rsvp_status = rsvp_status
+        return self
+
+    def is_timeoff(self, is_timeoff: bool) -> "FreebusyBuilder":
+        self._freebusy.is_timeoff = is_timeoff
+        return self
+
+    def summary(self, summary: str) -> "FreebusyBuilder":
+        self._freebusy.summary = summary
+        return self
+
+    def event_id(self, event_id: str) -> "FreebusyBuilder":
+        self._freebusy.event_id = event_id
         return self
 
     def build(self) -> "Freebusy":

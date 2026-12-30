@@ -12,22 +12,31 @@ from requests_toolbelt import MultipartEncoder
 from ..model.add_role_assign_authorization_request import (
     AddRoleAssignAuthorizationRequest,
 )
+
 from ..model.add_role_assign_authorization_response import (
     AddRoleAssignAuthorizationResponse,
 )
+
 from ..model.get_by_param_authorization_request import GetByParamAuthorizationRequest
+
 from ..model.get_by_param_authorization_response import GetByParamAuthorizationResponse
+
 from ..model.query_authorization_request import QueryAuthorizationRequest
+
 from ..model.query_authorization_response import QueryAuthorizationResponse
+
 from ..model.remove_role_assign_authorization_request import (
     RemoveRoleAssignAuthorizationRequest,
 )
+
 from ..model.remove_role_assign_authorization_response import (
     RemoveRoleAssignAuthorizationResponse,
 )
+
 from ..model.update_role_assign_authorization_request import (
     UpdateRoleAssignAuthorizationRequest,
 )
+
 from ..model.update_role_assign_authorization_response import (
     UpdateRoleAssignAuthorizationResponse,
 )

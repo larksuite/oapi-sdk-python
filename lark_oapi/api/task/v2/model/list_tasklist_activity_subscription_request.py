@@ -27,8 +27,8 @@ class ListTasklistActivitySubscriptionRequestBuilder(object):
             "/open-apis/task/v2/tasklists/:tasklist_guid/activity_subscriptions"
         )
         list_tasklist_activity_subscription_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._list_tasklist_activity_subscription_request: ListTasklistActivitySubscriptionRequest = list_tasklist_activity_subscription_request
 

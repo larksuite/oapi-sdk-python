@@ -10,12 +10,14 @@ class PatchOkrKeyResultRequestBody(object):
         "content": ContentBlock,
         "score": float,
         "deadline": int,
+        "apply_to_draft": bool,
     }
 
     def __init__(self, d=None):
         self.content: Optional[ContentBlock] = None
         self.score: Optional[float] = None
         self.deadline: Optional[int] = None
+        self.apply_to_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -37,6 +39,12 @@ class PatchOkrKeyResultRequestBodyBuilder(object):
 
     def deadline(self, deadline: int) -> "PatchOkrKeyResultRequestBodyBuilder":
         self._patch_okr_key_result_request_body.deadline = deadline
+        return self
+
+    def apply_to_draft(
+        self, apply_to_draft: bool
+    ) -> "PatchOkrKeyResultRequestBodyBuilder":
+        self._patch_okr_key_result_request_body.apply_to_draft = apply_to_draft
         return self
 
     def build(self) -> "PatchOkrKeyResultRequestBody":

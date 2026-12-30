@@ -15,6 +15,7 @@ class UpdateProgressEcoBackgroundCheckRequestBody(object):
         "result": str,
         "operator_role": int,
         "report_file_list": List[EcoBackgroundCheckReportFile],
+        "information_disclosure": List[str],
     }
 
     def __init__(self, d=None):
@@ -26,6 +27,7 @@ class UpdateProgressEcoBackgroundCheckRequestBody(object):
         self.result: Optional[str] = None
         self.operator_role: Optional[int] = None
         self.report_file_list: Optional[List[EcoBackgroundCheckReportFile]] = None
+        self.information_disclosure: Optional[List[str]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -93,6 +95,12 @@ class UpdateProgressEcoBackgroundCheckRequestBodyBuilder(object):
         self._update_progress_eco_background_check_request_body.report_file_list = (
             report_file_list
         )
+        return self
+
+    def information_disclosure(
+        self, information_disclosure: List[str]
+    ) -> "UpdateProgressEcoBackgroundCheckRequestBodyBuilder":
+        self._update_progress_eco_background_check_request_body.information_disclosure = information_disclosure
         return self
 
     def build(self) -> "UpdateProgressEcoBackgroundCheckRequestBody":

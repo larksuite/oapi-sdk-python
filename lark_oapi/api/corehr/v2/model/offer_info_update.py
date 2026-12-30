@@ -80,6 +80,7 @@ class OfferInfoUpdate(object):
         "cost_allocation": CostAllocation,
         "reuse_feishu_account": str,
         "reused_feishu_account_id": str,
+        "probation_unit": str,
     }
 
     def __init__(self, d=None):
@@ -145,6 +146,7 @@ class OfferInfoUpdate(object):
         self.cost_allocation: Optional[CostAllocation] = None
         self.reuse_feishu_account: Optional[str] = None
         self.reused_feishu_account_id: Optional[str] = None
+        self.probation_unit: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -447,6 +449,10 @@ class OfferInfoUpdateBuilder(object):
         self, reused_feishu_account_id: str
     ) -> "OfferInfoUpdateBuilder":
         self._offer_info_update.reused_feishu_account_id = reused_feishu_account_id
+        return self
+
+    def probation_unit(self, probation_unit: str) -> "OfferInfoUpdateBuilder":
+        self._offer_info_update.probation_unit = probation_unit
         return self
 
     def build(self) -> "OfferInfoUpdate":

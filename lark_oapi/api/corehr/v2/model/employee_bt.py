@@ -24,6 +24,7 @@ from .enum import Enum
 from .enum import Enum
 from .hrbp_info import HrbpInfo
 from .landing_plan import LandingPlan
+from .basic_employee import BasicEmployee
 
 
 class EmployeeBt(object):
@@ -105,6 +106,9 @@ class EmployeeBt(object):
         "company_talent_pool_ids": List[str],
         "landing_plan": LandingPlan,
         "all_position_ids": List[str],
+        "whether_to_pay_social_security_elsewhere": bool,
+        "dotted_line_manager_id_list": List[str],
+        "dotted_line_managers": List[BasicEmployee],
     }
 
     def __init__(self, d=None):
@@ -187,6 +191,9 @@ class EmployeeBt(object):
         self.company_talent_pool_ids: Optional[List[str]] = None
         self.landing_plan: Optional[LandingPlan] = None
         self.all_position_ids: Optional[List[str]] = None
+        self.whether_to_pay_social_security_elsewhere: Optional[bool] = None
+        self.dotted_line_manager_id_list: Optional[List[str]] = None
+        self.dotted_line_managers: Optional[List[BasicEmployee]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -542,6 +549,26 @@ class EmployeeBtBuilder(object):
 
     def all_position_ids(self, all_position_ids: List[str]) -> "EmployeeBtBuilder":
         self._employee_bt.all_position_ids = all_position_ids
+        return self
+
+    def whether_to_pay_social_security_elsewhere(
+        self, whether_to_pay_social_security_elsewhere: bool
+    ) -> "EmployeeBtBuilder":
+        self._employee_bt.whether_to_pay_social_security_elsewhere = (
+            whether_to_pay_social_security_elsewhere
+        )
+        return self
+
+    def dotted_line_manager_id_list(
+        self, dotted_line_manager_id_list: List[str]
+    ) -> "EmployeeBtBuilder":
+        self._employee_bt.dotted_line_manager_id_list = dotted_line_manager_id_list
+        return self
+
+    def dotted_line_managers(
+        self, dotted_line_managers: List[BasicEmployee]
+    ) -> "EmployeeBtBuilder":
+        self._employee_bt.dotted_line_managers = dotted_line_managers
         return self
 
     def build(self) -> "EmployeeBt":

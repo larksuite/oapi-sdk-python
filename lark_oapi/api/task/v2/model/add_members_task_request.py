@@ -24,8 +24,8 @@ class AddMembersTaskRequestBuilder(object):
         add_members_task_request.http_method = HttpMethod.POST
         add_members_task_request.uri = "/open-apis/task/v2/tasks/:task_guid/add_members"
         add_members_task_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._add_members_task_request: AddMembersTaskRequest = add_members_task_request
 

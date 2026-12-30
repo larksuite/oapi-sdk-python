@@ -12,12 +12,15 @@ from requests_toolbelt import MultipartEncoder
 from ..model.check_white_black_list_application_visibility_request import (
     CheckWhiteBlackListApplicationVisibilityRequest,
 )
+
 from ..model.check_white_black_list_application_visibility_response import (
     CheckWhiteBlackListApplicationVisibilityResponse,
 )
+
 from ..model.patch_application_visibility_request import (
     PatchApplicationVisibilityRequest,
 )
+
 from ..model.patch_application_visibility_response import (
     PatchApplicationVisibilityResponse,
 )

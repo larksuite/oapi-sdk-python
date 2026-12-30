@@ -17,6 +17,7 @@ class ListSignatureFileRequest(BaseRequest):
         self.user_id_type: Optional[str] = None
         self.template_ids: Optional[str] = None
         self.select_sign_url: Optional[bool] = None
+        self.select_using_fields: Optional[bool] = None
 
     @staticmethod
     def builder() -> "ListSignatureFileRequestBuilder":
@@ -88,6 +89,15 @@ class ListSignatureFileRequestBuilder(object):
     ) -> "ListSignatureFileRequestBuilder":
         self._list_signature_file_request.select_sign_url = select_sign_url
         self._list_signature_file_request.add_query("select_sign_url", select_sign_url)
+        return self
+
+    def select_using_fields(
+        self, select_using_fields: bool
+    ) -> "ListSignatureFileRequestBuilder":
+        self._list_signature_file_request.select_using_fields = select_using_fields
+        self._list_signature_file_request.add_query(
+            "select_using_fields", select_using_fields
+        )
         return self
 
     def build(self) -> ListSignatureFileRequest:

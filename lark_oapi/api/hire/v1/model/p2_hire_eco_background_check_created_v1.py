@@ -24,6 +24,9 @@ class P2HireEcoBackgroundCheckCreatedV1Data(object):
         "candidate_info": EcoBackgroundCheckCreateEventCandidateInfo,
         "client_contact_info": EcoBackgroundCheckCreateEventContactInfo,
         "custom_field_list": List[EcoBackgroundCheckCreateEventCustomKv],
+        "expected_entry_time": int,
+        "attachment_resume_id": str,
+        "office_location_code": str,
     }
 
     def __init__(self, d=None):
@@ -39,6 +42,9 @@ class P2HireEcoBackgroundCheckCreatedV1Data(object):
         self.custom_field_list: Optional[
             List[EcoBackgroundCheckCreateEventCustomKv]
         ] = None
+        self.expected_entry_time: Optional[int] = None
+        self.attachment_resume_id: Optional[str] = None
+        self.office_location_code: Optional[str] = None
         init(self, d, self._types)
 
 

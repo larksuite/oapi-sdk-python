@@ -11,6 +11,7 @@ class FindByDepartmentUserRequest(BaseRequest):
         self.user_id_type: Optional[str] = None
         self.department_id_type: Optional[str] = None
         self.department_id: Optional[str] = None
+        self.with_agent: Optional[bool] = None
         self.page_size: Optional[int] = None
         self.page_token: Optional[str] = None
 
@@ -51,6 +52,11 @@ class FindByDepartmentUserRequestBuilder(object):
     def department_id(self, department_id: str) -> "FindByDepartmentUserRequestBuilder":
         self._find_by_department_user_request.department_id = department_id
         self._find_by_department_user_request.add_query("department_id", department_id)
+        return self
+
+    def with_agent(self, with_agent: bool) -> "FindByDepartmentUserRequestBuilder":
+        self._find_by_department_user_request.with_agent = with_agent
+        self._find_by_department_user_request.add_query("with_agent", with_agent)
         return self
 
     def page_size(self, page_size: int) -> "FindByDepartmentUserRequestBuilder":

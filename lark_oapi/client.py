@@ -31,6 +31,7 @@ from .api.cardkit.service import CardkitService
 from .api.compensation.service import CompensationService
 from .api.contact.service import ContactService
 from .api.corehr.service import CorehrService
+from .api.coworker.service import CoworkerService
 from .api.directory.service import DirectoryService
 from .api.docs.service import DocsService
 from .api.document_ai.service import DocumentAiService
@@ -123,6 +124,7 @@ class Client(object):
         self.compensation: Optional[CompensationService] = None
         self.contact: Optional[ContactService] = None
         self.corehr: Optional[CorehrService] = None
+        self.coworker: Optional[CoworkerService] = None
         self.directory: Optional[DirectoryService] = None
         self.docs: Optional[DocsService] = None
         self.document_ai: Optional[DocumentAiService] = None
@@ -321,6 +323,7 @@ class ClientBuilder(object):
         client.compensation = CompensationService(self._config)
         client.contact = ContactService(self._config)
         client.corehr = CorehrService(self._config)
+        client.coworker = CoworkerService(self._config)
         client.directory = DirectoryService(self._config)
         client.docs = DocsService(self._config)
         client.document_ai = DocumentAiService(self._config)

@@ -24,7 +24,10 @@ class SearchTasklistRequestBuilder(object):
         search_tasklist_request = SearchTasklistRequest()
         search_tasklist_request.http_method = HttpMethod.POST
         search_tasklist_request.uri = "/open-apis/task/v2/tasklists/search"
-        search_tasklist_request.token_types = {AccessTokenType.USER}
+        search_tasklist_request.token_types = {
+            AccessTokenType.USER,
+            AccessTokenType.TENANT,
+        }
         self._search_tasklist_request: SearchTasklistRequest = search_tasklist_request
 
     def page_size(self, page_size: int) -> "SearchTasklistRequestBuilder":

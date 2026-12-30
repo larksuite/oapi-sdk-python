@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.get_view_record_list_app_view_request import (
     GetViewRecordListAppViewRequest,
 )
+
 from ..model.get_view_record_list_app_view_response import (
     GetViewRecordListAppViewResponse,
 )

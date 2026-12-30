@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.list_signature_template_info_with_thumbnail_request import (
     ListSignatureTemplateInfoWithThumbnailRequest,
 )
+
 from ..model.list_signature_template_info_with_thumbnail_response import (
     ListSignatureTemplateInfoWithThumbnailResponse,
 )

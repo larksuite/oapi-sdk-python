@@ -10,12 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.add_assignee_approval_task_request import AddAssigneeApprovalTaskRequest
+
 from ..model.add_assignee_approval_task_response import AddAssigneeApprovalTaskResponse
+
 from ..model.agree_approval_task_request import AgreeApprovalTaskRequest
+
 from ..model.agree_approval_task_response import AgreeApprovalTaskResponse
+
 from ..model.reject_approval_task_request import RejectApprovalTaskRequest
+
 from ..model.reject_approval_task_response import RejectApprovalTaskResponse
+
 from ..model.transfer_approval_task_request import TransferApprovalTaskRequest
+
 from ..model.transfer_approval_task_response import TransferApprovalTaskResponse
 
 

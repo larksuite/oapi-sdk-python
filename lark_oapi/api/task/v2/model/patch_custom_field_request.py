@@ -26,8 +26,8 @@ class PatchCustomFieldRequestBuilder(object):
             "/open-apis/task/v2/custom_fields/:custom_field_guid"
         )
         patch_custom_field_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._patch_custom_field_request: PatchCustomFieldRequest = (
             patch_custom_field_request

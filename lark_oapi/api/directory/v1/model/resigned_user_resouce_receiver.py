@@ -18,6 +18,7 @@ class ResignedUserResouceReceiver(object):
         "minutes_acceptor_employee_id": str,
         "survey_acceptor_employee_id": str,
         "anycross_acceptor_employee_id": str,
+        "agent_employee_acceptor_employee_id": str,
     }
 
     def __init__(self, d=None):
@@ -33,6 +34,7 @@ class ResignedUserResouceReceiver(object):
         self.minutes_acceptor_employee_id: Optional[str] = None
         self.survey_acceptor_employee_id: Optional[str] = None
         self.anycross_acceptor_employee_id: Optional[str] = None
+        self.agent_employee_acceptor_employee_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -133,6 +135,14 @@ class ResignedUserResouceReceiverBuilder(object):
     ) -> "ResignedUserResouceReceiverBuilder":
         self._resigned_user_resouce_receiver.anycross_acceptor_employee_id = (
             anycross_acceptor_employee_id
+        )
+        return self
+
+    def agent_employee_acceptor_employee_id(
+        self, agent_employee_acceptor_employee_id: str
+    ) -> "ResignedUserResouceReceiverBuilder":
+        self._resigned_user_resouce_receiver.agent_employee_acceptor_employee_id = (
+            agent_employee_acceptor_employee_id
         )
         return self
 

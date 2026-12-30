@@ -13,6 +13,9 @@ from .background_check_custom_field_data_value import (
     BackgroundCheckCustomFieldDataValue,
 )
 from .background_check_item_info import BackgroundCheckItemInfo
+from .job_user_info import JobUserInfo
+from .code_name_object import CodeNameObject
+from .code_name_object import CodeNameObject
 
 
 class BackgroundCheckOrder(object):
@@ -40,6 +43,12 @@ class BackgroundCheckOrder(object):
         "geo": str,
         "location_code": str,
         "remark": str,
+        "expected_entry_time": int,
+        "attachment_resume_id": str,
+        "office_location_code": str,
+        "creator": JobUserInfo,
+        "location": CodeNameObject,
+        "office_location": CodeNameObject,
     }
 
     def __init__(self, d=None):
@@ -68,6 +77,12 @@ class BackgroundCheckOrder(object):
         self.geo: Optional[str] = None
         self.location_code: Optional[str] = None
         self.remark: Optional[str] = None
+        self.expected_entry_time: Optional[int] = None
+        self.attachment_resume_id: Optional[str] = None
+        self.office_location_code: Optional[str] = None
+        self.creator: Optional[JobUserInfo] = None
+        self.location: Optional[CodeNameObject] = None
+        self.office_location: Optional[CodeNameObject] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -189,6 +204,38 @@ class BackgroundCheckOrderBuilder(object):
 
     def remark(self, remark: str) -> "BackgroundCheckOrderBuilder":
         self._background_check_order.remark = remark
+        return self
+
+    def expected_entry_time(
+        self, expected_entry_time: int
+    ) -> "BackgroundCheckOrderBuilder":
+        self._background_check_order.expected_entry_time = expected_entry_time
+        return self
+
+    def attachment_resume_id(
+        self, attachment_resume_id: str
+    ) -> "BackgroundCheckOrderBuilder":
+        self._background_check_order.attachment_resume_id = attachment_resume_id
+        return self
+
+    def office_location_code(
+        self, office_location_code: str
+    ) -> "BackgroundCheckOrderBuilder":
+        self._background_check_order.office_location_code = office_location_code
+        return self
+
+    def creator(self, creator: JobUserInfo) -> "BackgroundCheckOrderBuilder":
+        self._background_check_order.creator = creator
+        return self
+
+    def location(self, location: CodeNameObject) -> "BackgroundCheckOrderBuilder":
+        self._background_check_order.location = location
+        return self
+
+    def office_location(
+        self, office_location: CodeNameObject
+    ) -> "BackgroundCheckOrderBuilder":
+        self._background_check_order.office_location = office_location
         return self
 
     def build(self) -> "BackgroundCheckOrder":

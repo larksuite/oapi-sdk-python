@@ -10,6 +10,7 @@ class ListMember(object):
         "member_id": str,
         "name": str,
         "tenant_key": str,
+        "is_agent": bool,
     }
 
     def __init__(self, d=None):
@@ -17,6 +18,7 @@ class ListMember(object):
         self.member_id: Optional[str] = None
         self.name: Optional[str] = None
         self.tenant_key: Optional[str] = None
+        self.is_agent: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -42,6 +44,10 @@ class ListMemberBuilder(object):
 
     def tenant_key(self, tenant_key: str) -> "ListMemberBuilder":
         self._list_member.tenant_key = tenant_key
+        return self
+
+    def is_agent(self, is_agent: bool) -> "ListMemberBuilder":
+        self._list_member.is_agent = is_agent
         return self
 
     def build(self) -> "ListMember":

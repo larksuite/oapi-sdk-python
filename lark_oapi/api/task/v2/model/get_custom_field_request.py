@@ -24,8 +24,8 @@ class GetCustomFieldRequestBuilder(object):
             "/open-apis/task/v2/custom_fields/:custom_field_guid"
         )
         get_custom_field_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._get_custom_field_request: GetCustomFieldRequest = get_custom_field_request
 

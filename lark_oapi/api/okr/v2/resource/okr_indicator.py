@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.patch_okr_indicator_request import PatchOkrIndicatorRequest
+
 from ..model.patch_okr_indicator_response import PatchOkrIndicatorResponse
 
 

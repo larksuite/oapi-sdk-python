@@ -47,6 +47,7 @@ class JobData(object):
         "pathway_id": str,
         "job_data_reason": Enum,
         "work_calendar_id": str,
+        "social_security_city_china_only": str,
     }
 
     def __init__(self, d=None):
@@ -84,6 +85,7 @@ class JobData(object):
         self.pathway_id: Optional[str] = None
         self.job_data_reason: Optional[Enum] = None
         self.work_calendar_id: Optional[str] = None
+        self.social_security_city_china_only: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -241,6 +243,12 @@ class JobDataBuilder(object):
 
     def work_calendar_id(self, work_calendar_id: str) -> "JobDataBuilder":
         self._job_data.work_calendar_id = work_calendar_id
+        return self
+
+    def social_security_city_china_only(
+        self, social_security_city_china_only: str
+    ) -> "JobDataBuilder":
+        self._job_data.social_security_city_china_only = social_security_city_china_only
         return self
 
     def build(self) -> "JobData":

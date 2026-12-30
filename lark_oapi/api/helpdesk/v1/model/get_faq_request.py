@@ -8,6 +8,7 @@ from lark_oapi.core.enum import HttpMethod, AccessTokenType
 class GetFaqRequest(BaseRequest):
     def __init__(self) -> None:
         super().__init__()
+        self.helpdesk_id: Optional[str] = None
         self.id: Optional[str] = None
 
     @staticmethod
@@ -22,6 +23,11 @@ class GetFaqRequestBuilder(object):
         get_faq_request.uri = "/open-apis/helpdesk/v1/faqs/:id"
         get_faq_request.token_types = {AccessTokenType.TENANT}
         self._get_faq_request: GetFaqRequest = get_faq_request
+
+    def helpdesk_id(self, helpdesk_id: str) -> "GetFaqRequestBuilder":
+        self._get_faq_request.helpdesk_id = helpdesk_id
+        self._get_faq_request.add_query("helpdesk_id", helpdesk_id)
+        return self
 
     def id(self, id: str) -> "GetFaqRequestBuilder":
         self._get_faq_request.id = id

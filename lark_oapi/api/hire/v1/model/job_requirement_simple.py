@@ -2,6 +2,10 @@
 
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
+from .basic_department_info import BasicDepartmentInfo
+from .id_name_object import IdNameObject
+from .id_name_object import IdNameObject
+from .id_name_object import IdNameObject
 
 
 class JobRequirementSimple(object):
@@ -10,6 +14,10 @@ class JobRequirementSimple(object):
         "short_code": str,
         "name": str,
         "department_id": str,
+        "department": BasicDepartmentInfo,
+        "employment_job": IdNameObject,
+        "position": IdNameObject,
+        "employee_type": IdNameObject,
     }
 
     def __init__(self, d=None):
@@ -17,6 +25,10 @@ class JobRequirementSimple(object):
         self.short_code: Optional[str] = None
         self.name: Optional[str] = None
         self.department_id: Optional[str] = None
+        self.department: Optional[BasicDepartmentInfo] = None
+        self.employment_job: Optional[IdNameObject] = None
+        self.position: Optional[IdNameObject] = None
+        self.employee_type: Optional[IdNameObject] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -42,6 +54,28 @@ class JobRequirementSimpleBuilder(object):
 
     def department_id(self, department_id: str) -> "JobRequirementSimpleBuilder":
         self._job_requirement_simple.department_id = department_id
+        return self
+
+    def department(
+        self, department: BasicDepartmentInfo
+    ) -> "JobRequirementSimpleBuilder":
+        self._job_requirement_simple.department = department
+        return self
+
+    def employment_job(
+        self, employment_job: IdNameObject
+    ) -> "JobRequirementSimpleBuilder":
+        self._job_requirement_simple.employment_job = employment_job
+        return self
+
+    def position(self, position: IdNameObject) -> "JobRequirementSimpleBuilder":
+        self._job_requirement_simple.position = position
+        return self
+
+    def employee_type(
+        self, employee_type: IdNameObject
+    ) -> "JobRequirementSimpleBuilder":
+        self._job_requirement_simple.employee_type = employee_type
         return self
 
     def build(self) -> "JobRequirementSimple":

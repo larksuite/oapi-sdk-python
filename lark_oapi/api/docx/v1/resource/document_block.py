@@ -10,14 +10,21 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.batch_update_document_block_request import BatchUpdateDocumentBlockRequest
+
 from ..model.batch_update_document_block_response import (
     BatchUpdateDocumentBlockResponse,
 )
+
 from ..model.get_document_block_request import GetDocumentBlockRequest
+
 from ..model.get_document_block_response import GetDocumentBlockResponse
+
 from ..model.list_document_block_request import ListDocumentBlockRequest
+
 from ..model.list_document_block_response import ListDocumentBlockResponse
+
 from ..model.patch_document_block_request import PatchDocumentBlockRequest
+
 from ..model.patch_document_block_response import PatchDocumentBlockResponse
 
 

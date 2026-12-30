@@ -23,8 +23,8 @@ class DownloadAsImageWhiteboardRequestBuilder(object):
             "/open-apis/board/v1/whiteboards/:whiteboard_id/download_as_image"
         )
         download_as_image_whiteboard_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._download_as_image_whiteboard_request: DownloadAsImageWhiteboardRequest = (
             download_as_image_whiteboard_request

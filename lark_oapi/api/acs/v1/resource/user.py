@@ -10,10 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_user_request import GetUserRequest
+
 from ..model.get_user_response import GetUserResponse
+
 from ..model.list_user_request import ListUserRequest
+
 from ..model.list_user_response import ListUserResponse
+
 from ..model.patch_user_request import PatchUserRequest
+
 from ..model.patch_user_response import PatchUserResponse
 
 

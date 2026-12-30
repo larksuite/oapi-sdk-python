@@ -10,14 +10,23 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_contract_request import CreateContractRequest
+
 from ..model.create_contract_response import CreateContractResponse
+
 from ..model.delete_contract_request import DeleteContractRequest
+
 from ..model.delete_contract_response import DeleteContractResponse
+
 from ..model.get_contract_request import GetContractRequest
+
 from ..model.get_contract_response import GetContractResponse
+
 from ..model.list_contract_request import ListContractRequest
+
 from ..model.list_contract_response import ListContractResponse
+
 from ..model.patch_contract_request import PatchContractRequest
+
 from ..model.patch_contract_response import PatchContractResponse
 
 

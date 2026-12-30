@@ -9,6 +9,7 @@ from .signature_user_info import SignatureUserInfo
 from .signature_user_info import SignatureUserInfo
 from .signature_signatory_label import SignatureSignatoryLabel
 from .signature_template_region_info import SignatureTemplateRegionInfo
+from .enum import Enum
 
 
 class SignatureTemplateInfoWithThumbnail(object):
@@ -26,6 +27,7 @@ class SignatureTemplateInfoWithThumbnail(object):
         "template_code": str,
         "template_desc": str,
         "template_region_info": SignatureTemplateRegionInfo,
+        "template_source": Enum,
     }
 
     def __init__(self, d=None):
@@ -42,6 +44,7 @@ class SignatureTemplateInfoWithThumbnail(object):
         self.template_code: Optional[str] = None
         self.template_desc: Optional[str] = None
         self.template_region_info: Optional[SignatureTemplateRegionInfo] = None
+        self.template_source: Optional[Enum] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -125,6 +128,12 @@ class SignatureTemplateInfoWithThumbnailBuilder(object):
         self._signature_template_info_with_thumbnail.template_region_info = (
             template_region_info
         )
+        return self
+
+    def template_source(
+        self, template_source: Enum
+    ) -> "SignatureTemplateInfoWithThumbnailBuilder":
+        self._signature_template_info_with_thumbnail.template_source = template_source
         return self
 
     def build(self) -> "SignatureTemplateInfoWithThumbnail":

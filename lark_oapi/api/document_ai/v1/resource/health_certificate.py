@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.recognize_health_certificate_request import (
     RecognizeHealthCertificateRequest,
 )
+
 from ..model.recognize_health_certificate_response import (
     RecognizeHealthCertificateResponse,
 )

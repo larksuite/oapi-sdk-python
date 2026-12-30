@@ -7,10 +7,12 @@ from lark_oapi.core.construct import init
 class AuthPermissionMemberResponseBody(object):
     _types = {
         "auth_result": bool,
+        "owner_id": str,
     }
 
     def __init__(self, d=None):
         self.auth_result: Optional[bool] = None
+        self.owner_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -26,6 +28,10 @@ class AuthPermissionMemberResponseBodyBuilder(object):
         self, auth_result: bool
     ) -> "AuthPermissionMemberResponseBodyBuilder":
         self._auth_permission_member_response_body.auth_result = auth_result
+        return self
+
+    def owner_id(self, owner_id: str) -> "AuthPermissionMemberResponseBodyBuilder":
+        self._auth_permission_member_response_body.owner_id = owner_id
         return self
 
     def build(self) -> "AuthPermissionMemberResponseBody":

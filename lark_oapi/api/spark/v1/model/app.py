@@ -16,6 +16,13 @@ class App(object):
         "is_published": bool,
         "online_url": str,
         "meta_token": str,
+        "status": str,
+        "owner_id": str,
+        "creator_id": str,
+        "admin_ids": List[str],
+        "developer_ids": List[str],
+        "meta_doc_type": str,
+        "badge_status": str,
     }
 
     def __init__(self, d=None):
@@ -29,6 +36,13 @@ class App(object):
         self.is_published: Optional[bool] = None
         self.online_url: Optional[str] = None
         self.meta_token: Optional[str] = None
+        self.status: Optional[str] = None
+        self.owner_id: Optional[str] = None
+        self.creator_id: Optional[str] = None
+        self.admin_ids: Optional[List[str]] = None
+        self.developer_ids: Optional[List[str]] = None
+        self.meta_doc_type: Optional[str] = None
+        self.badge_status: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -78,6 +92,34 @@ class AppBuilder(object):
 
     def meta_token(self, meta_token: str) -> "AppBuilder":
         self._app.meta_token = meta_token
+        return self
+
+    def status(self, status: str) -> "AppBuilder":
+        self._app.status = status
+        return self
+
+    def owner_id(self, owner_id: str) -> "AppBuilder":
+        self._app.owner_id = owner_id
+        return self
+
+    def creator_id(self, creator_id: str) -> "AppBuilder":
+        self._app.creator_id = creator_id
+        return self
+
+    def admin_ids(self, admin_ids: List[str]) -> "AppBuilder":
+        self._app.admin_ids = admin_ids
+        return self
+
+    def developer_ids(self, developer_ids: List[str]) -> "AppBuilder":
+        self._app.developer_ids = developer_ids
+        return self
+
+    def meta_doc_type(self, meta_doc_type: str) -> "AppBuilder":
+        self._app.meta_doc_type = meta_doc_type
+        return self
+
+    def badge_status(self, badge_status: str) -> "AppBuilder":
+        self._app.badge_status = badge_status
         return self
 
     def build(self) -> "App":

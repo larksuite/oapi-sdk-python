@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_minute_statistics_request import GetMinuteStatisticsRequest
+
 from ..model.get_minute_statistics_response import GetMinuteStatisticsResponse
 
 

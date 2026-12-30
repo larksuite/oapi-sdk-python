@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.favourite_application_request import FavouriteApplicationRequest
+
 from ..model.favourite_application_response import FavouriteApplicationResponse
+
 from ..model.recommend_application_request import RecommendApplicationRequest
+
 from ..model.recommend_application_response import RecommendApplicationResponse
 
 

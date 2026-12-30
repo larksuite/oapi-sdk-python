@@ -26,8 +26,8 @@ class ListCommentRequestBuilder(object):
         list_comment_request.http_method = HttpMethod.GET
         list_comment_request.uri = "/open-apis/task/v2/comments"
         list_comment_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._list_comment_request: ListCommentRequest = list_comment_request
 

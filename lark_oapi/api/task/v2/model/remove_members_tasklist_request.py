@@ -26,8 +26,8 @@ class RemoveMembersTasklistRequestBuilder(object):
             "/open-apis/task/v2/tasklists/:tasklist_guid/remove_members"
         )
         remove_members_tasklist_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._remove_members_tasklist_request: RemoveMembersTasklistRequest = (
             remove_members_tasklist_request

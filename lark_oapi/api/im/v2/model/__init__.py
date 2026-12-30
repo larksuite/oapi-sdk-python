@@ -1,5 +1,6 @@
 from .announcement_pin import *
 from .app_feed_notify import *
+from .bot_info import *
 from .chat_common_header import *
 from .chat_pin import *
 from .chat_pin_icon import *
@@ -13,6 +14,13 @@ from .custom_client_info import *
 from .custom_head import *
 from .custom_http_header import *
 from .department_id import *
+from .emoji import *
+from .event_chat_change import *
+from .event_chat_member import *
+from .event_chat_operator import *
+from .event_chat_restricted_mode_setting import *
+from .event_message import *
+from .event_sender import *
 from .failed_reason import *
 from .feed_card_display_rule_failed_item import *
 from .feed_card_display_rule_updater import *
@@ -34,6 +42,8 @@ from .feed_group_updater import *
 from .group_failed_reason import *
 from .group_item_failed_reason import *
 from .i18n_names import *
+from .lark_agent_context import *
+from .mention_event import *
 from .message_common_header import *
 from .message_link import *
 from .message_pin import *
@@ -51,6 +61,7 @@ from .open_shortcut import *
 from .patch_tag import *
 from .patch_tag_fail_reason import *
 from .preview_content import *
+from .sync_to_chat_info import *
 from .tag_i18n_name import *
 from .tag_i18n_name_v2 import *
 from .tag_info import *
@@ -63,6 +74,7 @@ from .update_chat_pin import *
 from .update_url_pin import *
 from .urgent_common_header import *
 from .url_pin import *
+from .user_id import *
 from .user_open_app_feed_card_deleter import *
 from .user_open_app_feed_card_updater import *
 from .create_app_feed_card_request_body import *

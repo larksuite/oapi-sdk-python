@@ -8,11 +8,15 @@ class Verification(object):
     _types = {
         "name": str,
         "has_verification": bool,
+        "usci": str,
+        "verification_source": int,
     }
 
     def __init__(self, d=None):
         self.name: Optional[str] = None
         self.has_verification: Optional[bool] = None
+        self.usci: Optional[str] = None
+        self.verification_source: Optional[int] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -30,6 +34,14 @@ class VerificationBuilder(object):
 
     def has_verification(self, has_verification: bool) -> "VerificationBuilder":
         self._verification.has_verification = has_verification
+        return self
+
+    def usci(self, usci: str) -> "VerificationBuilder":
+        self._verification.usci = usci
+        return self
+
+    def verification_source(self, verification_source: int) -> "VerificationBuilder":
+        self._verification.verification_source = verification_source
         return self
 
     def build(self) -> "Verification":

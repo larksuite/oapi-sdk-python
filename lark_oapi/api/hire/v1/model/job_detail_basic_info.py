@@ -15,6 +15,7 @@ from .id_name_object import IdNameObject
 from .id_name_object import IdNameObject
 from .code_name_object import CodeNameObject
 from .job_detail_target_major_info import JobDetailTargetMajorInfo
+from .job_detail_brand import JobDetailBrand
 
 
 class JobDetailBasicInfo(object):
@@ -51,6 +52,7 @@ class JobDetailBasicInfo(object):
         "job_attribute": int,
         "target_major_list": List[JobDetailTargetMajorInfo],
         "storefront_mode": int,
+        "brand": JobDetailBrand,
     }
 
     def __init__(self, d=None):
@@ -86,6 +88,7 @@ class JobDetailBasicInfo(object):
         self.job_attribute: Optional[int] = None
         self.target_major_list: Optional[List[JobDetailTargetMajorInfo]] = None
         self.storefront_mode: Optional[int] = None
+        self.brand: Optional[JobDetailBrand] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -239,6 +242,10 @@ class JobDetailBasicInfoBuilder(object):
 
     def storefront_mode(self, storefront_mode: int) -> "JobDetailBasicInfoBuilder":
         self._job_detail_basic_info.storefront_mode = storefront_mode
+        return self
+
+    def brand(self, brand: JobDetailBrand) -> "JobDetailBasicInfoBuilder":
+        self._job_detail_basic_info.brand = brand
         return self
 
     def build(self) -> "JobDetailBasicInfo":

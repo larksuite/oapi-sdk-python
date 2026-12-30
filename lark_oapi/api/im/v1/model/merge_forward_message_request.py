@@ -23,7 +23,10 @@ class MergeForwardMessageRequestBuilder(object):
         merge_forward_message_request = MergeForwardMessageRequest()
         merge_forward_message_request.http_method = HttpMethod.POST
         merge_forward_message_request.uri = "/open-apis/im/v1/messages/merge_forward"
-        merge_forward_message_request.token_types = {AccessTokenType.TENANT}
+        merge_forward_message_request.token_types = {
+            AccessTokenType.USER,
+            AccessTokenType.TENANT,
+        }
         self._merge_forward_message_request: MergeForwardMessageRequest = (
             merge_forward_message_request
         )

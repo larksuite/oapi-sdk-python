@@ -45,6 +45,8 @@ class CalendarEvent(object):
         "source": str,
         "self_rsvp_status": str,
         "description_rich": str,
+        "is_external": bool,
+        "is_webinar": bool,
     }
 
     def __init__(self, d=None):
@@ -77,6 +79,8 @@ class CalendarEvent(object):
         self.source: Optional[str] = None
         self.self_rsvp_status: Optional[str] = None
         self.description_rich: Optional[str] = None
+        self.is_external: Optional[bool] = None
+        self.is_webinar: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -208,6 +212,14 @@ class CalendarEventBuilder(object):
 
     def description_rich(self, description_rich: str) -> "CalendarEventBuilder":
         self._calendar_event.description_rich = description_rich
+        return self
+
+    def is_external(self, is_external: bool) -> "CalendarEventBuilder":
+        self._calendar_event.is_external = is_external
+        return self
+
+    def is_webinar(self, is_webinar: bool) -> "CalendarEventBuilder":
+        self._calendar_event.is_webinar = is_webinar
         return self
 
     def build(self) -> "CalendarEvent":

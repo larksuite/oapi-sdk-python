@@ -23,8 +23,8 @@ class CreateCommentRequestBuilder(object):
         create_comment_request.http_method = HttpMethod.POST
         create_comment_request.uri = "/open-apis/task/v2/comments"
         create_comment_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._create_comment_request: CreateCommentRequest = create_comment_request
 

@@ -12,12 +12,15 @@ from requests_toolbelt import MultipartEncoder
 from ..model.create_okr_objective_key_result_request import (
     CreateOkrObjectiveKeyResultRequest,
 )
+
 from ..model.create_okr_objective_key_result_response import (
     CreateOkrObjectiveKeyResultResponse,
 )
+
 from ..model.list_okr_objective_key_result_request import (
     ListOkrObjectiveKeyResultRequest,
 )
+
 from ..model.list_okr_objective_key_result_response import (
     ListOkrObjectiveKeyResultResponse,
 )

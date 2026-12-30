@@ -4,6 +4,7 @@ from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .i18n import I18n
 from .enum import Enum
+from .signature_file_using_field_info import SignatureFileUsingFieldInfo
 
 
 class SignatureFile(object):
@@ -19,6 +20,7 @@ class SignatureFile(object):
         "effective_date": str,
         "template_id": str,
         "sign_url": str,
+        "using_fields": List[SignatureFileUsingFieldInfo],
     }
 
     def __init__(self, d=None):
@@ -33,6 +35,7 @@ class SignatureFile(object):
         self.effective_date: Optional[str] = None
         self.template_id: Optional[str] = None
         self.sign_url: Optional[str] = None
+        self.using_fields: Optional[List[SignatureFileUsingFieldInfo]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -88,6 +91,12 @@ class SignatureFileBuilder(object):
 
     def sign_url(self, sign_url: str) -> "SignatureFileBuilder":
         self._signature_file.sign_url = sign_url
+        return self
+
+    def using_fields(
+        self, using_fields: List[SignatureFileUsingFieldInfo]
+    ) -> "SignatureFileBuilder":
+        self._signature_file.using_fields = using_fields
         return self
 
     def build(self) -> "SignatureFile":

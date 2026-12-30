@@ -25,8 +25,8 @@ class AddDependenciesTaskRequestBuilder(object):
             "/open-apis/task/v2/tasks/:task_guid/add_dependencies"
         )
         add_dependencies_task_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._add_dependencies_task_request: AddDependenciesTaskRequest = (
             add_dependencies_task_request

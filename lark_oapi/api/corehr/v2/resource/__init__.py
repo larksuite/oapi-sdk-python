@@ -35,6 +35,7 @@ from .job_level import *
 from .location import *
 from .location_address import *
 from .offboarding import *
+from .onboarding_flow import *
 from .pathway import *
 from .person import *
 from .position import *
@@ -55,6 +56,7 @@ from .process_revoke import *
 from .process_start import *
 from .process_withdraw import *
 from .report_detail_row import *
+from .severance_pay import *
 from .signature_file import *
 from .signature_node import *
 from .signature_template import *

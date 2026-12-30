@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.search_basic_info_bank_branch_request import (
     SearchBasicInfoBankBranchRequest,
 )
+
 from ..model.search_basic_info_bank_branch_response import (
     SearchBasicInfoBankBranchResponse,
 )

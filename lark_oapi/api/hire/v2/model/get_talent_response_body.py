@@ -22,6 +22,7 @@ from .talent_similar import TalentSimilar
 from .talent_block import TalentBlock
 from .talent_pool import TalentPool
 from .talent_note import TalentNote
+from .i18n import I18n
 
 
 class GetTalentResponseBody(object):
@@ -52,6 +53,7 @@ class GetTalentResponseBody(object):
         "block_info": TalentBlock,
         "talent_pool_ref_list_v2": List[TalentPool],
         "note_list_v2": List[TalentNote],
+        "top_degree_name": I18n,
     }
 
     def __init__(self, d=None):
@@ -83,6 +85,7 @@ class GetTalentResponseBody(object):
         self.block_info: Optional[TalentBlock] = None
         self.talent_pool_ref_list_v2: Optional[List[TalentPool]] = None
         self.note_list_v2: Optional[List[TalentNote]] = None
+        self.top_degree_name: Optional[I18n] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -244,6 +247,10 @@ class GetTalentResponseBodyBuilder(object):
         self, note_list_v2: List[TalentNote]
     ) -> "GetTalentResponseBodyBuilder":
         self._get_talent_response_body.note_list_v2 = note_list_v2
+        return self
+
+    def top_degree_name(self, top_degree_name: I18n) -> "GetTalentResponseBodyBuilder":
+        self._get_talent_response_body.top_degree_name = top_degree_name
         return self
 
     def build(self) -> "GetTalentResponseBody":

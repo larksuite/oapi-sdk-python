@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.query_payment_detail_request import QueryPaymentDetailRequest
+
 from ..model.query_payment_detail_response import QueryPaymentDetailResponse
 
 

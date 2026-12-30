@@ -21,7 +21,10 @@ class ListChangeReasonRequestBuilder(object):
         list_change_reason_request = ListChangeReasonRequest()
         list_change_reason_request.http_method = HttpMethod.GET
         list_change_reason_request.uri = "/open-apis/compensation/v1/change_reasons"
-        list_change_reason_request.token_types = {AccessTokenType.TENANT}
+        list_change_reason_request.token_types = {
+            AccessTokenType.USER,
+            AccessTokenType.TENANT,
+        }
         self._list_change_reason_request: ListChangeReasonRequest = (
             list_change_reason_request
         )

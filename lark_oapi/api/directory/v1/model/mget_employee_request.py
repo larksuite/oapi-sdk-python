@@ -11,6 +11,7 @@ class MgetEmployeeRequest(BaseRequest):
         super().__init__()
         self.employee_id_type: Optional[str] = None
         self.department_id_type: Optional[str] = None
+        self.user_auth_type: Optional[str] = None
         self.request_body: Optional[MgetEmployeeRequestBody] = None
 
     @staticmethod
@@ -39,6 +40,11 @@ class MgetEmployeeRequestBuilder(object):
     ) -> "MgetEmployeeRequestBuilder":
         self._mget_employee_request.department_id_type = department_id_type
         self._mget_employee_request.add_query("department_id_type", department_id_type)
+        return self
+
+    def user_auth_type(self, user_auth_type: str) -> "MgetEmployeeRequestBuilder":
+        self._mget_employee_request.user_auth_type = user_auth_type
+        self._mget_employee_request.add_query("user_auth_type", user_auth_type)
         return self
 
     def request_body(

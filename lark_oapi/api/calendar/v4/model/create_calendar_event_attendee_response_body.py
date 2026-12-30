@@ -3,15 +3,18 @@
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
 from .calendar_event_attendee import CalendarEventAttendee
+from .calendar_event_filtered_user import CalendarEventFilteredUser
 
 
 class CreateCalendarEventAttendeeResponseBody(object):
     _types = {
         "attendees": List[CalendarEventAttendee],
+        "filtered_users": List[CalendarEventFilteredUser],
     }
 
     def __init__(self, d=None):
         self.attendees: Optional[List[CalendarEventAttendee]] = None
+        self.filtered_users: Optional[List[CalendarEventFilteredUser]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -29,6 +32,14 @@ class CreateCalendarEventAttendeeResponseBodyBuilder(object):
         self, attendees: List[CalendarEventAttendee]
     ) -> "CreateCalendarEventAttendeeResponseBodyBuilder":
         self._create_calendar_event_attendee_response_body.attendees = attendees
+        return self
+
+    def filtered_users(
+        self, filtered_users: List[CalendarEventFilteredUser]
+    ) -> "CreateCalendarEventAttendeeResponseBodyBuilder":
+        self._create_calendar_event_attendee_response_body.filtered_users = (
+            filtered_users
+        )
         return self
 
     def build(self) -> "CreateCalendarEventAttendeeResponseBody":

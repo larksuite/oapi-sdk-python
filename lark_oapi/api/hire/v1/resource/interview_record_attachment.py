@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.get_interview_record_attachment_request import (
     GetInterviewRecordAttachmentRequest,
 )
+
 from ..model.get_interview_record_attachment_response import (
     GetInterviewRecordAttachmentResponse,
 )

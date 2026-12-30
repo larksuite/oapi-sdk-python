@@ -27,8 +27,8 @@ class TasksTasklistRequestBuilder(object):
         tasks_tasklist_request.http_method = HttpMethod.GET
         tasks_tasklist_request.uri = "/open-apis/task/v2/tasklists/:tasklist_guid/tasks"
         tasks_tasklist_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._tasks_tasklist_request: TasksTasklistRequest = tasks_tasklist_request
 

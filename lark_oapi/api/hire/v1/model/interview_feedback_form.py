@@ -15,6 +15,7 @@ class InterviewFeedbackForm(object):
         "type": int,
         "score_calculation_config": ScoreCalculationConfig,
         "modules": List[InterviewFeedbackFormModule],
+        "biz_id": str,
     }
 
     def __init__(self, d=None):
@@ -24,6 +25,7 @@ class InterviewFeedbackForm(object):
         self.type: Optional[int] = None
         self.score_calculation_config: Optional[ScoreCalculationConfig] = None
         self.modules: Optional[List[InterviewFeedbackFormModule]] = None
+        self.biz_id: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -63,6 +65,10 @@ class InterviewFeedbackFormBuilder(object):
         self, modules: List[InterviewFeedbackFormModule]
     ) -> "InterviewFeedbackFormBuilder":
         self._interview_feedback_form.modules = modules
+        return self
+
+    def biz_id(self, biz_id: str) -> "InterviewFeedbackFormBuilder":
+        self._interview_feedback_form.biz_id = biz_id
         return self
 
     def build(self) -> "InterviewFeedbackForm":

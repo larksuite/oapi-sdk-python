@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_daily_report_request import GetDailyReportRequest
+
 from ..model.get_daily_report_response import GetDailyReportResponse
+
 from ..model.get_top_user_report_request import GetTopUserReportRequest
+
 from ..model.get_top_user_report_response import GetTopUserReportResponse
 
 

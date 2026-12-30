@@ -10,20 +10,29 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.active_location_request import ActiveLocationRequest
+
 from ..model.active_location_response import ActiveLocationResponse
+
 from ..model.batch_get_location_request import BatchGetLocationRequest
+
 from ..model.batch_get_location_response import BatchGetLocationResponse
+
 from ..model.patch_location_request import PatchLocationRequest
+
 from ..model.patch_location_response import PatchLocationResponse
+
 from ..model.query_multi_timeline_location_request import (
     QueryMultiTimelineLocationRequest,
 )
+
 from ..model.query_multi_timeline_location_response import (
     QueryMultiTimelineLocationResponse,
 )
+
 from ..model.query_recent_change_location_request import (
     QueryRecentChangeLocationRequest,
 )
+
 from ..model.query_recent_change_location_response import (
     QueryRecentChangeLocationResponse,
 )

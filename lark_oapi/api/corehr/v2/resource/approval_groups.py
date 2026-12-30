@@ -10,22 +10,29 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.get_approval_groups_request import GetApprovalGroupsRequest
+
 from ..model.get_approval_groups_response import GetApprovalGroupsResponse
+
 from ..model.open_query_department_change_list_by_ids_approval_groups_request import (
     OpenQueryDepartmentChangeListByIdsApprovalGroupsRequest,
 )
+
 from ..model.open_query_department_change_list_by_ids_approval_groups_response import (
     OpenQueryDepartmentChangeListByIdsApprovalGroupsResponse,
 )
+
 from ..model.open_query_job_change_list_by_ids_approval_groups_request import (
     OpenQueryJobChangeListByIdsApprovalGroupsRequest,
 )
+
 from ..model.open_query_job_change_list_by_ids_approval_groups_response import (
     OpenQueryJobChangeListByIdsApprovalGroupsResponse,
 )
+
 from ..model.open_query_position_change_list_by_ids_approval_groups_request import (
     OpenQueryPositionChangeListByIdsApprovalGroupsRequest,
 )
+
 from ..model.open_query_position_change_list_by_ids_approval_groups_response import (
     OpenQueryPositionChangeListByIdsApprovalGroupsResponse,
 )

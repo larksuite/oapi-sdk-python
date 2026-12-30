@@ -12,48 +12,63 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_create_application_object_record_request import (
     BatchCreateApplicationObjectRecordRequest,
 )
+
 from ..model.batch_create_application_object_record_response import (
     BatchCreateApplicationObjectRecordResponse,
 )
+
 from ..model.batch_delete_application_object_record_request import (
     BatchDeleteApplicationObjectRecordRequest,
 )
+
 from ..model.batch_delete_application_object_record_response import (
     BatchDeleteApplicationObjectRecordResponse,
 )
+
 from ..model.batch_query_application_object_record_request import (
     BatchQueryApplicationObjectRecordRequest,
 )
+
 from ..model.batch_query_application_object_record_response import (
     BatchQueryApplicationObjectRecordResponse,
 )
+
 from ..model.batch_update_application_object_record_request import (
     BatchUpdateApplicationObjectRecordRequest,
 )
+
 from ..model.batch_update_application_object_record_response import (
     BatchUpdateApplicationObjectRecordResponse,
 )
+
 from ..model.create_application_object_record_request import (
     CreateApplicationObjectRecordRequest,
 )
+
 from ..model.create_application_object_record_response import (
     CreateApplicationObjectRecordResponse,
 )
+
 from ..model.delete_application_object_record_request import (
     DeleteApplicationObjectRecordRequest,
 )
+
 from ..model.delete_application_object_record_response import (
     DeleteApplicationObjectRecordResponse,
 )
+
 from ..model.patch_application_object_record_request import (
     PatchApplicationObjectRecordRequest,
 )
+
 from ..model.patch_application_object_record_response import (
     PatchApplicationObjectRecordResponse,
 )
+
 from ..model.query_application_object_record_request import (
     QueryApplicationObjectRecordRequest,
 )
+
 from ..model.query_application_object_record_response import (
     QueryApplicationObjectRecordResponse,
 )

@@ -74,6 +74,7 @@ class BasicInfo(object):
         "city_of_birth": str,
         "region_of_birth": str,
         "tax_info_mys": TaxInfoMysForUpdate,
+        "city_of_birth_text": str,
     }
 
     def __init__(self, d=None):
@@ -127,6 +128,7 @@ class BasicInfo(object):
         self.city_of_birth: Optional[str] = None
         self.region_of_birth: Optional[str] = None
         self.tax_info_mys: Optional[TaxInfoMysForUpdate] = None
+        self.city_of_birth_text: Optional[str] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -358,6 +360,10 @@ class BasicInfoBuilder(object):
 
     def tax_info_mys(self, tax_info_mys: TaxInfoMysForUpdate) -> "BasicInfoBuilder":
         self._basic_info.tax_info_mys = tax_info_mys
+        return self
+
+    def city_of_birth_text(self, city_of_birth_text: str) -> "BasicInfoBuilder":
+        self._basic_info.city_of_birth_text = city_of_birth_text
         return self
 
     def build(self) -> "BasicInfo":

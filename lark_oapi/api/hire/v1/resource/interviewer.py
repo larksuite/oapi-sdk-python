@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.list_interviewer_request import ListInterviewerRequest
+
 from ..model.list_interviewer_response import ListInterviewerResponse
+
 from ..model.patch_interviewer_request import PatchInterviewerRequest
+
 from ..model.patch_interviewer_response import PatchInterviewerResponse
 
 

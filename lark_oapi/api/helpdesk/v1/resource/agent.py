@@ -10,8 +10,11 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.agent_email_agent_request import AgentEmailAgentRequest
+
 from ..model.agent_email_agent_response import AgentEmailAgentResponse
+
 from ..model.patch_agent_request import PatchAgentRequest
+
 from ..model.patch_agent_response import PatchAgentResponse
 
 

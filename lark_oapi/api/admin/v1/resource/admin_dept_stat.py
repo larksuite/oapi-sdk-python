@@ -10,6 +10,7 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.list_admin_dept_stat_request import ListAdminDeptStatRequest
+
 from ..model.list_admin_dept_stat_response import ListAdminDeptStatResponse
 
 

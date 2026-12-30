@@ -25,8 +25,8 @@ class RemoveCustomFieldRequestBuilder(object):
             "/open-apis/task/v2/custom_fields/:custom_field_guid/remove"
         )
         remove_custom_field_request.token_types = {
-            AccessTokenType.TENANT,
             AccessTokenType.USER,
+            AccessTokenType.TENANT,
         }
         self._remove_custom_field_request: RemoveCustomFieldRequest = (
             remove_custom_field_request

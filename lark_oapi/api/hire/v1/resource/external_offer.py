@@ -10,12 +10,19 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.batch_query_external_offer_request import BatchQueryExternalOfferRequest
+
 from ..model.batch_query_external_offer_response import BatchQueryExternalOfferResponse
+
 from ..model.create_external_offer_request import CreateExternalOfferRequest
+
 from ..model.create_external_offer_response import CreateExternalOfferResponse
+
 from ..model.delete_external_offer_request import DeleteExternalOfferRequest
+
 from ..model.delete_external_offer_response import DeleteExternalOfferResponse
+
 from ..model.update_external_offer_request import UpdateExternalOfferRequest
+
 from ..model.update_external_offer_response import UpdateExternalOfferResponse
 
 

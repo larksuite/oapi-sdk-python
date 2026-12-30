@@ -10,10 +10,15 @@ from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
 from ..model.create_employment_request import CreateEmploymentRequest
+
 from ..model.create_employment_response import CreateEmploymentResponse
+
 from ..model.delete_employment_request import DeleteEmploymentRequest
+
 from ..model.delete_employment_response import DeleteEmploymentResponse
+
 from ..model.patch_employment_request import PatchEmploymentRequest
+
 from ..model.patch_employment_response import PatchEmploymentResponse
 
 

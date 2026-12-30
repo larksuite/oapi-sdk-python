@@ -13,6 +13,9 @@ class OpenapiOptions(object):
         "org_dimension_id_type": str,
         "group_id_type": str,
         "group_set_id_type": str,
+        "user_auth_type": str,
+        "with_agent": bool,
+        "with_agent_department": bool,
     }
 
     def __init__(self, d=None):
@@ -23,6 +26,9 @@ class OpenapiOptions(object):
         self.org_dimension_id_type: Optional[str] = None
         self.group_id_type: Optional[str] = None
         self.group_set_id_type: Optional[str] = None
+        self.user_auth_type: Optional[str] = None
+        self.with_agent: Optional[bool] = None
+        self.with_agent_department: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -62,6 +68,20 @@ class OpenapiOptionsBuilder(object):
 
     def group_set_id_type(self, group_set_id_type: str) -> "OpenapiOptionsBuilder":
         self._openapi_options.group_set_id_type = group_set_id_type
+        return self
+
+    def user_auth_type(self, user_auth_type: str) -> "OpenapiOptionsBuilder":
+        self._openapi_options.user_auth_type = user_auth_type
+        return self
+
+    def with_agent(self, with_agent: bool) -> "OpenapiOptionsBuilder":
+        self._openapi_options.with_agent = with_agent
+        return self
+
+    def with_agent_department(
+        self, with_agent_department: bool
+    ) -> "OpenapiOptionsBuilder":
+        self._openapi_options.with_agent_department = with_agent_department
         return self
 
     def build(self) -> "OpenapiOptions":

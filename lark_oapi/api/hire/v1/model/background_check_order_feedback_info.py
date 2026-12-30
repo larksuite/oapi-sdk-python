@@ -13,6 +13,7 @@ class BackgroundCheckOrderFeedbackInfo(object):
         "report_type": int,
         "create_time": str,
         "report_name": str,
+        "information_disclosures": List[str],
     }
 
     def __init__(self, d=None):
@@ -23,6 +24,7 @@ class BackgroundCheckOrderFeedbackInfo(object):
         self.report_type: Optional[int] = None
         self.create_time: Optional[str] = None
         self.report_name: Optional[str] = None
+        self.information_disclosures: Optional[List[str]] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -72,6 +74,14 @@ class BackgroundCheckOrderFeedbackInfoBuilder(object):
         self, report_name: str
     ) -> "BackgroundCheckOrderFeedbackInfoBuilder":
         self._background_check_order_feedback_info.report_name = report_name
+        return self
+
+    def information_disclosures(
+        self, information_disclosures: List[str]
+    ) -> "BackgroundCheckOrderFeedbackInfoBuilder":
+        self._background_check_order_feedback_info.information_disclosures = (
+            information_disclosures
+        )
         return self
 
     def build(self) -> "BackgroundCheckOrderFeedbackInfo":

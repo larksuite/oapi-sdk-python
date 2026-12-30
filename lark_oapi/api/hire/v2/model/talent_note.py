@@ -2,6 +2,7 @@
 
 from typing import Any, Optional, Union, Dict, List, Set, IO, Callable, Type
 from lark_oapi.core.construct import init
+from .id_name_object import IdNameObject
 
 
 class TalentNote(object):
@@ -14,6 +15,7 @@ class TalentNote(object):
         "creator_id": str,
         "content": str,
         "privacy": int,
+        "creator": IdNameObject,
     }
 
     def __init__(self, d=None):
@@ -25,6 +27,7 @@ class TalentNote(object):
         self.creator_id: Optional[str] = None
         self.content: Optional[str] = None
         self.privacy: Optional[int] = None
+        self.creator: Optional[IdNameObject] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -66,6 +69,10 @@ class TalentNoteBuilder(object):
 
     def privacy(self, privacy: int) -> "TalentNoteBuilder":
         self._talent_note.privacy = privacy
+        return self
+
+    def creator(self, creator: IdNameObject) -> "TalentNoteBuilder":
+        self._talent_note.creator = creator
         return self
 
     def build(self) -> "TalentNote":

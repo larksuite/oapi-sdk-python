@@ -8,6 +8,8 @@ from lark_oapi.core.enum import HttpMethod, AccessTokenType
 class ListTicketRequest(BaseRequest):
     def __init__(self) -> None:
         super().__init__()
+        self.chat_id: Optional[str] = None
+        self.helpdesk_id: Optional[str] = None
         self.ticket_id: Optional[str] = None
         self.agent_id: Optional[str] = None
         self.closed_by_id: Optional[str] = None
@@ -38,6 +40,16 @@ class ListTicketRequestBuilder(object):
         list_ticket_request.uri = "/open-apis/helpdesk/v1/tickets"
         list_ticket_request.token_types = {AccessTokenType.TENANT}
         self._list_ticket_request: ListTicketRequest = list_ticket_request
+
+    def chat_id(self, chat_id: str) -> "ListTicketRequestBuilder":
+        self._list_ticket_request.chat_id = chat_id
+        self._list_ticket_request.add_query("chat_id", chat_id)
+        return self
+
+    def helpdesk_id(self, helpdesk_id: str) -> "ListTicketRequestBuilder":
+        self._list_ticket_request.helpdesk_id = helpdesk_id
+        self._list_ticket_request.add_query("helpdesk_id", helpdesk_id)
+        return self
 
     def ticket_id(self, ticket_id: str) -> "ListTicketRequestBuilder":
         self._list_ticket_request.ticket_id = ticket_id

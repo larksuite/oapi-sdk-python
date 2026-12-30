@@ -6,6 +6,7 @@ from .onboarding_task import OnboardingTask
 from .address import Address
 from .i18n import I18n
 from .enum import Enum
+from .enum import Enum
 
 
 class PreHireOnboardingInfo(object):
@@ -27,6 +28,7 @@ class PreHireOnboardingInfo(object):
         "check_in_time": str,
         "check_in_method": Enum,
         "withdrawn_reason": str,
+        "flow_type": Enum,
     }
 
     def __init__(self, d=None):
@@ -47,6 +49,7 @@ class PreHireOnboardingInfo(object):
         self.check_in_time: Optional[str] = None
         self.check_in_method: Optional[Enum] = None
         self.withdrawn_reason: Optional[str] = None
+        self.flow_type: Optional[Enum] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -136,6 +139,10 @@ class PreHireOnboardingInfoBuilder(object):
 
     def withdrawn_reason(self, withdrawn_reason: str) -> "PreHireOnboardingInfoBuilder":
         self._pre_hire_onboarding_info.withdrawn_reason = withdrawn_reason
+        return self
+
+    def flow_type(self, flow_type: Enum) -> "PreHireOnboardingInfoBuilder":
+        self._pre_hire_onboarding_info.flow_type = flow_type
         return self
 
     def build(self) -> "PreHireOnboardingInfo":

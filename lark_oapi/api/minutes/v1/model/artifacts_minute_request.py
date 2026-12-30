@@ -8,6 +8,7 @@ from lark_oapi.core.enum import HttpMethod, AccessTokenType
 class ArtifactsMinuteRequest(BaseRequest):
     def __init__(self) -> None:
         super().__init__()
+        self.need_artifact_status: Optional[bool] = None
         self.minute_token: Optional[str] = None
 
     @staticmethod
@@ -29,6 +30,15 @@ class ArtifactsMinuteRequestBuilder(object):
         self._artifacts_minute_request: ArtifactsMinuteRequest = (
             artifacts_minute_request
         )
+
+    def need_artifact_status(
+        self, need_artifact_status: bool
+    ) -> "ArtifactsMinuteRequestBuilder":
+        self._artifacts_minute_request.need_artifact_status = need_artifact_status
+        self._artifacts_minute_request.add_query(
+            "need_artifact_status", need_artifact_status
+        )
+        return self
 
     def minute_token(self, minute_token: str) -> "ArtifactsMinuteRequestBuilder":
         self._artifacts_minute_request.minute_token = minute_token

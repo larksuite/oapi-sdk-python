@@ -17,6 +17,7 @@ class Alignment(object):
         "from_entity_id": int,
         "to_entity_type": int,
         "to_entity_id": int,
+        "is_draft": bool,
     }
 
     def __init__(self, d=None):
@@ -29,6 +30,7 @@ class Alignment(object):
         self.from_entity_id: Optional[int] = None
         self.to_entity_type: Optional[int] = None
         self.to_entity_id: Optional[int] = None
+        self.is_draft: Optional[bool] = None
         init(self, d, self._types)
 
     @staticmethod
@@ -74,6 +76,10 @@ class AlignmentBuilder(object):
 
     def to_entity_id(self, to_entity_id: int) -> "AlignmentBuilder":
         self._alignment.to_entity_id = to_entity_id
+        return self
+
+    def is_draft(self, is_draft: bool) -> "AlignmentBuilder":
+        self._alignment.is_draft = is_draft
         return self
 
     def build(self) -> "Alignment":

@@ -43,6 +43,7 @@ from .file_comment_v2_batch_query_reaction_data import *
 from .file_comment_v2_create_anchor import *
 from .file_comment_v2_create_reply_element import *
 from .file_comment_v2_create_reply_elements import *
+from .file_comment_v2_whiteboard_position import *
 from .file_history import *
 from .file_search import *
 from .file_statistics import *

@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.list_collboration_share_entity_request import (
     ListCollborationShareEntityRequest,
 )
+
 from ..model.list_collboration_share_entity_response import (
     ListCollborationShareEntityResponse,
 )

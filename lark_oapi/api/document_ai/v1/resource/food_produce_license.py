@@ -12,6 +12,7 @@ from requests_toolbelt import MultipartEncoder
 from ..model.recognize_food_produce_license_request import (
     RecognizeFoodProduceLicenseRequest,
 )
+
 from ..model.recognize_food_produce_license_response import (
     RecognizeFoodProduceLicenseResponse,
 )

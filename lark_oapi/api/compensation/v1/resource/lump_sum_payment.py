@@ -12,26 +12,35 @@ from requests_toolbelt import MultipartEncoder
 from ..model.batch_create_lump_sum_payment_request import (
     BatchCreateLumpSumPaymentRequest,
 )
+
 from ..model.batch_create_lump_sum_payment_response import (
     BatchCreateLumpSumPaymentResponse,
 )
+
 from ..model.batch_remove_lump_sum_payment_request import (
     BatchRemoveLumpSumPaymentRequest,
 )
+
 from ..model.batch_remove_lump_sum_payment_response import (
     BatchRemoveLumpSumPaymentResponse,
 )
+
 from ..model.batch_update_lump_sum_payment_request import (
     BatchUpdateLumpSumPaymentRequest,
 )
+
 from ..model.batch_update_lump_sum_payment_response import (
     BatchUpdateLumpSumPaymentResponse,
 )
+
 from ..model.query_lump_sum_payment_request import QueryLumpSumPaymentRequest
+
 from ..model.query_lump_sum_payment_response import QueryLumpSumPaymentResponse
+
 from ..model.query_detail_lump_sum_payment_request import (
     QueryDetailLumpSumPaymentRequest,
 )
+
 from ..model.query_detail_lump_sum_payment_response import (
     QueryDetailLumpSumPaymentResponse,
 )

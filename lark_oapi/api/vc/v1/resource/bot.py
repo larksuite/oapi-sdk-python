@@ -9,21 +9,78 @@ from lark_oapi.core.http import Transport
 from lark_oapi.core.model import Config, RequestOption, RawResponse
 from lark_oapi.core.utils import Files
 from requests_toolbelt import MultipartEncoder
+from ..model.countdown_bot_request import CountdownBotRequest
+
+from ..model.countdown_bot_response import CountdownBotResponse
+
 from ..model.events_bot_request import EventsBotRequest
+
 from ..model.events_bot_response import EventsBotResponse
+
 from ..model.join_bot_request import JoinBotRequest
+
 from ..model.join_bot_response import JoinBotResponse
+
 from ..model.leave_bot_request import LeaveBotRequest
+
 from ..model.leave_bot_response import LeaveBotResponse
+
 from ..model.message_bot_request import MessageBotRequest
+
 from ..model.message_bot_response import MessageBotResponse
+
 from ..model.user_active_meeting_bot_request import UserActiveMeetingBotRequest
+
 from ..model.user_active_meeting_bot_response import UserActiveMeetingBotResponse
 
 
 class Bot(object):
     def __init__(self, config: Config) -> None:
         self.config: Config = config
+
+    def countdown(
+        self, request: CountdownBotRequest, option: Optional[RequestOption] = None
+    ) -> CountdownBotResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 添加 content-type
+        if request.body is not None:
+            option.headers[CONTENT_TYPE] = f"{APPLICATION_JSON}; charset=utf-8"
+
+        # 发起请求
+        resp: RawResponse = Transport.execute(self.config, request, option)
+
+        # 反序列化
+        response: CountdownBotResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), CountdownBotResponse
+        )
+        response.raw = resp
+
+        return response
+
+    async def acountdown(
+        self, request: CountdownBotRequest, option: Optional[RequestOption] = None
+    ) -> CountdownBotResponse:
+        if option is None:
+            option = RequestOption()
+
+        # 鉴权、获取 token
+        verify(self.config, request, option)
+
+        # 发起请求
+        resp: RawResponse = await Transport.aexecute(self.config, request, option)
+
+        # 反序列化
+        response: CountdownBotResponse = JSON.unmarshal(
+            str(resp.content, UTF_8), CountdownBotResponse
+        )
+        response.raw = resp
+
+        return response
 
     def events(
         self, request: EventsBotRequest, option: Optional[RequestOption] = None
