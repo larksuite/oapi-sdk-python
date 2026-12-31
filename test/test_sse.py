@@ -199,6 +199,39 @@ def test_sync_total_timeout(endpoint):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("timed_out", [True, False])
+async def test_async_close_while_reading_clean_eof(timed_out):
+    from unittest.mock import AsyncMock, Mock
+
+    from lark_oapi.core.sse import AsyncSSEStream
+
+    reading = asyncio.Event()
+    closed = asyncio.Event()
+
+    async def read_until_closed():
+        yield b"data: first\n\n"
+        reading.set()
+        await closed.wait()  # Closing the transport can end the iterator cleanly.
+
+    response = Mock(headers={}, aclose=AsyncMock(side_effect=closed.set))
+    response.aiter_bytes.side_effect = read_until_closed
+    client = Mock(aclose=AsyncMock())
+    stream = AsyncSSEStream(response, client, SSEOptions())
+    assert (await stream.__anext__()).data == "first"
+    pending = asyncio.create_task(stream.__anext__())
+    await asyncio.wait_for(reading.wait(), 1)
+    stream._schedule_close(timed_out=timed_out)
+    if timed_out:
+        with pytest.raises(TimeoutError, match="total timeout"):
+            await asyncio.wait_for(pending, 1)
+    else:
+        with pytest.raises(StopAsyncIteration):
+            await asyncio.wait_for(pending, 1)
+    response.aclose.assert_awaited_once()
+    client.aclose.assert_awaited_once()
+
+
+@pytest.mark.asyncio
 async def test_async_total_timeout(endpoint):
     async with await aopen_sse(
         *endpoint, sse_options=SSEOptions(total_timeout=0.3)
