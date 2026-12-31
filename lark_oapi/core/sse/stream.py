@@ -139,7 +139,13 @@ class AsyncSSEStream:
             raise self._close_error
         if self._closed:
             raise StopAsyncIteration
-        return await self._events.__anext__()
+        try:
+            return await self._events.__anext__()
+        except Exception as error:
+            # Closing a blocked read may signal EOF instead of a transport error.
+            if self._timed_out:
+                raise TimeoutError("SSE total timeout") from error
+            raise
 
     async def _iterate(self):
         try:
@@ -148,10 +154,6 @@ class AsyncSSEStream:
                     return
                 for event in self._parser.feed(chunk):
                     yield event
-        except Exception as error:
-            if self._timed_out:
-                raise TimeoutError("SSE total timeout") from error
-            raise
         finally:
             await self.aclose()
 
